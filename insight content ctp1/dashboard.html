@@ -1,0 +1,2907 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cờ Tỷ Phú — Content Strategy Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold: #f5c518;
+      --gold-light: #ffe066;
+      --gold-dark: #c9971a;
+      --red: #e63946;
+      --red-dark: #b5202e;
+      --green: #2ec4b6;
+      --green-dark: #1a9b91;
+      --purple: #7b2d8b;
+      --purple-light: #a855f7;
+      --bg: #0d0d14;
+      --bg2: #13131f;
+      --bg3: #1a1a2e;
+      --card: rgba(255,255,255,0.04);
+      --card-hover: rgba(255,255,255,0.07);
+      --border: rgba(255,255,255,0.08);
+      --text: #e8e8f0;
+      --muted: #8888aa;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg2); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 80px 24px 60px;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background: 
+        radial-gradient(ellipse 80% 60% at 50% -10%, rgba(245,197,24,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 80%, rgba(126,45,139,0.15) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 40% at 10% 90%, rgba(46,196,182,0.10) 0%, transparent 50%),
+        linear-gradient(180deg, #0d0d14 0%, #13131f 100%);
+    }
+
+    .hero-grid {
+      position: absolute; inset: 0; z-index: 0;
+      background-image: 
+        linear-gradient(rgba(245,197,24,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245,197,24,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 80%);
+    }
+
+    .hero-tag {
+      position: relative; z-index: 1;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(245,197,24,0.1);
+      border: 1px solid rgba(245,197,24,0.3);
+      color: var(--gold);
+      font-size: 12px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 8px 20px; border-radius: 100px;
+      margin-bottom: 28px;
+      animation: fadeInDown 0.6s ease both;
+    }
+
+    .hero-title {
+      position: relative; z-index: 1;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(40px, 7vw, 80px);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 12px;
+      animation: fadeInDown 0.7s ease both;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 40%, var(--gold-dark) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 30px rgba(245,197,24,0.4));
+    }
+
+    .hero-sub {
+      position: relative; z-index: 1;
+      font-size: clamp(14px, 2vw, 18px);
+      color: var(--muted);
+      max-width: 620px;
+      line-height: 1.7;
+      margin-bottom: 40px;
+      animation: fadeInUp 0.8s ease both;
+    }
+
+    .hero-stats {
+      position: relative; z-index: 1;
+      display: flex; gap: 32px; flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeInUp 0.9s ease both;
+    }
+
+    .hero-stat {
+      text-align: center;
+    }
+    .hero-stat .num {
+      font-size: 36px; font-weight: 900;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-stat .label { font-size: 12px; color: var(--muted); font-weight: 500; letter-spacing: 1px; text-transform: uppercase; }
+
+    .hero-scroll {
+      position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+      z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: var(--muted); font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+    .hero-scroll::after {
+      content: '↓'; font-size: 18px; color: var(--gold);
+    }
+
+    /* ─── NAV ─── */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(13,13,20,0.9);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+    }
+
+    .nav-inner {
+      max-width: 1400px; margin: 0 auto;
+      display: flex; align-items: center; gap: 4px;
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .nav-inner::-webkit-scrollbar { display: none; }
+
+    .nav-link {
+      flex-shrink: 0;
+      padding: 16px 18px;
+      font-size: 13px; font-weight: 600; letter-spacing: 0.5px;
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--gold); border-bottom-color: var(--gold);
+    }
+
+    /* ─── MAIN LAYOUT ─── */
+    .main {
+      max-width: 1400px; margin: 0 auto; padding: 0 24px 80px;
+    }
+
+    /* ─── SECTION ─── */
+    .section {
+      padding: 72px 0 0;
+    }
+
+    .section-header {
+      display: flex; align-items: flex-end; gap: 20px;
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-num {
+      font-size: 80px; font-weight: 900; line-height: 1;
+      color: rgba(245,197,24,0.1);
+      font-family: 'Playfair Display', serif;
+      flex-shrink: 0;
+    }
+
+    .section-info {}
+    .section-tag {
+      font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 4px;
+    }
+    .section-title {
+      font-size: clamp(22px, 3vw, 32px); font-weight: 800;
+      color: var(--text);
+    }
+    .section-desc {
+      font-size: 14px; color: var(--muted); margin-top: 6px; line-height: 1.6;
+    }
+
+    /* ─── CARDS ─── */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: all 0.3s;
+    }
+    .card:hover {
+      background: var(--card-hover);
+      border-color: rgba(245,197,24,0.2);
+      transform: translateY(-2px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+    @media (max-width: 1100px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 900px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } .grid-2 { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+
+    /* ─── INSIGHT CARDS ─── */
+    .insight-card {
+      position: relative; overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      transition: all 0.3s;
+    }
+    .insight-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: var(--accent-gradient);
+      opacity: 0.05; transition: opacity 0.3s;
+    }
+    .insight-card:hover::before { opacity: 0.1; }
+    .insight-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 0 0 1px var(--accent);
+    }
+
+    .insight-card.nostalgia { --accent: #f5c518; --accent-gradient: linear-gradient(135deg, #f5c518, #ffe066); }
+    .insight-card.local { --accent: #2ec4b6; --accent-gradient: linear-gradient(135deg, #2ec4b6, #06d6a0); }
+    .insight-card.drama { --accent: #e63946; --accent-gradient: linear-gradient(135deg, #e63946, #ff6b6b); }
+
+    .insight-icon {
+      width: 56px; height: 56px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; margin-bottom: 20px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .insight-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--accent, var(--gold));
+      margin-bottom: 6px;
+    }
+    .insight-title {
+      font-size: 20px; font-weight: 800; margin-bottom: 10px; color: var(--text);
+    }
+    .insight-en { font-size: 12px; color: var(--muted); margin-bottom: 16px; font-style: italic; }
+    .insight-body { font-size: 14px; color: #aaaacc; line-height: 1.7; }
+    .insight-evidence {
+      margin-top: 16px; padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px; color: var(--muted);
+    }
+    .insight-evidence strong { color: var(--accent, var(--gold)); }
+
+    /* ─── FORMULA BOX ─── */
+    .formula-box {
+      background: linear-gradient(135deg, rgba(245,197,24,0.08), rgba(245,197,24,0.03));
+      border: 1px solid rgba(245,197,24,0.25);
+      border-radius: var(--radius);
+      padding: 36px;
+      text-align: center;
+      margin: 32px 0;
+    }
+    .formula-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+    .formula-eq {
+      font-size: clamp(14px, 2.5vw, 20px); font-weight: 700; color: var(--text);
+      display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap;
+    }
+    .formula-eq .term {
+      background: rgba(245,197,24,0.12);
+      border: 1px solid rgba(245,197,24,0.2);
+      padding: 10px 20px; border-radius: 10px;
+      color: var(--gold-light);
+    }
+    .formula-eq .op { color: var(--muted); font-size: 24px; }
+    .formula-result {
+      margin-top: 20px; font-size: 15px; color: var(--muted);
+    }
+    .formula-result strong { color: var(--gold); }
+
+    /* ─── CREATIVE GALLERY ─── */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 900px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 500px) { .gallery-grid { grid-template-columns: 1fr; } }
+
+    .gallery-item {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.3s;
+      aspect-ratio: 16/9;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+    }
+    .gallery-item:hover {
+      transform: scale(1.02);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+      z-index: 2;
+      border-color: rgba(245,197,24,0.3);
+    }
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: filter 0.3s;
+    }
+    .gallery-item:hover img { filter: brightness(1.1); }
+
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(0deg, rgba(13,13,20,0.9) 0%, transparent 60%);
+      opacity: 0; transition: opacity 0.3s;
+      display: flex; flex-direction: column;
+      justify-content: flex-end; padding: 16px;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    .gallery-badge {
+      position: absolute; top: 10px; right: 10px;
+      background: rgba(13,13,20,0.85);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+      padding: 5px 12px; border-radius: 100px;
+    }
+
+    .gallery-name {
+      font-size: 13px; font-weight: 700; color: var(--gold);
+    }
+    .gallery-tags {
+      display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px;
+    }
+    .gallery-tag {
+      font-size: 10px; padding: 3px 8px; border-radius: 100px;
+      font-weight: 600;
+    }
+    .gallery-tag.nostalgia { background: rgba(245,197,24,0.2); color: var(--gold); }
+    .gallery-tag.local { background: rgba(46,196,182,0.2); color: var(--green); }
+    .gallery-tag.fantasy { background: rgba(126,45,139,0.3); color: var(--purple-light); }
+    .gallery-tag.mascot { background: rgba(230,57,70,0.2); color: var(--red); }
+
+    /* ─── CONTENT TREE ─── */
+    .tree-root {
+      background: linear-gradient(135deg, rgba(245,197,24,0.1), rgba(245,197,24,0.04));
+      border: 2px solid rgba(245,197,24,0.3);
+      border-radius: 20px;
+      padding: 28px 32px;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .tree-root .label { font-size: 11px; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+    .tree-root .title { font-size: 26px; font-weight: 900; line-height: 1.3; }
+    .tree-root .title em { color: var(--gold); font-style: normal; }
+
+    .tree-branches {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 20px; margin-bottom: 32px;
+    }
+    @media (max-width: 900px) { .tree-branches { grid-template-columns: 1fr; } }
+
+    .branch {
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .branch-header {
+      padding: 18px 20px;
+      display: flex; align-items: center; gap: 12px;
+      font-weight: 800; font-size: 16px;
+    }
+    .branch.b1 .branch-header { background: linear-gradient(135deg, rgba(245,197,24,0.15), rgba(245,197,24,0.05)); border-bottom: 1px solid rgba(245,197,24,0.2); }
+    .branch.b2 .branch-header { background: linear-gradient(135deg, rgba(46,196,182,0.15), rgba(46,196,182,0.05)); border-bottom: 1px solid rgba(46,196,182,0.2); }
+    .branch.b3 .branch-header { background: linear-gradient(135deg, rgba(230,57,70,0.12), rgba(230,57,70,0.04)); border-bottom: 1px solid rgba(230,57,70,0.2); }
+
+    .branch-icon { font-size: 22px; }
+
+    .branch-leaves { padding: 16px 20px; background: var(--card); }
+    .leaf {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      font-size: 13px; color: #aaaacc;
+    }
+    .leaf:last-child { border-bottom: none; }
+    .leaf-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      margin-top: 6px; flex-shrink: 0;
+    }
+    .b1 .leaf-dot { background: var(--gold); }
+    .b2 .leaf-dot { background: var(--green); }
+    .b3 .leaf-dot { background: var(--red); }
+
+    /* ─── FORMAT CARDS ─── */
+    .format-hero {
+      grid-column: span 2;
+    }
+    @media (max-width: 900px) { .format-hero { grid-column: 1; } }
+
+    .format-card {
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+    .format-card:hover {
+      border-color: rgba(245,197,24,0.3);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      transform: translateY(-3px);
+    }
+
+    .format-header {
+      padding: 24px 24px 20px;
+      position: relative;
+    }
+    .format-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 60px; font-weight: 900; line-height: 1;
+      position: absolute; right: 20px; top: 10px;
+      opacity: 0.08; user-select: none;
+    }
+    .format-tag {
+      font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .format-title { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+    .format-en { font-size: 12px; color: var(--muted); font-style: italic; }
+
+    .format-body { padding: 0 24px 24px; }
+
+    .format-meta {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .format-chip {
+      font-size: 11px; font-weight: 600;
+      padding: 4px 10px; border-radius: 100px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--muted);
+    }
+
+    .format-desc { font-size: 13px; color: #aaaacc; line-height: 1.7; margin-bottom: 14px; }
+    .format-scenario {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 10px; padding: 14px;
+      font-size: 13px; color: #8888aa; line-height: 1.6;
+    }
+    .format-scenario strong { display: block; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+    .format-hook {
+      margin-top: 12px;
+      background: rgba(245,197,24,0.06);
+      border: 1px solid rgba(245,197,24,0.15);
+      border-radius: 10px; padding: 12px 14px;
+      font-size: 13px; color: var(--gold-light); font-style: italic;
+    }
+    .format-hook strong { font-style: normal; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 4px; }
+
+    /* Color variants */
+    .fc-gold .format-header { background: linear-gradient(135deg, rgba(245,197,24,0.1), rgba(245,197,24,0.02)); }
+    .fc-gold .format-tag { color: var(--gold); }
+    .fc-gold .format-num { color: var(--gold); }
+    .fc-teal .format-header { background: linear-gradient(135deg, rgba(46,196,182,0.1), rgba(46,196,182,0.02)); }
+    .fc-teal .format-tag { color: var(--green); }
+    .fc-teal .format-num { color: var(--green); }
+    .fc-red .format-header { background: linear-gradient(135deg, rgba(230,57,70,0.1), rgba(230,57,70,0.02)); }
+    .fc-red .format-tag { color: var(--red); }
+    .fc-red .format-num { color: var(--red); }
+    .fc-purple .format-header { background: linear-gradient(135deg, rgba(126,45,139,0.15), rgba(126,45,139,0.03)); }
+    .fc-purple .format-tag { color: var(--purple-light); }
+    .fc-purple .format-num { color: var(--purple-light); }
+    .fc-blue .format-header { background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(59,130,246,0.02)); }
+    .fc-blue .format-tag { color: #60a5fa; }
+    .fc-blue .format-num { color: #60a5fa; }
+    .fc-orange .format-header { background: linear-gradient(135deg, rgba(251,146,60,0.12), rgba(251,146,60,0.02)); }
+    .fc-orange .format-tag { color: #fb923c; }
+    .fc-orange .format-num { color: #fb923c; }
+
+    /* ─── PRIORITY TABLE ─── */
+    .priority-table {
+      width: 100%; border-collapse: collapse;
+      font-size: 14px;
+    }
+    .priority-table th {
+      padding: 12px 16px;
+      background: rgba(255,255,255,0.04);
+      border-bottom: 2px solid var(--border);
+      color: var(--muted); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+      text-align: left; font-weight: 700;
+    }
+    .priority-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      color: #aaaacc; vertical-align: top;
+    }
+    .priority-table tr:hover td { background: rgba(255,255,255,0.02); }
+    .priority-table .rank { font-weight: 900; color: var(--gold); font-size: 18px; }
+    .priority-table .format-name { font-weight: 700; color: var(--text); font-size: 15px; }
+    .priority-table .eff-bar {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .bar-track { flex: 1; height: 6px; background: rgba(255,255,255,0.08); border-radius: 100px; }
+    .bar-fill { height: 100%; border-radius: 100px; }
+    .bar-high { background: linear-gradient(90deg, var(--gold-dark), var(--gold)); }
+    .bar-med { background: linear-gradient(90deg, #2ec4b6, #06d6a0); }
+    .bar-low { background: linear-gradient(90deg, #6366f1, #8b5cf6); }
+
+    .pill {
+      display: inline-flex; align-items: center;
+      padding: 4px 10px; border-radius: 100px;
+      font-size: 11px; font-weight: 700;
+    }
+    .pill.high { background: rgba(245,197,24,0.15); color: var(--gold); }
+    .pill.med { background: rgba(46,196,182,0.15); color: var(--green); }
+    .pill.low { background: rgba(99,102,241,0.2); color: #a5b4fc; }
+
+    /* ─── WARNING BOX ─── */
+    .warning-box {
+      background: linear-gradient(135deg, rgba(230,57,70,0.08), rgba(230,57,70,0.03));
+      border: 1px solid rgba(230,57,70,0.25);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+    }
+    .warning-title {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 18px; font-weight: 800; color: var(--red);
+      margin-bottom: 16px;
+    }
+    .warning-body { font-size: 14px; color: #aaaacc; line-height: 1.7; }
+    .solution-box {
+      margin-top: 20px;
+      background: rgba(46,196,182,0.06);
+      border: 1px solid rgba(46,196,182,0.2);
+      border-radius: 12px; padding: 20px;
+    }
+    .solution-box strong { color: var(--green); }
+
+    /* ─── PRODUCTION TIPS ─── */
+    .tip-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    @media (max-width: 700px) { .tip-grid { grid-template-columns: 1fr; } }
+
+    .tip-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px;
+      display: flex; gap: 14px;
+    }
+    .tip-icon { font-size: 24px; flex-shrink: 0; }
+    .tip-title { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    .tip-body { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    /* ─── ROLLOUT TIMELINE ─── */
+    .timeline {
+      position: relative;
+      padding-left: 40px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 14px; top: 8px; bottom: 8px;
+      width: 2px; background: linear-gradient(180deg, var(--gold), var(--green));
+    }
+    .t-item {
+      position: relative; margin-bottom: 32px;
+    }
+    .t-dot {
+      position: absolute; left: -32px; top: 4px;
+      width: 16px; height: 16px; border-radius: 50%;
+      border: 2px solid var(--bg);
+    }
+    .t-phase {
+      font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 6px;
+    }
+    .t-title { font-size: 16px; font-weight: 800; margin-bottom: 8px; }
+    .t-body { font-size: 13px; color: var(--muted); line-height: 1.7; }
+    .t-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .t-tag {
+      font-size: 11px; padding: 3px 10px; border-radius: 100px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      color: var(--muted);
+    }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--muted); font-size: 13px;
+    }
+    .footer strong { color: var(--gold); }
+
+    /* ─── ROADMAP TABLE ─── */
+    .roadmap-filters {
+      display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px;
+    }
+    .rf-btn {
+      padding: 7px 16px; border-radius: 100px;
+      font-size: 12px; font-weight: 700; cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card); color: var(--muted);
+      transition: all 0.2s; letter-spacing: 0.5px;
+    }
+    .rf-btn:hover, .rf-btn.active {
+      color: var(--gold); border-color: rgba(245,197,24,0.4);
+      background: rgba(245,197,24,0.08);
+    }
+    .rf-btn.all.active { color: var(--text); border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); }
+    .rf-btn.i1.active  { color: var(--gold); border-color: rgba(245,197,24,0.5); background: rgba(245,197,24,0.1); }
+    .rf-btn.i2.active  { color: var(--green); border-color: rgba(46,196,182,0.5); background: rgba(46,196,182,0.1); }
+    .rf-btn.i3.active  { color: var(--red); border-color: rgba(230,57,70,0.5); background: rgba(230,57,70,0.1); }
+    .rf-btn.i4.active  { color: var(--purple-light); border-color: rgba(168,85,247,0.5); background: rgba(168,85,247,0.1); }
+    .rf-btn.easy.active { color: #4ade80; border-color: rgba(74,222,128,0.4); background: rgba(74,222,128,0.08); }
+    .rf-btn.hard.active { color: #fb923c; border-color: rgba(251,146,60,0.4); background: rgba(251,146,60,0.08); }
+
+    .roadmap-table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    .roadmap-table {
+      width: 100%; border-collapse: collapse;
+      font-size: 13px; min-width: 1000px;
+    }
+    .roadmap-table thead th {
+      padding: 13px 14px;
+      background: rgba(255,255,255,0.04);
+      border-bottom: 2px solid var(--border);
+      color: var(--muted); font-size: 10px; letter-spacing: 1.5px;
+      text-transform: uppercase; text-align: left; font-weight: 700;
+      white-space: nowrap;
+      position: sticky; top: 0;
+    }
+    .roadmap-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      vertical-align: top; line-height: 1.5;
+    }
+    .roadmap-table tr:hover td { background: rgba(255,255,255,0.025); }
+    .roadmap-table tr.hidden-row { display: none; }
+
+    .rm-stt {
+      font-weight: 900; font-size: 15px;
+      color: rgba(245,197,24,0.5); text-align: center;
+      width: 44px;
+    }
+    .rm-insight {
+      white-space: nowrap;
+    }
+    .rm-insight-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 100px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.8px;
+      white-space: nowrap;
+    }
+    .rm-insight-badge.i1 { background: rgba(245,197,24,0.12); color: var(--gold); border: 1px solid rgba(245,197,24,0.25); }
+    .rm-insight-badge.i2 { background: rgba(46,196,182,0.12); color: var(--green); border: 1px solid rgba(46,196,182,0.25); }
+    .rm-insight-badge.i3 { background: rgba(230,57,70,0.12); color: #ff8087; border: 1px solid rgba(230,57,70,0.25); }
+    .rm-insight-badge.i4 { background: rgba(168,85,247,0.12); color: var(--purple-light); border: 1px solid rgba(168,85,247,0.25); }
+
+    .rm-pillar {
+      font-size: 11px; font-weight: 700;
+      color: var(--muted); white-space: nowrap;
+    }
+    .rm-pillar span { display: block; font-size: 12px; color: var(--text); font-weight: 700; margin-bottom: 2px; }
+
+    .rm-type {
+      white-space: nowrap;
+    }
+    .rm-type-badge {
+      display: inline-flex; align-items: center;
+      padding: 3px 9px; border-radius: 6px;
+      font-size: 10px; font-weight: 700;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      color: var(--muted); white-space: nowrap;
+    }
+
+    .rm-name { font-weight: 800; font-size: 13px; color: var(--text); margin-bottom: 3px; }
+    .rm-name-sub { font-size: 11px; color: var(--muted); }
+
+    .rm-format-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 6px;
+      font-size: 11px; font-weight: 700;
+      background: rgba(96,165,250,0.1); border: 1px solid rgba(96,165,250,0.2);
+      color: #93c5fd; white-space: nowrap; margin-bottom: 4px;
+      display: block;
+    }
+    .rm-platform { font-size: 10px; color: var(--muted); margin-top: 4px; }
+
+    .rm-desc { font-size: 12px; color: #9999bb; line-height: 1.6; max-width: 320px; }
+
+    .diff-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 12px; border-radius: 100px;
+      font-size: 11px; font-weight: 700; white-space: nowrap;
+    }
+    .diff-badge.d1 { background: rgba(74,222,128,0.12); color: #4ade80; border: 1px solid rgba(74,222,128,0.25); }
+    .diff-badge.d2 { background: rgba(163,230,53,0.1); color: #a3e635; border: 1px solid rgba(163,230,53,0.2); }
+    .diff-badge.d3 { background: rgba(251,191,36,0.12); color: #fbbf24; border: 1px solid rgba(251,191,36,0.25); }
+    .diff-badge.d4 { background: rgba(251,146,60,0.12); color: #fb923c; border: 1px solid rgba(251,146,60,0.25); }
+    .diff-badge.d5 { background: rgba(239,68,68,0.12); color: #f87171; border: 1px solid rgba(239,68,68,0.25); }
+
+    .pillar-group-row td {
+      padding: 10px 14px 6px;
+      background: rgba(255,255,255,0.02);
+      border-bottom: 1px solid rgba(255,255,255,0.06) !important;
+    }
+    .pillar-group-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ─── SORT ─── */
+    .roadmap-table thead th {
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+      padding-right: 26px !important;
+      transition: background 0.15s, color 0.15s;
+    }
+    .roadmap-table thead th:hover {
+      background: rgba(255,255,255,0.07);
+      color: var(--text);
+    }
+    .roadmap-table thead th.sort-asc,
+    .roadmap-table thead th.sort-desc {
+      color: var(--gold) !important;
+      background: rgba(245,197,24,0.06);
+    }
+    .sort-icon {
+      position: absolute; right: 8px; top: 50%;
+      transform: translateY(-50%);
+      font-size: 11px; line-height: 1;
+      display: flex; flex-direction: column; gap: 1px;
+      opacity: 0.3; transition: opacity 0.2s;
+    }
+    th:hover .sort-icon { opacity: 0.6; }
+    th.sort-asc .sort-icon,
+    th.sort-desc .sort-icon { opacity: 1; }
+    .sort-icon .up  { color: var(--muted); }
+    .sort-icon .dn  { color: var(--muted); }
+    th.sort-asc  .sort-icon .up { color: var(--gold); }
+    th.sort-desc .sort-icon .dn { color: var(--gold); }
+
+    /* ─── COLUMN FILTER ROW ─── */
+    .col-filter-row th {
+      padding: 6px 8px !important;
+      background: rgba(0,0,0,0.25) !important;
+      border-bottom: 2px solid var(--border) !important;
+      cursor: default !important;
+    }
+    .col-filter-row th:hover {
+      background: rgba(0,0,0,0.25) !important;
+    }
+    .col-filter-wrap {
+      position: relative;
+    }
+    .col-filter-input {
+      width: 100%; padding: 5px 26px 5px 9px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      color: var(--text); font-size: 11px;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      outline: none; transition: all 0.2s;
+    }
+    .col-filter-input::placeholder { color: rgba(255,255,255,0.22); }
+    .col-filter-input:focus {
+      border-color: rgba(245,197,24,0.45);
+      background: rgba(245,197,24,0.06);
+      box-shadow: 0 0 0 2px rgba(245,197,24,0.1);
+    }
+    .col-filter-input.has-value {
+      border-color: rgba(245,197,24,0.5);
+      background: rgba(245,197,24,0.08);
+      color: var(--gold-light);
+    }
+    .col-filter-clear {
+      position: absolute; right: 6px; top: 50%;
+      transform: translateY(-50%);
+      background: none; border: none;
+      color: var(--muted); font-size: 13px;
+      cursor: pointer; padding: 0; line-height: 1;
+      display: none; transition: color 0.15s;
+    }
+    .col-filter-clear:hover { color: var(--red); }
+    .col-filter-input.has-value ~ .col-filter-clear { display: block; }
+    /* “Clear all filters” hint bar */
+    .col-filter-active-bar {
+      display: none;
+      align-items: center; gap: 10px;
+      margin-bottom: 10px;
+      padding: 8px 14px;
+      background: rgba(245,197,24,0.07);
+      border: 1px solid rgba(245,197,24,0.2);
+      border-radius: 10px;
+      font-size: 12px; color: var(--gold);
+    }
+    .col-filter-active-bar.visible { display: flex; }
+    .col-filter-active-bar button {
+      margin-left: auto;
+      padding: 4px 12px; border-radius: 100px;
+      background: rgba(245,197,24,0.12);
+      border: 1px solid rgba(245,197,24,0.3);
+      color: var(--gold); font-size: 11px; font-weight: 700;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .col-filter-active-bar button:hover {
+      background: rgba(245,197,24,0.2);
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ─── LIGHTBOX ─── */
+    .lightbox {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.92); z-index: 1000;
+      align-items: center; justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 90vh; border-radius: 12px; object-fit: contain; }
+    .lightbox-close {
+      position: fixed; top: 20px; right: 24px;
+      background: rgba(255,255,255,0.1); border: none; color: white;
+      font-size: 28px; cursor: pointer; border-radius: 50%; width: 44px; height: 44px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ─── DIVIDER ─── */
+    .divider {
+      margin: 16px 0 32px;
+      height: 1px; background: var(--border);
+      position: relative;
+    }
+    .divider::after {
+      content: '◆'; position: absolute; left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--bg); padding: 0 12px;
+      color: var(--gold); font-size: 10px;
+    }
+
+    /* ─── FULLWIDTH CREATIVE ANALYSIS ─── */
+    .creative-analysis {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 20px; margin-top: 32px;
+    }
+    @media (max-width: 800px) { .creative-analysis { grid-template-columns: 1fr; } }
+
+    .ca-image-wrap {
+      border-radius: var(--radius); overflow: hidden;
+      position: relative; cursor: pointer;
+      border: 1px solid var(--border);
+    }
+    .ca-image-wrap img { width: 100%; display: block; }
+    .ca-group-label {
+      position: absolute; top: 12px; left: 12px;
+      background: rgba(13,13,20,0.85);
+      color: var(--gold); font-size: 11px; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase;
+      padding: 5px 12px; border-radius: 100px;
+      border: 1px solid rgba(245,197,24,0.3);
+    }
+    .ca-analysis {
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .ca-title { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+    .ca-insights { display: flex; flex-direction: column; gap: 8px; }
+    .ca-insight-item {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px 14px;
+      font-size: 13px; color: #aaaacc; line-height: 1.6;
+    }
+    .ca-insight-item strong { color: var(--text); display: block; margin-bottom: 3px; font-size: 13px; }
+    .ca-cpi-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(46,196,182,0.1);
+      border: 1px solid rgba(46,196,182,0.25);
+      color: var(--green); font-size: 12px; font-weight: 700;
+      padding: 6px 14px; border-radius: 100px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-tag">📊 Content Strategy Dashboard · Cờ Tỷ Phú Mobile</div>
+  <h1 class="hero-title"><span>Insight & Content Tree</span><br/>Tổng Hợp Chiến Lược</h1>
+  <p class="hero-sub">Tổng hợp toàn bộ phân tích từ nhiều nguồn AI — Core Insights, Content Angles, Format mới, Creative Gallery và Rollout Plan. Mạch lạc, đa dạng, sẵn sàng brief team.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">3</div><div class="label">Core Insights</div></div>
+    <div class="hero-stat"><div class="num">9</div><div class="label">Creatives Phân Tích</div></div>
+    <div class="hero-stat"><div class="num">10+</div><div class="label">Content Angles Mới</div></div>
+    <div class="hero-stat"><div class="num">6</div><div class="label">Format Video</div></div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- ─── NAV ─── -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#insights" class="nav-link">🧠 Core Insights</a>
+    <a href="#creatives" class="nav-link">🎨 Creative Gallery</a>
+    <a href="#tree" class="nav-link">🌳 Content Tree</a>
+    <a href="#formats" class="nav-link">🎬 Formats Mới</a>
+    <a href="#priority" class="nav-link">📊 Ưu Tiên</a>
+    <a href="#production" class="nav-link">⚡ Production Tips</a>
+    <a href="#rollout" class="nav-link">🚀 Rollout Plan</a>
+    <a href="#warning" class="nav-link">⚠️ Cảnh Báo</a>
+    <a href="#roadmap" class="nav-link">🗂️ Creatives Roadmap</a>
+  </div>
+</nav>
+
+<!-- ─── MAIN ─── -->
+<div class="main">
+
+  <!-- ─── SECTION 1: CORE INSIGHTS ─── -->
+  <section class="section" id="insights">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <div class="section-info">
+        <div class="section-tag">Bóc Tách Insight</div>
+        <h2 class="section-title">3 Tử Huyệt Tâm Lý — Vì Sao 9 Creatives Từng Rất Rẻ</h2>
+        <p class="section-desc">Tổng hợp từ nhiều AI. Điểm chung không phải thiết kế đẹp — mà là chúng chạm đúng 3 vùng cảm xúc cực mạnh của người Việt.</p>
+      </div>
+    </div>
+
+    <!-- Master Insight -->
+    <div class="formula-box" style="margin-bottom:32px;">
+      <div class="formula-label">Master Insight — Đồng thuận tất cả AI</div>
+      <div style="font-size:clamp(16px,3vw,26px); font-weight:900; color:var(--gold-light); line-height:1.4;">"Cờ Tỷ Phú không phải bàn cờ —<br/>mà là canvas ký ức của riêng mỗi người"</div>
+      <p style="margin-top:16px; color:var(--muted); font-size:14px; line-height:1.7;">Người dùng tải game <em style="color:var(--text)">không phải vì muốn nhìn thấy một cái bàn cờ vuông vức</em>. Họ tải vì thấy một thứ quen thuộc xuất hiện bất ngờ trong bối cảnh Cờ Tỷ Phú → nhận diện → tò mò → trigger ký ức → hành động.</p>
+    </div>
+
+    <div class="grid-3">
+      <!-- Insight 1 -->
+      <div class="insight-card nostalgia">
+        <div class="insight-icon">🎮</div>
+        <div class="insight-label">Insight #1 · Nostalgia Trigger</div>
+        <div class="insight-title">"Tấm Vé Khứ Hồi Tuổi Thơ"</div>
+        <div class="insight-en">Childhood Nostalgia • Memory Activation</div>
+        <div class="insight-body">Người chơi tải game vì muốn sống lại ký ức trưa hè trải tờ cờ giấy 2 ngàn đồng ra chơi cùng lũ bạn xóm. Không phải vì thích cơ chế lắc xúc xắc — mà vì muốn trở về.</div>
+        <div class="insight-evidence">
+          <strong>Bằng chứng:</strong> Hugo (TV show hot 2004-2008), Doraemon, Oggy, Tintin — "ủa con này hồi nhỏ mình chơi" → click ngay. Bàn cờ kiểu giấy cũ rách, font chữ retro tạo sự thân thuộc và tin tưởng tức thì.
+        </div>
+      </div>
+
+      <!-- Insight 2 -->
+      <div class="insight-card local">
+        <div class="insight-icon">🗺️</div>
+        <div class="insight-label">Insight #2 · Hyper-Localization</div>
+        <div class="insight-title">"Mộng Đại Gia & Thâu Tóm Bản Địa"</div>
+        <div class="insight-en">Local Pride • Ownership Fantasy • Power Trip</div>
+        <div class="insight-body">Mua một con phố vô danh ở Mỹ trong game gốc rất nhàm chán. Nhưng cảm giác cầm tiền tỷ MUA ĐỨT Phố đi bộ Nguyễn Huệ hay thu thuế ở Chợ Bến Thành mang lại sự thỏa mãn, quyền lực và tính "khè" bạn bè.</div>
+        <div class="insight-evidence">
+          <strong>Bằng chứng:</strong> Board map VN (Hai Bà Trưng, Vịnh Hạ Long, Hội An, Bến Thành), tên đường phố VN (Nguyễn Thái Học, Lê Lợi, Bến xe Miền Đông). Đặc biệt hiệu quả với Việt kiều xa quê (diaspora).
+        </div>
+      </div>
+
+      <!-- Insight 3 -->
+      <div class="insight-card drama">
+        <div class="insight-icon">😈</div>
+        <div class="insight-label">Insight #3 · Schadenfreude & Drama</div>
+        <div class="insight-title">"Sự Hả Hê & Hủy Diệt Tình Bạn"</div>
+        <div class="insight-en">Friendship Destruction • Social Drama • Gacha Rush</div>
+        <div class="insight-body">Niềm vui lớn nhất của Cờ Tỷ Phú không phải là mình giàu — mà là cảm giác cay cú đổ xúc xắc (gacha) và khoảnh khắc hả hê tột độ khi nhìn thằng bạn thân dẫm vào ô Khách sạn của mình rồi phá sản trắng tay.</div>
+        <div class="insight-evidence">
+          <strong>Bằng chứng:</strong> Các ô "?", "Khí vận", "Vào tù" được làm nổi bật mạnh. Hình ảnh ôm túi tiền, gương mặt đắc ý vs mặt tụt hậu — tension giữa 2 người chơi tạo drama tự nhiên.
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Formula -->
+    <div class="formula-box">
+      <div class="formula-label">Công Thức CPI Tốt — Đúc Kết Từ 9 Creatives</div>
+      <div class="formula-eq">
+        <div class="term">IP / Thế giới quen thuộc</div>
+        <div class="op">×</div>
+        <div class="term">Board Cờ Tỷ Phú</div>
+        <div class="op">=</div>
+        <div class="term" style="border-color:rgba(46,196,182,0.4); color:var(--green);">CPI Tốt</div>
+      </div>
+      <div class="formula-result">
+        Người dùng thấy quen → tò mò xem board → nhớ tuổi thơ → tải game<br/>
+        <strong>Nhưng:</strong> Khi cả market đã quen mặt "bàn cờ + nhân vật hoạt hình" → Ad Fatigue → CTR tụt → CPI tăng. <strong>Cần xoay trục format, GIỮ nguyên insight.</strong>
+      </div>
+    </div>
+
+    <!-- Bonus Insight: 4th -->
+    <div style="margin-top:20px;">
+      <div class="card" style="border-color:rgba(168,85,247,0.2); background:rgba(168,85,247,0.04);">
+        <div style="display:flex;gap:20px;align-items:flex-start;">
+          <div style="font-size:40px;flex-shrink:0;">🚀</div>
+          <div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--purple-light);margin-bottom:6px;">Insight Bổ Sung #4 · Aspiration Fantasy</div>
+            <div style="font-size:18px;font-weight:800;margin-bottom:8px;">"Male Fantasy & Giấc Mộng Làm Giàu"</div>
+            <div style="font-size:14px;color:#aaaacc;line-height:1.7;">Độc lập với nostalgia — audience bị thu hút bởi aesthetic tương lai (cyberpunk, dark fantasy) và mô típ "Rags to Riches": từ kẻ bần hàn → tỷ phú nhờ cú đổ xúc xắc lucky. Nếu CPI ổn dù không có IP quen → chứng tỏ <em style="color:var(--purple-light)">aspiration fantasy</em> là trigger độc lập song song với nostalgia.</div>
+            <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+              <span style="font-size:11px;padding:4px 10px;border-radius:100px;background:rgba(168,85,247,0.15);color:var(--purple-light);font-weight:600;">Level 1 Crook vs Level 99 Boss</span>
+              <span style="font-size:11px;padding:4px 10px;border-radius:100px;background:rgba(168,85,247,0.15);color:var(--purple-light);font-weight:600;">Cyberpunk / Sci-fi</span>
+              <span style="font-size:11px;padding:4px 10px;border-radius:100px;background:rgba(168,85,247,0.15);color:var(--purple-light);font-weight:600;">Dark / Steampunk</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SECTION 2: CREATIVE GALLERY + ANALYSIS ─── -->
+  <section class="section" id="creatives">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <div class="section-info">
+        <div class="section-tag">Creative Gallery & Phân Tích</div>
+        <h2 class="section-title">9 Creatives — Bóc Tách Từng Nhóm</h2>
+        <p class="section-desc">Click vào ảnh để xem phóng to. Mỗi nhóm creative ứng với một insight cụ thể và level CPI khác nhau.</p>
+      </div>
+    </div>
+
+    <!-- GROUP 1: Real Board -->
+    <div style="margin-bottom:48px;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+        <div style="width:40px;height:2px;background:var(--gold);"></div>
+        <div style="font-size:13px;font-weight:700;color:var(--gold);letter-spacing:1px;text-transform:uppercase;">Nhóm A — Real Board · Bàn Cờ Thật</div>
+        <div class="ca-cpi-badge">📍 CPI Baseline</div>
+      </div>
+      <div class="creative-analysis">
+        <div style="display:flex;gap:12px;flex-direction:column;">
+          <div class="ca-image-wrap" onclick="openLightbox(this.querySelector('img').src)">
+            <div class="ca-group-label">Hugo · Real Board</div>
+            <img src="creatives/260315_Banner_Real Board Ver2_Hugo.jpg" alt="Hugo Real Board" loading="lazy"/>
+          </div>
+          <div class="ca-image-wrap" onclick="openLightbox(this.querySelector('img').src)">
+            <div class="ca-group-label">Doraemon & Nobita · Real Board</div>
+            <img src="creatives/260315_Banner_Real Board Ver2_Doraemon&Nobita.jpg" alt="Doraemon Nobita Real Board" loading="lazy"/>
+          </div>
+          <div class="ca-image-wrap" onclick="openLightbox(this.querySelector('img').src)">
+            <div class="ca-group-label">Board Ver3 · Real photo</div>
+            <img src="creatives/260320_Banner_Real Board Ver3.png" alt="Real Board Ver3" loading="lazy"/>
+          </div>
+        </div>
+        <div class="ca-analysis">
+          <div class="ca-title">Nhóm Real Board: Authentic & Trust-Building</div>
+          <div style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:12px;">Hoạt hình 8x-9x đặt lên bàn cờ vật lý thật — tạo cảm giác authentic. Người xem nghĩ <em style="color:var(--text)">"ủa con này hồi nhỏ mình chơi"</em> rồi tò mò board trông như thế nào trong game.</div>
+          <div class="ca-insights">
+            <div class="ca-insight-item">
+              <strong>✅ Điểm mạnh: Authenticity</strong>
+              Bàn cờ thật = proof of concept. Người dùng hiểu ngay đây là game Cờ Tỷ Phú quen thuộc, không có sự lạ lẫm. Trust được build ngay từ giây đầu.
+            </div>
+            <div class="ca-insight-item">
+              <strong>✅ Biểu tượng Hugo: Nostalgia đỉnh cao</strong>
+              Hugo (Vui cùng Hugo, hot 2004-2008) = nostalgia cực sâu với thế hệ 25-40. Nhìn thấy là nhớ ngay, dừng scroll tức thời.
+            </div>
+            <div class="ca-insight-item">
+              <strong>✅ Doraemon/Nobita: Universal Appeal</strong>
+              Không giới hạn thế hệ — từ trẻ em đến 40+ đều nhận ra. Vibe an toàn, vui nhộn, gia đình thân thiện.
+            </div>
+            <div class="ca-insight-item">
+              <strong>⚠ Hạn chế: Static, bị "đọc hết" trong 1s</strong>
+              Người xem nhìn 1 giây là hiểu hết layout → không có lý do để dừng lại lâu hơn. Ad fatigue đến sớm.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GROUP 2: AI Board IP -->
+    <div style="margin-bottom:48px;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+        <div style="width:40px;height:2px;background:var(--green);"></div>
+        <div style="font-size:13px;font-weight:700;color:var(--green);letter-spacing:1px;text-transform:uppercase;">Nhóm B — AI Board + IP Quen · Performance Tốt Nhất</div>
+        <div class="ca-cpi-badge" style="background:rgba(46,196,182,0.1);border-color:rgba(46,196,182,0.3);color:var(--green);">🏆 CPI Tốt Nhất Nhóm</div>
+      </div>
+      <div class="creative-analysis">
+        <div style="display:flex;gap:12px;flex-direction:column;">
+          <div class="ca-image-wrap" onclick="openLightbox(this.querySelector('img').src)">
+            <div class="ca-group-label">Hugo Colorful · AI Generated</div>
+            <img src="creatives/260326_Banner_AI Board_Hugo_Colorful.png" alt="Hugo Colorful AI" loading="lazy"/>
+          </div>
+          <div class="ca-image-wrap" onclick="openLightbox(this.querySelector('img').src)">
+            <div class="ca-group-label">Oggy · AI Generated</div>
+            <img src="creatives/260327_Banner_AI Board_Oggy_5.png" alt="Oggy AI" loading="lazy"/>
+          </div>
+          <div class="ca-image-wrap" onclick="openLightbox(this.querySelector('img').src)">
+            <div class="ca-group-label">Tintin · AI Generated</div>
+            <img src="creatives/260402_Banner_AI Board_Tintin_3.png" alt="Tintin AI" loading="lazy"/>
+          </div>
+        </div>
+        <div class="ca-analysis">
+          <div class="ca-title">Nhóm AI Board + IP: Visual Mạnh × Nhận Diện Cao</div>
+          <div style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:12px;">AI cho phép visual đẹp hơn, "choáng" hơn, nhưng vẫn giữ được yếu tố nhận diện IP. Đây là lý do nhóm này vượt trội về CPI — <em style="color:var(--text)">best of both worlds</em>.</div>
+          <div class="ca-insights">
+            <div class="ca-insight-item">
+              <strong>🏆 Oggy & The Cockroaches: Viral Nostalgia</strong>
+              Thế hệ 9x-2000s. Vibe vui nhộn, chaotic — phù hợp với tính cách "hủy diệt tình bạn" của Cờ Tỷ Phú. Oggy chạy/bị đuổi = metaphor hoàn hảo cho cơn hoảng loạn khi dẫm ô phạt.
+            </div>
+            <div class="ca-insight-item">
+              <strong>🏆 Tintin: Đa thế hệ, Cross-format</strong>
+              Thu hút cả thế hệ đọc truyện tranh lẫn xem phim. Aesthetic thanh lịch, trưởng thành hơn — target được audience 25-45 không thích vibe trẻ con.
+            </div>
+            <div class="ca-insight-item">
+              <strong>🏆 Hugo Colorful: Nostalgia × Visual WOW</strong>
+              Colorful AI version của Hugo = nâng cấp visual mạnh so với real board, nhưng nostalgia trigger không thay đổi. "Màu sắc bắt mắt hơn bao giờ hết mà vẫn là Hugo tao nhớ!"
+            </div>
+            <div class="ca-insight-item">
+              <strong>🛑 Risk: Bản quyền IP</strong>
+              Scale lớn = risk cao. Cần chuyển sang AI archetype/parody. Xem Section ⚠️ Warning.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GROUP 3: Thuần Việt + Male Fantasy -->
+    <div style="margin-bottom:48px;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+        <div style="width:40px;height:2px;background:var(--purple-light);"></div>
+        <div style="font-size:13px;font-weight:700;color:var(--purple-light);letter-spacing:1px;text-transform:uppercase;">Nhóm C — National Pride & Male Fantasy · Angle Độc lập</div>
+        <div class="ca-cpi-badge" style="background:rgba(168,85,247,0.1);border-color:rgba(168,85,247,0.3);color:var(--purple-light);">⚡ CPI Stable</div>
+      </div>
+      <div class="creative-analysis">
+        <div style="display:flex;gap:12px;flex-direction:column;">
+          <div class="ca-image-wrap" onclick="openLightbox(this.querySelector('img').src)">
+            <div class="ca-group-label">Hai Bà Trưng · AI Board</div>
+            <img src="creatives/260325_Banner_AI Board_HaiBaTrung.png" alt="Hai Ba Trung AI Board" loading="lazy"/>
+          </div>
+          <div class="ca-image-wrap" onclick="openLightbox(this.querySelector('img').src)">
+            <div class="ca-group-label">Male Fantasy · Dark + Mech</div>
+            <img src="creatives/260327_Banner_AI Board_MaleFantasy_2.png" alt="Male Fantasy AI" loading="lazy"/>
+          </div>
+          <div class="ca-image-wrap" onclick="openLightbox(this.querySelector('img').src)">
+            <div class="ca-group-label">Mixed Ver1 · AI Board</div>
+            <img src="creatives/260326_Banner_AI Board_Mixed Ver1.png" alt="Mixed Ver1 AI" loading="lazy"/>
+          </div>
+        </div>
+        <div class="ca-analysis">
+          <div class="ca-title">Nhóm National Pride + Fantasy: Phân Segment Sắc Nét</div>
+          <div style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:12px;">Hai angle hoàn toàn khác nhau nhưng đều được test để xác định trigger nào hoạt động độc lập với nostalgia IP.</div>
+          <div class="ca-insights">
+            <div class="ca-insight-item">
+              <strong>🇻🇳 Hai Bà Trưng: National Identity × Local Pride</strong>
+              Không phải nostalgia cá nhân — là national identity. Board có Tháp Chàm, Vịnh Hạ Long, Lễ hội dân gian → người Việt thấy "game này là của mình." Đặc biệt mạnh với diaspora (Việt kiều).
+            </div>
+            <div class="ca-insight-item">
+              <strong>⚡ Mixed Ver1: Hybrid Approach</strong>
+              Kết hợp nhiều yếu tố — test để xem sự kết hợp có nhân hiệu quả lên không. Dữ liệu từ variant này giúp xác định weight của từng trigger.
+            </div>
+            <div class="ca-insight-item">
+              <strong>🤖 Male Fantasy / Dark Mech: Aspiration Thuần</strong>
+              Ít nostalgia nhất trong batch. Nếu CPI vẫn ổn → chứng tỏ <em style="color:var(--purple-light)">aspiration + visual WOW đủ sức kéo download riêng</em> — mở ra cả sub-segment audience mới khác hẳn.
+            </div>
+            <div class="ca-insight-item">
+              <strong>📊 Insight từ Data</strong>
+              So sánh CPI giữa Hai Bà Trưng (local pride) và Male Fantasy (aspiration) cho biết audience VN bị kéo bởi cultural identity mạnh hơn hay fantasy power mạnh hơn. Đây là A/B test quan trọng.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ─── SECTION 3: CONTENT TREE ─── -->
+  <section class="section" id="tree">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <div class="section-info">
+        <div class="section-tag">Content Tree — Toàn Diện</div>
+        <h2 class="section-title">Bản Đồ Ý Tưởng — Tất Cả Angle Đã Tổng Hợp</h2>
+        <p class="section-desc">Từ 3 root insights → 3 nhánh chính → 10+ sub-angles khác nhau. Càng đa dạng càng nhiều variation để test.</p>
+      </div>
+    </div>
+
+    <!-- Root -->
+    <div class="tree-root">
+      <div class="label">Root Insight · Đồng thuận toàn bộ AI</div>
+      <div class="title">Cờ Tỷ Phú = <em>Ký Ức Chung</em> × <em>Giấc Mơ Giàu Sang</em><br/>trong một thế giới <em>Thuần Việt</em></div>
+      <p style="margin-top:12px;font-size:13px;color:var(--muted);">Người dùng không tải vì hay — họ tải vì <em style="color:var(--text)">nhận ra một phần tuổi thơ của mình</em>. Nhận diện → Tò mò → Ký ức → Hành động.</p>
+    </div>
+
+    <!-- 3 branches -->
+    <div class="tree-branches">
+
+      <!-- Branch 1: Nostalgia -->
+      <div class="branch b1">
+        <div class="branch-header">
+          <div class="branch-icon">🎮</div>
+          <div>
+            <div style="font-size:11px;color:var(--gold);letter-spacing:1px;text-transform:uppercase;font-weight:700;margin-bottom:2px;">Nhánh 1</div>
+            Nostalgia & IP
+          </div>
+        </div>
+        <div class="branch-leaves">
+          <div class="leaf"><div class="leaf-dot"></div><div><strong style="color:var(--text);">IP Thế Hệ 8x-9x-2000s</strong><br/>Conan, Pokémon, Dragon Ball, Naruto, One Piece, Sailor Moon, Digimon</div></div>
+          <div class="leaf"><div class="leaf-dot"></div><div><strong style="color:var(--text);">IP Đã Test Tốt</strong><br/>Hugo, Doraemon/Nobita, Oggy, Tintin → AI Archetype version để tránh copyright</div></div>
+          <div class="leaf"><div class="leaf-dot"></div><div><strong style="color:var(--text);">Meme & Văn Hóa Đại Chúng VN</strong><br/>SpongeBob, Tom & Jerry, Mèo Mun, nhân vật viral TikTok</div></div>
+          <div class="leaf"><div class="leaf-dot"></div><div><strong style="color:var(--text);">Âm Thanh Kích Hoạt</strong><br/>Tiếng lắc xúc xắc ASMR, nhạc thiếu nhi 90s remix lo-fi, tiếng lật tiền giấy</div></div>
+          <div class="leaf"><div class="leaf-dot"></div><div><strong style="color:var(--text);">Visual Retro Trigger</strong><br/>Filter grain cũ, font chữ retro, bàn cờ giấy mỏng, token nhựa vỡ màu</div></div>
+          <div class="leaf"><div class="leaf-dot"></div><div><strong style="color:var(--text);">Storytelling "Hồi Đó vs Bây Giờ"</strong><br/>Flashback trẻ con 90s → người lớn chơi mobile cùng nhau cười</div></div>
+        </div>
+      </div>
+
+      <!-- Branch 2: Local Pride -->
+      <div class="branch b2">
+        <div class="branch-header">
+          <div class="branch-icon">🗺️</div>
+          <div>
+            <div style="font-size:11px;color:var(--green);letter-spacing:1px;text-transform:uppercase;font-weight:700;margin-bottom:2px;">Nhánh 2</div>
+            Local Pride & Vietnam
+          </div>
+        </div>
+        <div class="branch-leaves">
+          <div class="leaf"><div class="leaf-dot"></div><div><strong style="color:var(--text);">Landmark Nổi Tiếng</strong><br/>Phố cổ Hội An, Vịnh Hạ Long, Đà Lạt, Phú Quốc, Chợ Bến Thành, Phố đi bộ HN</div></div>
+          <div class="leaf"><div class="leaf-dot"></div><div><strong style="color:var(--text);">Địa Danh Nostalgic</strong><br/>Sài Gòn xưa, Hà Nội phố cổ retro, Bến xe Miền Đông, Bến xe Lục Tỉnh</div></div>
+          <div class="leaf"><div class="leaf-dot"></div><div><strong style="color:var(--text);">Nhân Vật Lịch Sử VN</strong><br/>Hai Bà Trưng, Vua Hùng, nhân vật dân gian cầm tiền chơi Cờ Tỷ Phú</div></div>
+          <div class="leaf"><div class="leaf-dot"></div><div><strong style="color:var(--text);">POV "Chúa Tể BĐS VN"</strong><br/>Quay cảnh thật đường phố → UI game pop up "Mua đứt khu vực này? 50 Tỷ"</div></div>
+          <div class="leaf"><div class="leaf-dot"></div><div><strong style="color:var(--text);">Du Lịch Fantasy</strong><br/>Nhân vật đến bãi biển VN → tung xúc xắc → xây resort ngay tại đó</div></div>
+          <div class="leaf"><div class="leaf-dot"></div><div><strong style="color:var(--text);">Diaspora Hook</strong><br/>"Nhớ quê không? Mua đứt Bến Thành từ nước ngoài đi" — hiệu quả với Việt kiều</div></div>
+        </div>
+      </div>
+
+      <!-- Branch 3: Drama & Fantasy -->
+      <div class="branch b3">
+        <div class="branch-header">
+          <div class="branch-icon">🔥</div>
+          <div>
+            <div style="font-size:11px;color:var(--red);letter-spacing:1px;text-transform:uppercase;font-weight:700;margin-bottom:2px;">Nhánh 3</div>
+            Drama, Fantasy & Aspiration
+          </div>
+        </div>
+        <div class="branch-leaves">
+          <div class="leaf"><div class="leaf-dot"></div><div><strong style="color:var(--text);">Friendship Drama</strong><br/>"Game nhân phẩm" — UGC người thật: xây khách sạn ở ô bạn, bạn phá sản → split-screen reaction</div></div>
+          <div class="leaf"><div class="leaf-dot"></div><div><strong style="color:var(--text);">Rags to Riches</strong><br/>Nhân vật nghèo ở Bến xe Lục Tỉnh → đổ xúc xắc → biến hình tỷ phú vest lấp lánh, siêu xe</div></div>
+          <div class="leaf"><div class="leaf-dot"></div><div><strong style="color:var(--text);">Male Fantasy Thuần</strong><br/>Cyberpunk / Dark / Steampunk aesthetic — không cần IP, visual WOW đủ pull</div></div>
+          <div class="leaf"><div class="leaf-dot"></div><div><strong style="color:var(--text);">Gameplay Fantasy 3D</strong><br/>Cờ tỷ phú tương lai, cờ tỷ phú ma quái, cờ tỷ phú K-pop — AI cinematic full</div></div>
+          <div class="leaf"><div class="leaf-dot"></div><div><strong style="color:var(--text);">ASMR Tactile</strong><br/>Cận cảnh xúc xắc jelly-jiggle, tiền vàng rớt leng keng, stop-motion creepy-cute</div></div>
+          <div class="leaf"><div class="leaf-dot"></div><div><strong style="color:var(--text);">Community Drama</strong><br/>"Luật nhà bạn là gì?" → poll, duet, stitch → organic reach tự nhiên cực cao</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Extended Ideas Grid -->
+    <div style="margin-top:8px;">
+      <div style="font-size:13px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:16px;">Ý Tưởng Mở Rộng — Từ Nhiều AI</div>
+      <div class="grid-4">
+        <div class="card" style="padding:20px;">
+          <div style="font-size:20px;margin-bottom:10px;">🌀</div>
+          <div style="font-size:13px;font-weight:700;margin-bottom:6px;">Lifestyle Integration</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.6;">Nhân vật hoạt hình xuất hiện trong đời thực VN (ngồi cà phê Sài Gòn, đi xe máy) → mở điện thoại chơi game. "Cuộc sống tỷ phú chỉ cách 1 ván"</div>
+        </div>
+        <div class="card" style="padding:20px;">
+          <div style="font-size:20px;margin-bottom:10px;">👨‍👩‍👧‍👦</div>
+          <div style="font-size:13px;font-weight:700;margin-bottom:6px;">Khoảnh Khắc Gia Đình</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.6;">3 thế hệ ngồi chơi sau Tết, ông/bà được cháu dạy. Chạy mạnh dịp Tết, Trung Thu, hè. Nữ 25-45 share nhiều nhất.</div>
+        </div>
+        <div class="card" style="padding:20px;">
+          <div style="font-size:20px;margin-bottom:10px;">🎭</div>
+          <div style="font-size:13px;font-weight:700;margin-bottom:6px;">Mini Drama Series</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.6;">"Khi bạn bè cùng chơi Cờ Tỷ Phú" — 3-5 tập ngắn sitcom style. Nhân vật quen thuộc cãi nhau, troll, lật kèo nhờ thẻ kỹ năng</div>
+        </div>
+        <div class="card" style="padding:20px;">
+          <div style="font-size:20px;margin-bottom:10px;">😂</div>
+          <div style="font-size:13px;font-weight:700;margin-bottom:6px;">Meme Template Hot</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.6;">Chèn nhân vật game vào meme trend hot FB/TikTok. "Cờ Tỷ Phú nhưng là cuộc sống thật" — mua đất bị ngân hàng siết, xây nhà bị lũ → lật kèo nhờ may mắn</div>
+        </div>
+        <div class="card" style="padding:20px;">
+          <div style="font-size:20px;margin-bottom:10px;">📱</div>
+          <div style="font-size:13px;font-weight:700;margin-bottom:6px;">Playable Ad / Demo</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.6;">Mini ván 15s với nhân vật quen → người dùng tương tác trực tiếp → conversion rate cao nhất. Phụ thuộc Meta hỗ trợ playable ad format.</div>
+        </div>
+        <div class="card" style="padding:20px;">
+          <div style="font-size:20px;margin-bottom:10px;">👤</div>
+          <div style="font-size:13px;font-weight:700;margin-bottom:6px;">Carousel "5 Cách Giàu"</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.6;">"5 cách chơi Cờ Tỷ Phú để giàu thật (không đùa)" — gamification tips dạng carousel. Shareble, save-worthy, tạo retention cao.</div>
+        </div>
+        <div class="card" style="padding:20px;">
+          <div style="font-size:20px;margin-bottom:10px;">🔮</div>
+          <div style="font-size:13px;font-weight:700;margin-bottom:6px;">Before/After Meme</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.6;">"Trước khi chơi CTP vs Sau khi chơi" — nhân vật nghèo → giàu dạng static meme. Chi phí sản xuất gần bằng 0, viral potential cao.</div>
+        </div>
+        <div class="card" style="padding:20px;">
+          <div style="font-size:20px;margin-bottom:10px;">🌐</div>
+          <div style="font-size:13px;font-weight:700;margin-bottom:6px;">Reveal / Curiosity Gap</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.6;">Mở đầu che khuất bàn cờ/nhân vật → reveal dần để tạo scroll-stop. "Emotion peak tại khoảnh khắc nhận ra" — cơ chế hero của format video ngắn.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SECTION 4: FORMAT MỚI ─── -->
+  <section class="section" id="formats">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <div class="section-info">
+        <div class="section-tag">Đập Bỏ Bàn Cờ — Formats Mới</div>
+        <h2 class="section-title">10 Format & Angle Content — Brief Sẵn Cho Team</h2>
+        <p class="section-desc">Giữ nguyên 3 Insights cốt lõi. Thay hoàn toàn format. Tập trung vào CẢM XÚC và HÀNH ĐỘNG, không phải bàn cờ tĩnh.</p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="gap:20px;">
+
+      <!-- F1 -->
+      <div class="format-card fc-teal">
+        <div class="format-header">
+          <div class="format-num">01</div>
+          <div class="format-tag">Insight #2 · Bản Địa</div>
+          <div class="format-title">Chúa Tể Bất Động Sản</div>
+          <div class="format-en">Real Estate King · AR/VFX POV</div>
+        </div>
+        <div class="format-body">
+          <div class="format-meta">
+            <span class="format-chip">📱 Video POV</span>
+            <span class="format-chip">🎥 AR/VFX</span>
+            <span class="format-chip">🎯 TikTok 15-30s</span>
+          </div>
+          <div class="format-desc">Cầm điện thoại quay cảnh thật ngoài đường (Chợ Bến Thành, phố sầm uất). UI game pop up: "Mua đứt khu vực này? Giá: 50 Tỷ". Người chơi bấm MUA → tòa nhà 3D khổng lồ rớt từ trời xuống đè lên cảnh thật + Ka-ching!</div>
+          <div class="format-scenario">
+            <strong>Kịch Bản</strong>
+            Cảnh thật → UI game overlay → tap MUA → VFX building drop → tiền mưa → CTA tải game
+          </div>
+          <div class="format-hook">
+            <strong>Hook / Caption</strong>
+            "Cầm 200 củ mua đứt Chợ Bến Thành? Làm đại gia Sài Gòn chỉ sau 1 đêm."
+          </div>
+        </div>
+      </div>
+
+      <!-- F2 -->
+      <div class="format-card fc-red">
+        <div class="format-header">
+          <div class="format-num">02</div>
+          <div class="format-tag">Insight #3 · Drama</div>
+          <div class="format-title">Tiểu Phẩm Hủy Diệt</div>
+          <div class="format-en">Friendship Destruction · UGC Split-Screen</div>
+        </div>
+        <div class="format-body">
+          <div class="format-meta">
+            <span class="format-chip">👥 UGC Real People</span>
+            <span class="format-chip">✂️ Split-Screen</span>
+            <span class="format-chip">🎬 Reels 30-45s</span>
+          </div>
+          <div class="format-desc">Nửa trên: 2 người bạn ngồi cafe, một người cười sung sướng, người kia đập bàn cay cú. Nửa dưới: gameplay cắt đúng khoảnh khắc nhân vật dẫm ô đóng thuế, phá sản trắng tay.</div>
+          <div class="format-scenario">
+            <strong>Kịch Bản</strong>
+            "Mày ác vừa thôi, xây 3 cái khách sạn 5 sao ở Bến xe Miền Đông để tao phá sản à??" → gameplay reaction
+          </div>
+          <div class="format-hook">
+            <strong>Hook / Caption</strong>
+            "Game nhân phẩm thử thách tình bạn. Chơi xong block nhau luôn!"
+          </div>
+        </div>
+      </div>
+
+      <!-- F3 -->
+      <div class="format-card fc-gold">
+        <div class="format-header">
+          <div class="format-num">03</div>
+          <div class="format-tag">Insight #1 · Nostalgia</div>
+          <div class="format-title">Chuyển Giao Tuổi Thơ</div>
+          <div class="format-en">Childhood to Mobile · Before-After Transition</div>
+        </div>
+        <div class="format-body">
+          <div class="format-meta">
+            <span class="format-chip">✨ Video Transition</span>
+            <span class="format-chip">📸 Before-After</span>
+            <span class="format-chip">⏱️ 15-20s</span>
+          </div>
+          <div class="format-desc">Cận cảnh đôi tay lật giở tờ Cờ Tỷ Phú giấy mỏng cũ, tung 2 viên xúc xắc. Khoảnh khắc xúc xắc chạm giấy → Flash sáng lóa → Transition sang Gameplay 3D mobile cực mượt, tiền vàng bắn tung tóe.</div>
+          <div class="format-scenario">
+            <strong>Kịch Bản</strong>
+            Grain filter retro → tay lắc xúc xắc → flash → gameplay 3D hiện đại → tiền vàng explosion
+          </div>
+          <div class="format-hook">
+            <strong>Hook / Caption</strong>
+            "Cờ tỷ phú giấy 5k của tuổi thơ nay đã có bản Mobile cực cuốn."
+          </div>
+        </div>
+      </div>
+
+      <!-- F4 -->
+      <div class="format-card fc-purple">
+        <div class="format-header">
+          <div class="format-num">04</div>
+          <div class="format-tag">Insight #4 · Fantasy</div>
+          <div class="format-title">Khởi Nghiệp Đổi Đời</div>
+          <div class="format-en">Rags to Riches · 3D Progression Animation</div>
+        </div>
+        <div class="format-body">
+          <div class="format-meta">
+            <span class="format-chip">🎮 3D Animation</span>
+            <span class="format-chip">📈 Progression</span>
+            <span class="format-chip">👑 Rags to Riches</span>
+          </div>
+          <div class="format-desc">Nhân vật rách rưới, xe đạp cà tàng ở Bến xe Lục Tỉnh, 50k trong túi. Đổ xúc xắc trúng "Khí Vận" → hòm vàng 100 Tỷ → biến hình: vest lấp lánh, siêu xe, tòa tháp chọc trời đè bẹp đối thủ. Motif "trùm" của Casual Game.</div>
+          <div class="format-scenario">
+            <strong>Visual Progression</strong>
+            Lều tranh → Nhà ngói → Chung cư → Siêu biệt thự + siêu xe (Level 1 → Level 99)
+          </div>
+          <div class="format-hook">
+            <strong>Hook / Caption</strong>
+            "Từ khố rách áo ôm thành Chủ tịch vạn người nể chỉ sau 3 lượt đổ xúc xắc."
+          </div>
+        </div>
+      </div>
+
+      <!-- F5 -->
+      <div class="format-card fc-gold">
+        <div class="format-header">
+          <div class="format-num">05</div>
+          <div class="format-tag">Nostalgia · Sensory</div>
+          <div class="format-title">ASMR & Tactile Simulation</div>
+          <div class="format-en">Satisfying / ASMR · Material Simulation</div>
+        </div>
+        <div class="format-body">
+          <div class="format-meta">
+            <span class="format-chip">🔊 ASMR</span>
+            <span class="format-chip">👁️ Satisfying</span>
+            <span class="format-chip">💰 Zero Budget</span>
+          </div>
+          <div class="format-desc">Không cần cốt truyện. Cận cảnh macro xúc xắc đổ nảy cực chân thực. Token stop-motion creepy-cute. Tiền vàng rớt leng keng. Các khối nhà rớt xuống với hiệu ứng jelly-jiggle. Nhạc 90s lo-fi remix. Stop rate cực cao.</div>
+          <div class="format-scenario">
+            <strong>Hook Không Cần Lời</strong>
+            [Âm thanh lắc hộp xúc xắc] — tiếng xào xạo trong hộp thiếc → Text overlay: "Tiếng này có đưa bạn về đâu không?"
+          </div>
+          <div class="format-hook">
+            <strong>Lợi Thế</strong>
+            Smartphone + bàn cờ thật là đủ. Không cần budget. Stop rate rất cao vì âm thanh quen lạ.
+          </div>
+        </div>
+      </div>
+
+      <!-- F6 -->
+      <div class="format-card fc-blue">
+        <div class="format-header">
+          <div class="format-num">06</div>
+          <div class="format-tag">Community · Viral</div>
+          <div class="format-title">Thử Thách Tranh Luận Cộng Đồng</div>
+          <div class="format-en">Community Challenge · Poll & Debate</div>
+        </div>
+        <div class="format-body">
+          <div class="format-meta">
+            <span class="format-chip">🗳️ Poll / Debate</span>
+            <span class="format-chip">🔁 Duet / Stitch</span>
+            <span class="format-chip">📣 Organic Seeding</span>
+          </div>
+          <div class="format-desc">CPM thấp nhất, comment cao nhất. "Nhà ai cũng có luật riêng khi chơi Cờ Tỷ Phú — luật nhà bạn là gì?" → Creator kể luật nhà mình → kêu gọi duet kể luật người xem. Seeding tranh luận: "Có được vay tiền ngân hàng không?"</div>
+          <div class="format-scenario">
+            <strong>Cách Triển Khai</strong>
+            "Luật nhà tao: tiền đậu ở giữa, ai dừng ô giữa lấy hết" → poll đồng ý/không → "Ai hay gian lận nhất nhà?" → tag bạn bè
+          </div>
+          <div class="format-hook">
+            <strong>Chiến Thuật</strong>
+            Dùng seeding organic trước khi boost paid. Nên có 3-5 creator seed đồng thời. Dùng UGC làm social proof cho paid creative.
+          </div>
+        </div>
+      </div>
+
+      <!-- F7 -->
+      <div class="format-card fc-teal">
+        <div class="format-header">
+          <div class="format-num">07</div>
+          <div class="format-tag">Local Pride · Tourism</div>
+          <div class="format-title">Nhân Vật Tuổi Thơ Làm Rich</div>
+          <div class="format-en">Character-Driven Storytelling · Series</div>
+        </div>
+        <div class="format-body">
+          <div class="format-meta">
+            <span class="format-chip">🎭 Character Story</span>
+            <span class="format-chip">📱 Reels 6-15s</span>
+            <span class="format-chip">🔄 Carousel Series</span>
+          </div>
+          <div class="format-desc">Hugo AI/Archetype troll đối thủ, con mèo máy xanh dùng túi thần kỳ mua đất, nhân vật Oggy-style bị đuổi khỏi nhà rồi lật kèo thắng lớn. Dùng AI archetype — không copy 100% IP nhưng giữ vibe tuổi thơ.</div>
+          <div class="format-scenario">
+            <strong>Series Carousel</strong>
+            "1 ngày làm tỷ phú cùng Hugo": ảnh 1 Hugo nghèo → ảnh 5 Hugo ngồi xe sang → ảnh cuối CTA. Before-After meme: Trước/Sau khi chơi CTP.
+          </div>
+          <div class="format-hook">
+            <strong>Hook</strong>
+            "Phố cổ Hà Nội, chợ Bến Thành, Hội An... tất cả đều có trong ván cờ này."
+          </div>
+        </div>
+      </div>
+
+      <!-- F8 -->
+      <div class="format-card fc-orange">
+        <div class="format-header">
+          <div class="format-num">08</div>
+          <div class="format-tag">Aspiration · Storytelling</div>
+          <div class="format-title">Hành Trình Du Lịch Fantasy</div>
+          <div class="format-en">Travel Fantasy · 3D Disney-Pixar Style</div>
+        </div>
+        <div class="format-body">
+          <div class="format-meta">
+            <span class="format-chip">🏖️ Travel Theme</span>
+            <span class="format-chip">🎬 3D Disney-Pixar</span>
+            <span class="format-chip">🌊 Landmark VN</span>
+          </div>
+          <div class="format-desc">Nhân vật bước đến bãi biển VN tuyệt đẹp → thay vì tắm biển, tung xúc xắc khổng lồ → "Ting" → nguyên khu resort mang tên người chơi xây lên chớp nhoáng. "Bán trải nghiệm đi du lịch bằng cách mua đứt khu du lịch đó."</div>
+          <div class="format-scenario">
+            <strong>Hook</strong>
+            "Top các địa điểm lý tưởng nhất để đi trốn dịp lễ này" → bất ngờ reveal là game
+          </div>
+          <div class="format-hook">
+            <strong>Caption</strong>
+            "Không cần booking khách sạn. Mua đứt resort luôn đi cho nhanh."
+          </div>
+        </div>
+      </div>
+
+      <!-- F9 -->
+      <div class="format-card fc-purple">
+        <div class="format-header">
+          <div class="format-num">09</div>
+          <div class="format-tag">Aspiration · Cinematic</div>
+          <div class="format-title">Cinematic Aspiration Thuần</div>
+          <div class="format-en">Realistic Aspiration · Cinematics No IP</div>
+        </div>
+        <div class="format-body">
+          <div class="format-meta">
+            <span class="format-chip">🎬 Cinematic</span>
+            <span class="format-chip">🤖 AI Realistic</span>
+            <span class="format-chip">📊 Test Segment</span>
+          </div>
+          <div class="format-desc">Người thật (hoặc AI realistic) từ sinh viên nghèo → tỷ phú chỉ sau vài ván. Không có nhân vật hoạt hình. Nếu CPI ổn → chứng minh aspiration fantasy là trigger độc lập, không cần nostalgia IP. Mở ra sub-segment audience mới hoàn toàn.</div>
+          <div class="format-scenario">
+            <strong>Voice-over</strong>
+            "Chỉ cần 1 ván, bạn đã có thể thay đổi cuộc đời." — Cyberpunk / Dark / Steampunk visual backdrop.
+          </div>
+          <div class="format-hook">
+            <strong>Caption</strong>
+            "Không cần xuất thân. Chỉ cần 1 lượt đổ xúc xắc đúng thời điểm."
+          </div>
+        </div>
+      </div>
+
+      <!-- F10 -->
+      <div class="format-card fc-gold">
+        <div class="format-header">
+          <div class="format-num">10</div>
+          <div class="format-tag">Nostalgia · UGC</div>
+          <div class="format-title">UGC Kể Chuyện Thật</div>
+          <div class="format-en">Authentic UGC · Real Stories · Voiceover</div>
+        </div>
+        <div class="format-body">
+          <div class="format-meta">
+            <span class="format-chip">👤 UGC Người Thật</span>
+            <span class="format-chip">🎙️ Voiceover</span>
+            <span class="format-chip">📸 Ảnh Thật</span>
+          </div>
+          <div class="format-desc">Skit: 2 đứa trẻ (flashback filter cũ) tranh cãi vì "ăn gian" → cut sang 2 người lớn đang chơi game, cùng cười. Voiceover hoài niệm thật. Ảnh cũ thật của người dùng lồng ghép gameplay.</div>
+          <div class="format-scenario">
+            <strong>Voiceover</strong>
+            "Bàn cờ đó mình chơi suốt hè lớp 5..." → "Giờ chơi được mọi lúc, không cần hàng xóm cho mượn nữa"
+          </div>
+          <div class="format-hook">
+            <strong>Hook</strong>
+            "Hồi đó tranh nhau tờ 500 triệu giả… Bây giờ chơi thật trên điện thoại."
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── SECTION 5: PRIORITY TABLE ─── -->
+  <section class="section" id="priority">
+    <div class="section-header">
+      <div class="section-num">05</div>
+      <div class="section-info">
+        <div class="section-tag">Ma Trận Ưu Tiên</div>
+        <h2 class="section-title">Xếp Hạng Format — Hiệu Quả × Chi Phí Sản Xuất</h2>
+        <p class="section-desc">Tổng hợp gợi ý priority từ nhiều AI — sắp xếp để tối ưu resource và tốc độ ra content.</p>
+      </div>
+    </div>
+
+    <div class="card" style="padding:0;overflow:hidden;">
+      <table class="priority-table">
+        <thead>
+          <tr>
+            <th style="width:50px">Rank</th>
+            <th>Format / Angle</th>
+            <th>Insight Khai Thác</th>
+            <th>Platform</th>
+            <th>Budget Sản Xuất</th>
+            <th>Dự Kiến Hiệu Quả</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="rank">1</td>
+            <td>
+              <div class="format-name">Community Challenge + Poll</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;">Seeding organic trước khi boost paid</div>
+            </td>
+            <td>Drama, Nostalgia</td>
+            <td>TikTok, FB</td>
+            <td><span class="pill high">💸 Gần 0đ</span></td>
+            <td><div class="eff-bar"><div class="bar-track"><div class="bar-fill bar-high" style="width:90%"></div></div>Cao nhất</div></td>
+          </tr>
+          <tr>
+            <td class="rank">2</td>
+            <td>
+              <div class="format-name">ASMR / Tactile Trigger</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;">Smartphone + bàn cờ thật là đủ</div>
+            </td>
+            <td>Nostalgia Sensory</td>
+            <td>TikTok, Reels</td>
+            <td><span class="pill high">💸 Gần 0đ</span></td>
+            <td><div class="eff-bar"><div class="bar-track"><div class="bar-fill bar-high" style="width:88%"></div></div>Rất cao</div></td>
+          </tr>
+          <tr>
+            <td class="rank">3</td>
+            <td>
+              <div class="format-name">UGC Kể Chuyện Thật</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;">Người thật, không diễn viên — authentic hơn</div>
+            </td>
+            <td>Nostalgia</td>
+            <td>TikTok, FB, YT Shorts</td>
+            <td><span class="pill med">💰 Thấp</span></td>
+            <td><div class="eff-bar"><div class="bar-track"><div class="bar-fill bar-high" style="width:85%"></div></div>Cao</div></td>
+          </tr>
+          <tr>
+            <td class="rank">4</td>
+            <td>
+              <div class="format-name">Tiểu Phẩm Hủy Diệt (Split-Screen)</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;">UGC real people + gameplay clip</div>
+            </td>
+            <td>Drama, Schadenfreude</td>
+            <td>TikTok, Reels</td>
+            <td><span class="pill med">💰 Thấp</span></td>
+            <td><div class="eff-bar"><div class="bar-track"><div class="bar-fill bar-high" style="width:82%"></div></div>Cao</div></td>
+          </tr>
+          <tr>
+            <td class="rank">5</td>
+            <td>
+              <div class="format-name">Chuyển Giao Tuổi Thơ (Transition)</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;">Bàn cờ giấy → Gameplay 3D, flash effect</div>
+            </td>
+            <td>Nostalgia</td>
+            <td>Reels, Shorts</td>
+            <td><span class="pill med">💰 Thấp-Vừa</span></td>
+            <td><div class="eff-bar"><div class="bar-track"><div class="bar-fill bar-med" style="width:78%"></div></div>Cao</div></td>
+          </tr>
+          <tr>
+            <td class="rank">6</td>
+            <td>
+              <div class="format-name">Nhân Vật Tuổi Thơ Làm Rich (Archetype)</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;">AI generate archetype thay IP thật</div>
+            </td>
+            <td>Nostalgia, Aspiration</td>
+            <td>Reels, Carousel FB</td>
+            <td><span class="pill med">💰 Vừa (AI)</span></td>
+            <td><div class="eff-bar"><div class="bar-track"><div class="bar-fill bar-med" style="width:75%"></div></div>Rất cao</div></td>
+          </tr>
+          <tr>
+            <td class="rank">7</td>
+            <td>
+              <div class="format-name">Rags to Riches 3D Progression</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;">Motif "trùm" của dòng Casual Game VN</div>
+            </td>
+            <td>Fantasy, Aspiration</td>
+            <td>TikTok, Reels</td>
+            <td><span class="pill low">💳 Vừa-Cao (3D)</span></td>
+            <td><div class="eff-bar"><div class="bar-track"><div class="bar-fill bar-med" style="width:72%"></div></div>Rất cao</div></td>
+          </tr>
+          <tr>
+            <td class="rank">8</td>
+            <td>
+              <div class="format-name">Chúa Tể BĐS — AR/VFX Real Location</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;">Cần quay ngoại cảnh + VFX overlay</div>
+            </td>
+            <td>Local Pride</td>
+            <td>TikTok, Reels</td>
+            <td><span class="pill low">💳 Cao (VFX)</span></td>
+            <td><div class="eff-bar"><div class="bar-track"><div class="bar-fill bar-low" style="width:68%"></div></div>Cao</div></td>
+          </tr>
+          <tr>
+            <td class="rank">9</td>
+            <td>
+              <div class="format-name">Khoảnh Khắc Gia Đình</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;">Seasonal: Tết, Trung Thu, Hè. Nữ 25-45 share cao nhất.</div>
+            </td>
+            <td>Nostalgia, Family</td>
+            <td>FB Video, YT</td>
+            <td><span class="pill med">💰 Thấp-Vừa</span></td>
+            <td><div class="eff-bar"><div class="bar-track"><div class="bar-fill bar-med" style="width:65%"></div></div>Trung bình-Cao</div></td>
+          </tr>
+          <tr>
+            <td class="rank">10</td>
+            <td>
+              <div class="format-name">Playable Ad / Mini Demo</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;">Phụ thuộc Meta support playable format</div>
+            </td>
+            <td>All insights</td>
+            <td>Meta Playable</td>
+            <td><span class="pill low">💳 Cao</span></td>
+            <td><div class="eff-bar"><div class="bar-track"><div class="bar-fill bar-high" style="width:80%"></div></div>Cao (nếu Meta hỗ trợ)</div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ─── SECTION 6: PRODUCTION TIPS ─── -->
+  <section class="section" id="production">
+    <div class="section-header">
+      <div class="section-num">06</div>
+      <div class="section-info">
+        <div class="section-tag">Production Guidelines</div>
+        <h2 class="section-title">Lưu Ý Production — Brief Cho Team Creative</h2>
+        <p class="section-desc">Chi tiết kỹ thuật để đảm bảo chất lượng cảm xúc — không phải visual polish.</p>
+      </div>
+    </div>
+
+    <div class="tip-grid">
+      <div class="tip-card">
+        <div class="tip-icon">🎵</div>
+        <div>
+          <div class="tip-title">Nhạc Nền — Não Recall</div>
+          <div class="tip-body">Nhạc VN thập niên 90-2000 remix lo-fi. Tránh nhạc nước ngoài — brain recall mạnh hơn nhiều với âm thanh quen. Nhạc thiếu nhi / nhạc phim hoạt hình VN remix nhẹ cho đoạn flashback.</div>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🎞️</div>
+        <div>
+          <div class="tip-title">Filter Retro — Đừng Quá Heavy</div>
+          <div class="tip-body">Filter grain nhẹ cho đoạn "hồi đó" — đừng quá heavy trông giả tạo. Màu warm tone nhẹ cho flashback, contrast cao cho phần gameplay hiện đại.</div>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">👤</div>
+        <div>
+          <div class="tip-title">Talent Người Thật — Không Diễn Viên</div>
+          <div class="tip-body">Vibe authentic quan trọng hơn polish với nostalgia content. UGC từ người thật (không diễn viên) → cảm xúc tự nhiên, comment bùng nổ. Avoid quá trau chuốt.</div>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">⏱️</div>
+        <div>
+          <div class="tip-title">Avoid CTA Quá Sớm</div>
+          <div class="tip-body">Để cảm xúc build trước ít nhất 10-15 giây. Logo/CTA quá sớm phá vỡ immersion nostalgia. Đặt CTA chỉ sau khi emotional peak đã được thiết lập.</div>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🤖</div>
+        <div>
+          <div class="tip-title">AI Generate Liên Tục — Tránh Lặp</div>
+          <div class="tip-body">Dùng AI tạo variation liên tục — đừng lặp y chang 1 nhân vật. Mỗi batch nên có ít nhất 3-5 variation khác nhau (nhân vật, màu, mood) để test CPI.</div>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">📐</div>
+        <div>
+          <div class="tip-title">Format Ratio — Mobile First</div>
+          <div class="tip-body">TikTok/Reels/Shorts: 9:16 vertical. Feed FB/Instagram: 1:1 hoặc 4:5. Luôn thiết kế mobile-first. Hook phải work ngay cả khi không có âm thanh (caption tốt).</div>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🎣</div>
+        <div>
+          <div class="tip-title">3 Giây Đầu — Quyết Định Tất Cả</div>
+          <div class="tip-body">Curiosity gap: người xem chưa thấy hết nên không thoát. Movement: mắt tự động bị kéo vào thứ đang di chuyển. Emotional peak: một khoảnh khắc cụ thể gây cảm xúc mạnh ngay từ giây đầu.</div>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">📊</div>
+        <div>
+          <div class="tip-title">A/B Test Liên Tục — Data Driven</div>
+          <div class="tip-body">Test 3-4 hướng song song trong 1 tuần đầu. So sánh CPI giữa Nostalgia IP vs Local Pride vs Aspiration Fantasy để biết trigger nào mạnh nhất với audience hiện tại.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SECTION 7: ROLLOUT PLAN ─── -->
+  <section class="section" id="rollout">
+    <div class="section-header">
+      <div class="section-num">07</div>
+      <div class="section-info">
+        <div class="section-tag">Kế Hoạch Triển Khai</div>
+        <h2 class="section-title">Rollout Plan — Từng Bước Cụ Thể</h2>
+        <p class="section-desc">Thứ tự triển khai để tối đa hóa data và minimize waste budget ngay từ đầu.</p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="gap:32px;">
+      <div class="timeline">
+        <div class="t-item">
+          <div class="t-dot" style="background:var(--gold);"></div>
+          <div class="t-phase">Phase 1 · Tuần 1-2</div>
+          <div class="t-title">Seeding Organic — Zero Budget</div>
+          <div class="t-body">Bắt đầu bằng Community/Challenge format để tạo UGC organic trước. Seeding 3-5 creator đồng thời. "Luật nhà bạn là gì?" + ASMR video đơn giản. Mục tiêu: thu thập comment, UGC, social proof để dùng cho paid creative sau.</div>
+          <div class="t-tags">
+            <span class="t-tag">Community Poll</span>
+            <span class="t-tag">ASMR Test</span>
+            <span class="t-tag">3-5 Creators</span>
+            <span class="t-tag">Organic</span>
+          </div>
+        </div>
+        <div class="t-item">
+          <div class="t-dot" style="background:var(--gold);"></div>
+          <div class="t-phase">Phase 2 · Tuần 2-3</div>
+          <div class="t-title">Paid Test — Low Budget Validation</div>
+          <div class="t-body">Dùng content từ Phase 1 làm social proof. Chạy test song song 3-4 hướng với budget nhỏ: (1) UGC nostalgia, (2) Chuyển Giao Tuổi Thơ transition, (3) Tiểu Phẩm Hủy Diệt, (4) Rags to Riches animation. So sánh CPI sau 3-5 ngày.</div>
+          <div class="t-tags">
+            <span class="t-tag">A/B Test</span>
+            <span class="t-tag">3-4 Angles Song Song</span>
+            <span class="t-tag">Budget Nhỏ</span>
+            <span class="t-tag">3-5 Ngày/Angle</span>
+          </div>
+        </div>
+        <div class="t-item">
+          <div class="t-dot" style="background:var(--green);"></div>
+          <div class="t-phase">Phase 3 · Tuần 3-4</div>
+          <div class="t-title">Scale Winner — AI Variation Factory</div>
+          <div class="t-body">Xác định angle thắng từ Phase 2. Scale ngân sách. Dùng AI generate liên tục variation mới (khác nhân vật, màu, mood, location) cho winning angle để tránh fatigue. Paralel test 2-3 variation mới mỗi tuần.</div>
+          <div class="t-tags">
+            <span class="t-tag">Scale Budget</span>
+            <span class="t-tag">AI Variation</span>
+            <span class="t-tag">Weekly Refresh</span>
+            <span class="t-tag">Anti-Fatigue</span>
+          </div>
+        </div>
+        <div class="t-item">
+          <div class="t-dot" style="background:var(--green);"></div>
+          <div class="t-phase">Phase 4 · Ongoing</div>
+          <div class="t-title">Full Funnel — Seasonal & Retargeting</div>
+          <div class="t-body">Thêm Seasonal content (Tết, Trung Thu) cho angle Khoảnh Khắc Gia Đình. Retargeting với Playable Ad / Demo. Tiếp tục Chúa Tể BĐS AR/VFX cho high-engagement audience. Mini Drama Series 3-5 tập.</div>
+          <div class="t-tags">
+            <span class="t-tag">Seasonal</span>
+            <span class="t-tag">Retargeting</span>
+            <span class="t-tag">Playable</span>
+            <span class="t-tag">Drama Series</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Principles -->
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="card" style="border-color:rgba(245,197,24,0.2);">
+          <div style="font-size:13px;font-weight:700;color:var(--gold);margin-bottom:12px;letter-spacing:1px;text-transform:uppercase;">3 Nguyên Tắc Cốt Lõi</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;gap:12px;align-items:flex-start;font-size:13px;color:#aaaacc;line-height:1.6;">
+              <span style="color:var(--gold);font-weight:700;flex-shrink:0;">①</span>
+              <span><strong style="color:var(--text);">GIỮ insight, BỎ format cũ.</strong> 3 tử huyệt tâm lý (Nostalgia, Local Pride, Drama) vẫn còn đó. Chỉ cần áo mới.</span>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start;font-size:13px;color:#aaaacc;line-height:1.6;">
+              <span style="color:var(--gold);font-weight:700;flex-shrink:0;">②</span>
+              <span><strong style="color:var(--text);">Test nhanh, học nhanh.</strong> Không overthink — 3-5 ngày test một angle là đủ dữ liệu quyết định scale hay kill.</span>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start;font-size:13px;color:#aaaacc;line-height:1.6;">
+              <span style="color:var(--gold);font-weight:700;flex-shrink:0;">③</span>
+              <span><strong style="color:var(--text);">AI là nhà máy sản xuất variation.</strong> Không lặp nhân vật. Mỗi tuần refresh visual để chống ad fatigue từ sớm.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="border-color:rgba(46,196,182,0.2);">
+          <div style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:12px;letter-spacing:1px;text-transform:uppercase;">Metrics Theo Dõi</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div style="background:rgba(255,255,255,0.03);border-radius:8px;padding:12px;">
+              <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">Primary KPI</div>
+              <div style="font-weight:700;color:var(--green);">CPI (Cost per Install)</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.03);border-radius:8px;padding:12px;">
+              <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">Hook Quality</div>
+              <div style="font-weight:700;color:var(--green);">3-sec Stop Rate</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.03);border-radius:8px;padding:12px;">
+              <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">Engagement</div>
+              <div style="font-weight:700;color:var(--green);">CTR & Watch Time</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.03);border-radius:8px;padding:12px;">
+              <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">Fatigue Signal</div>
+              <div style="font-weight:700;color:var(--green);">CTR Decline Rate</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="border-color:rgba(230,57,70,0.2);">
+          <div style="font-size:13px;font-weight:700;color:var(--red);margin-bottom:12px;letter-spacing:1px;text-transform:uppercase;">Kill Signal — Dừng Ngay Khi</div>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#aaaacc;">
+            <div>⛔ CTR giảm &gt;30% so với tuần khai thác đầu</div>
+            <div>⛔ Frequency &gt;4 mà CTR không cải thiện sau refresh visual</div>
+            <div>⛔ CPI vượt benchmark 2x mà không có dấu hiệu phục hồi</div>
+            <div>⛔ Comment bắt đầu xuất hiện "thấy ads này hoài" hoặc tiêu cực</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SECTION 8: WARNING ─── -->
+  <section class="section" id="warning">
+    <div class="section-header">
+      <div class="section-num">08</div>
+      <div class="section-info">
+        <div class="section-tag">Cảnh Báo Quan Trọng</div>
+        <h2 class="section-title">Lời Khuyên Sống Còn — Bản Quyền IP</h2>
+        <p class="section-desc">Vấn đề scale ads và rủi ro tài khoản quảng cáo khi dùng hình ảnh IP của bên thứ 3.</p>
+      </div>
+    </div>
+
+    <div class="warning-box">
+      <div class="warning-title">
+        <span>⚠️</span>
+        Nguy Cơ Chết Tài Khoản Ads Khi Scale
+      </div>
+      <div class="warning-body">
+        Khi chạy ads test ngân sách nhỏ → AI của Facebook có thể chưa phát hiện. Nhưng một khi scale mạnh lên → việc dùng thẳng hình ảnh IP nổi tiếng (Doraemon, Oggy, Tintin, Hugo) sẽ khiến <strong style="color:var(--red);">CHẾT TÀI KHOẢN QUẢNG CÁO hàng loạt, không thể kháng</strong>. Đây là vi phạm Intellectual Property có thể bị báo cáo trực tiếp từ rights holder.
+      </div>
+      <div class="solution-box">
+        <div style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:10px;">👉 Giải Pháp: AI Archetype / Parody</div>
+        <div style="font-size:13px;color:#aaaacc;line-height:1.7;">
+          Dùng AI tạo ra các nhân vật mang "Cảm giác tương tự" (Archetype/Parody) thay vì copy 100%:
+          <ul style="margin-top:10px;padding-left:20px;display:flex;flex-direction:column;gap:6px;">
+            <li><strong style="color:var(--text);">Thay Hugo</strong> → Con yêu tinh nhí nhảnh cầm bao tiền, màu xanh nhạt, vibe tương tự</li>
+            <li><strong style="color:var(--text);">Thay Doraemon</strong> → Con mèo máy mập ú màu xanh lá (không phải xanh dương), có túi thần</li>
+            <li><strong style="color:var(--text);">Thay Oggy</strong> → Con mèo hoạt hình chaotic, màu tím/xanh, cùng vibe vui nhộn</li>
+            <li><strong style="color:var(--text);">Thay Tintin</strong> → Phóng viên trẻ tóc vàng phồng, phong cách retro, không logo</li>
+          </ul>
+          <div style="margin-top:12px;">Người dùng nhìn lướt qua vẫn bắt được <em style="color:var(--green);">"Vibe tuổi thơ"</em> — trong khi tài khoản ads của bạn hoàn toàn an toàn khi scale.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ─── SECTION 9: CREATIVES ROADMAP ─── -->
+  <section class="section" id="roadmap">
+    <div class="section-header">
+      <div class="section-num">09</div>
+      <div class="section-info">
+        <div class="section-tag">Creatives Roadmap · Đề Xuất</div>
+        <h2 class="section-title">Bảng Concept Toàn Diện — 58 Ý Tưởng Sắp Xếp Theo Insight & Pillar</h2>
+        <p class="section-desc">Tổng hợp tất cả concept từ 3 Core Insights → 11 Content Pillars → 58 phôi creative. Filter theo Insight hoặc độ khó sản xuất.</p>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="roadmap-filters">
+      <button class="rf-btn all active" onclick="filterRoadmap('all', this)">Tất cả (58)</button>
+      <button class="rf-btn i1" onclick="filterRoadmap('i1', this)">🎮 Insight 1 · Nostalgia</button>
+      <button class="rf-btn i2" onclick="filterRoadmap('i2', this)">🗺️ Insight 2 · Local Pride</button>
+      <button class="rf-btn i3" onclick="filterRoadmap('i3', this)">😈 Insight 3 · Drama</button>
+      <button class="rf-btn i4" onclick="filterRoadmap('i4', this)">👑 Insight 4 · Aspiration</button>
+      <span style="width:1px;height:28px;background:var(--border);display:inline-block;margin:0 4px;"></span>
+      <button class="rf-btn easy" onclick="filterRoadmap('easy', this)">✅ Dễ sản xuất</button>
+      <button class="rf-btn hard" onclick="filterRoadmap('hard', this)">🔴 Khó sản xuất</button>
+    </div>
+
+    <!-- Active column-filter bar -->
+    <div class="col-filter-active-bar" id="colFilterBar">
+      <span>&#x1F50D; Đang lọc theo cột — một số dòng đã bị ẩn</span>
+      <button onclick="clearAllColFilters()">&#x2715; Xóa tất cả bộ lọc cột</button>
+    </div>
+
+    <!-- Table -->
+    <div class="roadmap-table-wrap">
+      <table class="roadmap-table" id="roadmapTable">
+        <thead>
+          <tr>
+            <th style="width:44px;text-align:center" onclick="sortTable(0,this)">#<span class="sort-icon"><span class="up">▲</span><span class="dn">▼</span></span></th>
+            <th style="width:130px" onclick="sortTable(1,this)">Insight<span class="sort-icon"><span class="up">▲</span><span class="dn">▼</span></span></th>
+            <th style="width:150px" onclick="sortTable(2,this)">Content Pillar<span class="sort-icon"><span class="up">▲</span><span class="dn">▼</span></span></th>
+            <th style="width:90px" onclick="sortTable(3,this)">Type<span class="sort-icon"><span class="up">▲</span><span class="dn">▼</span></span></th>
+            <th style="width:200px" onclick="sortTable(4,this)">Tên Concept / Phôi<span class="sort-icon"><span class="up">▲</span><span class="dn">▼</span></span></th>
+            <th style="width:130px" onclick="sortTable(5,this)">Format<span class="sort-icon"><span class="up">▲</span><span class="dn">▼</span></span></th>
+            <th onclick="sortTable(6,this)">Mô Tả Chi Tiết<span class="sort-icon"><span class="up">▲</span><span class="dn">▼</span></span></th>
+            <th style="width:110px" onclick="sortTable(7,this)">Độ Khó SX<span class="sort-icon"><span class="up">▲</span><span class="dn">▼</span></span></th>
+          </tr>
+          <!-- Column filter row -->
+          <tr class="col-filter-row" id="colFilterRow">
+            <th style="width:44px"><div class="col-filter-wrap"><input class="col-filter-input" id="cf0" type="text" placeholder="#" oninput="onColFilter(0,this)"/><button class="col-filter-clear" onclick="clearColFilter(0)">&#x2715;</button></div></th>
+            <th style="width:130px"><div class="col-filter-wrap"><input class="col-filter-input" id="cf1" type="text" placeholder="Lọc insight..." oninput="onColFilter(1,this)"/><button class="col-filter-clear" onclick="clearColFilter(1)">&#x2715;</button></div></th>
+            <th style="width:150px"><div class="col-filter-wrap"><input class="col-filter-input" id="cf2" type="text" placeholder="Lọc pillar..." oninput="onColFilter(2,this)"/><button class="col-filter-clear" onclick="clearColFilter(2)">&#x2715;</button></div></th>
+            <th style="width:90px"><div class="col-filter-wrap"><input class="col-filter-input" id="cf3" type="text" placeholder="Lọc type..." oninput="onColFilter(3,this)"/><button class="col-filter-clear" onclick="clearColFilter(3)">&#x2715;</button></div></th>
+            <th style="width:200px"><div class="col-filter-wrap"><input class="col-filter-input" id="cf4" type="text" placeholder="Tìm concept..." oninput="onColFilter(4,this)"/><button class="col-filter-clear" onclick="clearColFilter(4)">&#x2715;</button></div></th>
+            <th style="width:130px"><div class="col-filter-wrap"><input class="col-filter-input" id="cf5" type="text" placeholder="Lọc format..." oninput="onColFilter(5,this)"/><button class="col-filter-clear" onclick="clearColFilter(5)">&#x2715;</button></div></th>
+            <th><div class="col-filter-wrap"><input class="col-filter-input" id="cf6" type="text" placeholder="Tìm mô tả..." oninput="onColFilter(6,this)"/><button class="col-filter-clear" onclick="clearColFilter(6)">&#x2715;</button></div></th>
+            <th style="width:110px"><div class="col-filter-wrap"><input class="col-filter-input" id="cf7" type="text" placeholder="Khó / Dễ..." oninput="onColFilter(7,this)"/><button class="col-filter-clear" onclick="clearColFilter(7)">&#x2715;</button></div></th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <!-- ══════ PILLAR A: IP/Mascot ══════ -->
+          <tr class="pillar-group-row" data-insight="i1" data-diff="">
+            <td colspan="8"><span class="pillar-group-label">🎮 Pillar A — IP & Mascot Recognition · Nhận Diện Nhân Vật Quen Thuộc</span></td>
+          </tr>
+          <tr data-insight="i1" data-diff="easy">
+            <td class="rm-stt">1</td>
+            <td class="rm-insight"><span class="rm-insight-badge i1">🎮 Nostalgia</span></td>
+            <td class="rm-pillar"><span>Pillar A</span>IP & Mascot</td>
+            <td class="rm-type"><span class="rm-type-badge">Video ngắn</span></td>
+            <td><div class="rm-name">Hugo Archetype "Làm Giàu"</div><div class="rm-name-sub">Character-driven storytelling</div></td>
+            <td><span class="rm-format-badge">📹 Reels / Shorts 6-15s</span><div class="rm-platform">TikTok · Instagram · YT Shorts</div></td>
+            <td class="rm-desc">Nhân vật AI-generated kiểu Hugo (archetype, không copy) đang vui vẻ "làm giàu" theo kiểu hài hước — troll đối thủ, xây nhà đè head nhân vật kia. Cut nhanh, không thoại, caption đủ nghĩa. Nhạc nền 90s lo-fi.</td>
+            <td><span class="diff-badge d2">🟡 Dễ<br/>(AI gen)</span></td>
+          </tr>
+          <tr data-insight="i1" data-diff="easy">
+            <td class="rm-stt">2</td>
+            <td class="rm-insight"><span class="rm-insight-badge i1">🎮 Nostalgia</span></td>
+            <td class="rm-pillar"><span>Pillar A</span>IP & Mascot</td>
+            <td class="rm-type"><span class="rm-type-badge">Carousel</span></td>
+            <td><div class="rm-name">"1 Ngày Làm Tỷ Phú Cùng Hugo"</div><div class="rm-name-sub">Series carousel từng bước</div></td>
+            <td><span class="rm-format-badge">🖼️ Carousel FB/IG 5-7 slides</span><div class="rm-platform">Facebook · Instagram Feed</div></td>
+            <td class="rm-desc">Slide 1: Hugo nghèo, xe đạp. Slide 2-5: mỗi lần đổ xúc xắc lên đời. Slide cuối: Hugo ngồi penthouse, tiền chất đống → CTA tải game. Visual AI-gen nhất quán phong cách.</td>
+            <td><span class="diff-badge d2">🟡 Dễ<br/>(AI gen)</span></td>
+          </tr>
+          <tr data-insight="i1" data-diff="easy">
+            <td class="rm-stt">3</td>
+            <td class="rm-insight"><span class="rm-insight-badge i1">🎮 Nostalgia</span></td>
+            <td class="rm-pillar"><span>Pillar A</span>IP & Mascot</td>
+            <td class="rm-type"><span class="rm-type-badge">Static Banner</span></td>
+            <td><div class="rm-name">Before/After Meme Nhân Vật</div><div class="rm-name-sub">Split comparison meme</div></td>
+            <td><span class="rm-format-badge">🖼️ Banner Static 1:1 / 9:16</span><div class="rm-platform">Facebook Feed · Story</div></td>
+            <td class="rm-desc">Trái: nhân vật bệ rạc trước khi chơi. Phải: nhân vật đại gia sau khi chơi CTP. Dạng meme đơn giản, không cần animation, viral bởi tính relatable. Caption sắc bén.</td>
+            <td><span class="diff-badge d1">🟢 Rất dễ</span></td>
+          </tr>
+          <tr data-insight="i1" data-diff="medium">
+            <td class="rm-stt">4</td>
+            <td class="rm-insight"><span class="rm-insight-badge i1">🎮 Nostalgia</span></td>
+            <td class="rm-pillar"><span>Pillar A</span>IP & Mascot</td>
+            <td class="rm-type"><span class="rm-type-badge">Video ngắn</span></td>
+            <td><div class="rm-name">Doraemon-style "Túi Thần Kỳ Mua Đất"</div><div class="rm-name-sub">Parody mèo máy AI</div></td>
+            <td><span class="rm-format-badge">📹 Reels 10-20s</span><div class="rm-platform">TikTok · Instagram · FB</div></td>
+            <td class="rm-desc">Nhân vật mèo máy AI-gen (xanh lá, không phải xanh dương Doraemon) rút từ túi bụng ra một tờ giấy tờ → mua đứt cả con phố. Twist hài hước. Không cần thoại, âm thanh hộp thiếc.</td>
+            <td><span class="diff-badge d3">🟠 Vừa</span></td>
+          </tr>
+          <tr data-insight="i1" data-diff="medium">
+            <td class="rm-stt">5</td>
+            <td class="rm-insight"><span class="rm-insight-badge i1">🎮 Nostalgia</span></td>
+            <td class="rm-pillar"><span>Pillar A</span>IP & Mascot</td>
+            <td class="rm-type"><span class="rm-type-badge">Video ngắn</span></td>
+            <td><div class="rm-name">Oggy-style "Kẻ Bại Trận Lật Kèo"</div><div class="rm-name-sub">Underdog reversal story</div></td>
+            <td><span class="rm-format-badge">📹 Reels / TikTok 15-20s</span><div class="rm-platform">TikTok · Instagram</div></td>
+            <td class="rm-desc">Nhân vật mèo hoạt hình chaotic-style, bị đuổi khỏi nhà bởi đối thủ xây đầy landmark → rút thẻ "Khí Vận" → lật kèo hoàn toàn, xây tháp chọc trời đè lên đối thủ. Biểu cảm phóng đại, không thoại.</td>
+            <td><span class="diff-badge d3">🟠 Vừa</span></td>
+          </tr>
+          <tr data-insight="i1" data-diff="medium">
+            <td class="rm-stt">6</td>
+            <td class="rm-insight"><span class="rm-insight-badge i1">🎮 Nostalgia</span></td>
+            <td class="rm-pillar"><span>Pillar A</span>IP & Mascot</td>
+            <td class="rm-type"><span class="rm-type-badge">Video ngắn</span></td>
+            <td><div class="rm-name">Tintin-style "Phóng Sự Tỷ Phú"</div><div class="rm-name-sub">Retro reporter aesthetic</div></td>
+            <td><span class="rm-format-badge">📹 Reels 15s / Carousel</span><div class="rm-platform">FB · Instagram · TikTok</div></td>
+            <td class="rm-desc">Nhân vật phóng viên retro, tóc vàng phồng, đang điều tra các tỷ phú CTP. Phóng sự giả: "Bí mật giàu nhanh của đại gia ảo VN" → reveal là game. Aesthetic thanh lịch 25-40 tuổi.</td>
+            <td><span class="diff-badge d3">🟠 Vừa</span></td>
+          </tr>
+          <tr data-insight="i1" data-diff="hard">
+            <td class="rm-stt">7</td>
+            <td class="rm-insight"><span class="rm-insight-badge i1">🎮 Nostalgia</span></td>
+            <td class="rm-pillar"><span>Pillar A</span>IP & Mascot</td>
+            <td class="rm-type"><span class="rm-type-badge">Animation</span></td>
+            <td><div class="rm-name">Naruto-style "Kage Bunshin Mua Đất"</div><div class="rm-name-sub">Shinobi parody concept</div></td>
+            <td><span class="rm-format-badge">📹 Animation 15-20s</span><div class="rm-platform">TikTok · YouTube Shorts</div></td>
+            <td class="rm-desc">Nhân vật ninja AI-gen nhân bản (clone jutsu) → mỗi bản thân mua một ô đất khác nhau trên bàn cờ cùng lúc. Kết: nguyên bản đồ VN thuộc về nhân vật này. Anime style, nhanh, âm thanh iconic.</td>
+            <td><span class="diff-badge d4">🔴 Khó<br/>(Animation)</span></td>
+          </tr>
+          <tr data-insight="i1" data-diff="medium">
+            <td class="rm-stt">8</td>
+            <td class="rm-insight"><span class="rm-insight-badge i1">🎮 Nostalgia</span></td>
+            <td class="rm-pillar"><span>Pillar A</span>IP & Mascot</td>
+            <td class="rm-type"><span class="rm-type-badge">Video ngắn</span></td>
+            <td><div class="rm-name">Dragon Ball-style "Power Up = Level Đất"</div><div class="rm-name-sub">Sức mạnh ~ tài sản</div></td>
+            <td><span class="rm-format-badge">📹 Animation / AI Video 15s</span><div class="rm-platform">TikTok · YT Shorts</div></td>
+            <td class="rm-desc">Nhân vật tóc vàng AI-gen power-up → mỗi cấp độ power = thêm một landmark trên bản đồ sáng lên. Tiếng thét kinh điển + tiền vàng bắn ra. Không cần thoại — visual + âm thanh đủ nói.</td>
+            <td><span class="diff-badge d4">🔴 Khó<br/>(Animation)</span></td>
+          </tr>
+
+          <!-- ══════ PILLAR B: Sensory/ASMR ══════ -->
+          <tr class="pillar-group-row" data-insight="i1" data-diff="">
+            <td colspan="8"><span class="pillar-group-label">🔊 Pillar B — Sensory & ASMR Triggers · Kích Hoạt Giác Quan</span></td>
+          </tr>
+          <tr data-insight="i1" data-diff="easy">
+            <td class="rm-stt">9</td>
+            <td class="rm-insight"><span class="rm-insight-badge i1">🎮 Nostalgia</span></td>
+            <td class="rm-pillar"><span>Pillar B</span>Sensory / ASMR</td>
+            <td class="rm-type"><span class="rm-type-badge">ASMR Video</span></td>
+            <td><div class="rm-name">ASMR Xúc Xắc Lắc Hộp Thiếc</div><div class="rm-name-sub">Sound-first hook</div></td>
+            <td><span class="rm-format-badge">📹 TikTok Silent Hook 6-10s</span><div class="rm-platform">TikTok · Story · Feed</div></td>
+            <td class="rm-desc">Không cần lời, không cần nhạc. Cận cảnh hộp thiếc đựng xúc xắc, lắc chậm — tiếng xào xạo quen tai kéo người dùng dừng scroll ngay. Text overlay: "Tiếng này có đưa bạn về đâu không?" → CTA.</td>
+            <td><span class="diff-badge d1">🟢 Rất dễ<br/>(Zero budget)</span></td>
+          </tr>
+          <tr data-insight="i1" data-diff="easy">
+            <td class="rm-stt">10</td>
+            <td class="rm-insight"><span class="rm-insight-badge i1">🎮 Nostalgia</span></td>
+            <td class="rm-pillar"><span>Pillar B</span>Sensory / ASMR</td>
+            <td class="rm-type"><span class="rm-type-badge">ASMR Video</span></td>
+            <td><div class="rm-name">Montage Âm Thanh 5 giây</div><div class="rm-name-sub">Multi-sense montage</div></td>
+            <td><span class="rm-format-badge">📹 TikTok 5-8s</span><div class="rm-platform">TikTok · Instagram Story</div></td>
+            <td class="rm-desc">Montage cắt nhanh: tiếng lật tiền giấy + tiếng đặt quân gỗ xuống bàn + tiếng quay bánh xe xúc xắc + tiếng "Ka-ching!". Không cần bối cảnh — âm thanh thuần kéo ngay ký ức. Chi phí: smartphone là đủ.</td>
+            <td><span class="diff-badge d1">🟢 Rất dễ</span></td>
+          </tr>
+          <tr data-insight="i1" data-diff="easy">
+            <td class="rm-stt">11</td>
+            <td class="rm-insight"><span class="rm-insight-badge i1">🎮 Nostalgia</span></td>
+            <td class="rm-pillar"><span>Pillar B</span>Sensory / ASMR</td>
+            <td class="rm-type"><span class="rm-type-badge">ASMR Video</span></td>
+            <td><div class="rm-name">Tactile ASMR Bàn Cờ Thật</div><div class="rm-name-sub">Real board haptic closeup</div></td>
+            <td><span class="rm-format-badge">📹 TikTok 10-15s</span><div class="rm-platform">TikTok · FB Story</div></td>
+            <td class="rm-desc">Cận cảnh tay vuốt bề mặt bàn cờ giấy cũ, lật thẻ bài, di chuyển token. Không nhạc — chỉ tiếng giấy, nhựa, gỗ. Kết thúc: tay tap vào màn hình điện thoại có game → transition. Dừng scroll cực tốt.</td>
+            <td><span class="diff-badge d1">🟢 Rất dễ</span></td>
+          </tr>
+          <tr data-insight="i1" data-diff="medium">
+            <td class="rm-stt">12</td>
+            <td class="rm-insight"><span class="rm-insight-badge i1">🎮 Nostalgia</span></td>
+            <td class="rm-pillar"><span>Pillar B</span>Sensory / ASMR</td>
+            <td class="rm-type"><span class="rm-type-badge">VFX Video</span></td>
+            <td><div class="rm-name">Jelly-Jiggle Nhà Rớt</div><div class="rm-name-sub">Satisfying physics VFX</div></td>
+            <td><span class="rm-format-badge">📹 Reels 10-15s</span><div class="rm-platform">TikTok · Instagram · FB</div></td>
+            <td class="rm-desc">Mô phỏng vật lý: các khối nhà 3D rớt xuống bàn cờ với hiệu ứng jelly-jiggle (dẻo dẻo đàn hồi, kiểu "oddly satisfying"). Tiền vàng bắn tung tóe theo. Dừng xem đến cuối vì visual quá thỏa mãn.</td>
+            <td><span class="diff-badge d3">🟠 Vừa<br/>(VFX)</span></td>
+          </tr>
+          <tr data-insight="i1" data-diff="medium">
+            <td class="rm-stt">13</td>
+            <td class="rm-insight"><span class="rm-insight-badge i1">🎮 Nostalgia</span></td>
+            <td class="rm-pillar"><span>Pillar B</span>Sensory / ASMR</td>
+            <td class="rm-type"><span class="rm-type-badge">VFX Video</span></td>
+            <td><div class="rm-name">Macro Tiền Vàng Rớt</div><div class="rm-name-sub">Coin rain macro close-up</div></td>
+            <td><span class="rm-format-badge">📹 TikTok / Reels 8-12s</span><div class="rm-platform">TikTok · Instagram</div></td>
+            <td class="rm-desc">Quay cận macro tiền vàng 3D rớt từ trên xuống chậm, ánh sáng phản chiếu lung linh, tiếng leng keng. Nền tối. Sau 5s hiện logo game. Simple, đẹp, luxury feel.</td>
+            <td><span class="diff-badge d3">🟠 Vừa</span></td>
+          </tr>
+          <tr data-insight="i1" data-diff="medium">
+            <td class="rm-stt">14</td>
+            <td class="rm-insight"><span class="rm-insight-badge i1">🎮 Nostalgia</span></td>
+            <td class="rm-pillar"><span>Pillar B</span>Sensory / ASMR</td>
+            <td class="rm-type"><span class="rm-type-badge">Stop-Motion</span></td>
+            <td><div class="rm-name">Stop-Motion Token Di Chuyển</div><div class="rm-name-sub">Creepy-cute stop motion</div></td>
+            <td><span class="rm-format-badge">📹 TikTok 15-20s</span><div class="rm-platform">TikTok · Instagram</div></td>
+            <td class="rm-desc">Các token nhân vật nhỏ tự dịch chuyển trên bàn cờ (stop-motion) theo vòng tròn, dừng lại ở ô ngẫu nhiên. Hướng creepy-cute để tạo điểm nhấn khác biệt. Nhạc retro nhẹ.</td>
+            <td><span class="diff-badge d3">🟠 Vừa<br/>(Stop-motion)</span></td>
+          </tr>
+
+          <!-- ══════ PILLAR C: Storytelling Hồi Đó vs Bây Giờ ══════ -->
+          <tr class="pillar-group-row" data-insight="i1" data-diff="">
+            <td colspan="8"><span class="pillar-group-label">📖 Pillar C — Storytelling Hồi Đó vs Bây Giờ · Before-After Nostalgia</span></td>
+          </tr>
+          <tr data-insight="i1" data-diff="medium">
+            <td class="rm-stt">15</td>
+            <td class="rm-insight"><span class="rm-insight-badge i1">🎮 Nostalgia</span></td>
+            <td class="rm-pillar"><span>Pillar C</span>Storytelling</td>
+            <td class="rm-type"><span class="rm-type-badge">Transition VDO</span></td>
+            <td><div class="rm-name">"Chuyển Giao Tuổi Thơ" — Xúc Xắc Giấy → Mobile</div><div class="rm-name-sub">Flash transition hero concept</div></td>
+            <td><span class="rm-format-badge">📹 Reels / Shorts 15-20s</span><div class="rm-platform">TikTok · IG · YT Shorts</div></td>
+            <td class="rm-desc">Cận cảnh đôi tay tung xúc xắc nhựa lên tờ cờ giấy cũ. Khoảnh khắc chạm giấy → flash sáng lóa → chuyển sang gameplay 3D mobile cực mượt trên iPhone, tiền vàng bắn. Dùng filter grain retro cho nửa đầu.</td>
+            <td><span class="diff-badge d3">🟠 Vừa</span></td>
+          </tr>
+          <tr data-insight="i1" data-diff="medium">
+            <td class="rm-stt">16</td>
+            <td class="rm-insight"><span class="rm-insight-badge i1">🎮 Nostalgia</span></td>
+            <td class="rm-pillar"><span>Pillar C</span>Storytelling</td>
+            <td class="rm-type"><span class="rm-type-badge">UGC Video</span></td>
+            <td><div class="rm-name">Flashback "2 Đứa Bạn Hồi Nhỏ"</div><div class="rm-name-sub">Skit: tuổi thơ → hiện tại</div></td>
+            <td><span class="rm-format-badge">📹 TikTok / Reels 30-45s</span><div class="rm-platform">TikTok · FB · IG</div></td>
+            <td class="rm-desc">Nửa đầu: 2 đứa trẻ (filter cũ, grain) tranh cãi nhau vì "ăn gian" khi chơi bàn cờ giấy. Nửa sau: cut sang 2 người lớn đang cùng cười chơi game trên điện thoại. Voiceover ngắn hoặc chỉ nhạc.</td>
+            <td><span class="diff-badge d3">🟠 Vừa<br/>(2 diễn viên)</span></td>
+          </tr>
+          <tr data-insight="i1" data-diff="easy">
+            <td class="rm-stt">17</td>
+            <td class="rm-insight"><span class="rm-insight-badge i1">🎮 Nostalgia</span></td>
+            <td class="rm-pillar"><span>Pillar C</span>Storytelling</td>
+            <td class="rm-type"><span class="rm-type-badge">Talking Head UGC</span></td>
+            <td><div class="rm-name">Voiceover "Bàn Cờ Hè Lớp 5"</div><div class="rm-name-sub">Authentic nostalgic monologue</div></td>
+            <td><span class="rm-format-badge">📹 TikTok / Story 30-60s</span><div class="rm-platform">TikTok · FB Video</div></td>
+            <td class="rm-desc">Người thật nhìn thẳng camera, kể lại ký ức thật về bàn cờ tuổi thơ bằng giọng tự nhiên. Lồng ghép ảnh thật cũ (UGC) + cảnh gameplay. Câu kết: "Giờ không cần hàng xóm cho mượn nữa." Thật là vũ khí.</td>
+            <td><span class="diff-badge d2">🟡 Dễ</span></td>
+          </tr>
+          <tr data-insight="i1" data-diff="easy">
+            <td class="rm-stt">18</td>
+            <td class="rm-insight"><span class="rm-insight-badge i1">🎮 Nostalgia</span></td>
+            <td class="rm-pillar"><span>Pillar C</span>Storytelling</td>
+            <td class="rm-type"><span class="rm-type-badge">Carousel</span></td>
+            <td><div class="rm-name">"Monopoly Gốc vs Phiên Bản VN" So Sánh</div><div class="rm-name-sub">Side-by-side localization pride</div></td>
+            <td><span class="rm-format-badge">🖼️ Carousel 4-6 slides</span><div class="rm-platform">Facebook · IG Feed</div></td>
+            <td class="rm-desc">Slide trái: bố cục Monopoly gốc (phố Mỹ lạ hoắc). Slide phải: board CTP VN (Bến Thành, Hạ Long, Hội An). Caption mỗi slide so sánh, giọng hài hước. Kết: "Phiên bản của tụi mình ngon hơn nhiều."</td>
+            <td><span class="diff-badge d1">🟢 Rất dễ</span></td>
+          </tr>
+          <tr data-insight="i1" data-diff="easy">
+            <td class="rm-stt">19</td>
+            <td class="rm-insight"><span class="rm-insight-badge i1">🎮 Nostalgia</span></td>
+            <td class="rm-pillar"><span>Pillar C</span>Storytelling</td>
+            <td class="rm-type"><span class="rm-type-badge">Static Banner</span></td>
+            <td><div class="rm-name">Filter Grain Retro Real Board</div><div class="rm-name-sub">Retro-treated photo ad</div></td>
+            <td><span class="rm-format-badge">🖼️ Banner / GIF 1:1</span><div class="rm-platform">Facebook Feed · Story</div></td>
+            <td class="rm-desc">Ảnh bàn cờ thật chụp macro, xử lý filter grain nặng + màu faded warm → trông như ảnh scan từ album cũ những năm 90. Kèm text overlay: "Hè đó, cả xóm chơi cái này..." Không cần production.</td>
+            <td><span class="diff-badge d1">🟢 Rất dễ</span></td>
+          </tr>
+
+          <!-- ══════ PILLAR D: Family & Community ══════ -->
+          <tr class="pillar-group-row" data-insight="i1" data-diff="">
+            <td colspan="8"><span class="pillar-group-label">👨‍👩‍👧 Pillar D — Family & Community · Kết Nối Gia Đình</span></td>
+          </tr>
+          <tr data-insight="i1" data-diff="medium">
+            <td class="rm-stt">20</td>
+            <td class="rm-insight"><span class="rm-insight-badge i1">🎮 Nostalgia</span></td>
+            <td class="rm-pillar"><span>Pillar D</span>Family</td>
+            <td class="rm-type"><span class="rm-type-badge">Emotional VDO</span></td>
+            <td><div class="rm-name">"Tết Nào Cũng Vậy" — 3 Thế Hệ</div><div class="rm-name-sub">Seasonal emotional hook</div></td>
+            <td><span class="rm-format-badge">📹 FB Video / YouTube 30-60s</span><div class="rm-platform">Facebook · YouTube pre-roll</div></td>
+            <td class="rm-desc">Cảnh gia đình 3 thế hệ ngồi bàn ăn sau Tết, mở game trên iPad chơi cùng nhau. Ông/bà được cháu hướng dẫn. Tiếng cười, tiếng tranh cãi nhẹ khi "bị mua hết đất". Tagline: "Kỷ niệm không cần tìm lại." Nữ 25-45 share nhiều.</td>
+            <td><span class="diff-badge d3">🟠 Vừa<br/>(Seasonal)</span></td>
+          </tr>
+          <tr data-insight="i1" data-diff="easy">
+            <td class="rm-stt">21</td>
+            <td class="rm-insight"><span class="rm-insight-badge i1">🎮 Nostalgia</span></td>
+            <td class="rm-pillar"><span>Pillar D</span>Family</td>
+            <td class="rm-type"><span class="rm-type-badge">UGC Video</span></td>
+            <td><div class="rm-name">"Ông Bà Được Cháu Dạy Chơi"</div><div class="rm-name-sub">Reverse teaching moment</div></td>
+            <td><span class="rm-format-badge">📹 TikTok / Reels 20-30s</span><div class="rm-platform">TikTok · FB</div></td>
+            <td class="rm-desc">Cháu ngồi hướng dẫn ông/bà chơi game CTP trên tablet. Ông/bà hỏi ngây thơ, cháu giải thích. Moment ông/bà thắng lần đầu → mọi người cười to. Authentic cực kỳ, không cần kịch bản. UGC từ gia đình thật tốt hơn diễn viên.</td>
+            <td><span class="diff-badge d2">🟡 Dễ<br/>(UGC gia đình)</span></td>
+          </tr>
+
+          <!-- ══════ PILLAR E: Landmark VN ══════ -->
+          <tr class="pillar-group-row" data-insight="i2" data-diff="">
+            <td colspan="8"><span class="pillar-group-label">🗺️ Pillar E — Landmark & BĐS Việt Nam · Sở Hữu Bản Địa</span></td>
+          </tr>
+          <tr data-insight="i2" data-diff="hard">
+            <td class="rm-stt">22</td>
+            <td class="rm-insight"><span class="rm-insight-badge i2">🗺️ Local Pride</span></td>
+            <td class="rm-pillar"><span>Pillar E</span>Landmark VN</td>
+            <td class="rm-type"><span class="rm-type-badge">AR/VFX Video</span></td>
+            <td><div class="rm-name">POV "Mua Đứt Chợ Bến Thành"</div><div class="rm-name-sub">Real location AR overlay</div></td>
+            <td><span class="rm-format-badge">📹 TikTok POV 15-20s</span><div class="rm-platform">TikTok · IG Reels</div></td>
+            <td class="rm-desc">Cầm điện thoại quay cảnh thật Chợ Bến Thành. UI game overlay popup: "Mua đứt khu vực này? 50 Tỷ". Bấm MUA → tòa nhà 3D khổng lồ rớt từ trời xuống đè lên cảnh thật + Ka-ching! Hook: "Cầm 200 củ mua đứt Chợ Bến Thành?"</td>
+            <td><span class="diff-badge d4">🔴 Khó<br/>(VFX/AR)</span></td>
+          </tr>
+          <tr data-insight="i2" data-diff="hard">
+            <td class="rm-stt">23</td>
+            <td class="rm-insight"><span class="rm-insight-badge i2">🗺️ Local Pride</span></td>
+            <td class="rm-pillar"><span>Pillar E</span>Landmark VN</td>
+            <td class="rm-type"><span class="rm-type-badge">AR/VFX Video</span></td>
+            <td><div class="rm-name">POV "Chiếm Hồ Gươm" — Hà Nội</div><div class="rm-name-sub">Northern landmark AR POV</div></td>
+            <td><span class="rm-format-badge">📹 TikTok POV 15-20s</span><div class="rm-platform">TikTok · IG Reels</div></td>
+            <td class="rm-desc">Quay cảnh thật Hồ Gươm, Tháp Rùa. UI popup "Địa điểm này: 80 Tỷ". Nhấn mua → toà tháp khổng lồ xuất hiện AR bên cạnh Tháp Rùa. Hook mạnh với audience Hà Nội — địa phương hóa sâu từng thị trường.</td>
+            <td><span class="diff-badge d4">🔴 Khó<br/>(VFX/AR)</span></td>
+          </tr>
+          <tr data-insight="i2" data-diff="easy">
+            <td class="rm-stt">24</td>
+            <td class="rm-insight"><span class="rm-insight-badge i2">🗺️ Local Pride</span></td>
+            <td class="rm-pillar"><span>Pillar E</span>Landmark VN</td>
+            <td class="rm-type"><span class="rm-type-badge">Showcase Video</span></td>
+            <td><div class="rm-name">Zoom Bản Đồ Landmark — Showcase</div><div class="rm-name-sub">Map tour gameplay reveal</div></td>
+            <td><span class="rm-format-badge">📹 Video Showcase 15s</span><div class="rm-platform">FB · IG · TikTok</div></td>
+            <td class="rm-desc">Video zoom pan qua bản đồ game: các ô là landmark VN nổi tiếng (Hội An, Đà Lạt, Phú Quốc, Hạ Long...). Người chơi "mua" từng ô, màu sắc sáng lên. Không cần narrative — visual và nhạc đủ cuốn.</td>
+            <td><span class="diff-badge d2">🟡 Dễ<br/>(Gameplay capture)</span></td>
+          </tr>
+          <tr data-insight="i2" data-diff="easy">
+            <td class="rm-stt">25</td>
+            <td class="rm-insight"><span class="rm-insight-badge i2">🗺️ Local Pride</span></td>
+            <td class="rm-pillar"><span>Pillar E</span>Landmark VN</td>
+            <td class="rm-type"><span class="rm-type-badge">Poll Post</span></td>
+            <td><div class="rm-name">"Bạn Sẽ Mua Đất Nào Trước?" Poll</div><div class="rm-name-sub">Engagement-first community post</div></td>
+            <td><span class="rm-format-badge">🗳️ Facebook Poll Post</span><div class="rm-platform">Facebook</div></td>
+            <td class="rm-desc">Hình ảnh 4 landmark VN nổi tiếng như 4 lựa chọn poll: Hội An / Vịnh Hạ Long / Phú Quốc / Phố đi bộ Nguyễn Huệ. Caption: "Nếu có 200 tỷ trong tay, bạn mua đứt chỗ nào trước?" → bình luận tự nhiên bùng nổ.</td>
+            <td><span class="diff-badge d1">🟢 Rất dễ</span></td>
+          </tr>
+          <tr data-insight="i2" data-diff="medium">
+            <td class="rm-stt">26</td>
+            <td class="rm-insight"><span class="rm-insight-badge i2">🗺️ Local Pride</span></td>
+            <td class="rm-pillar"><span>Pillar E</span>Landmark VN</td>
+            <td class="rm-type"><span class="rm-type-badge">Emotional Video</span></td>
+            <td><div class="rm-name">"Nhớ Quê Không?" — Diaspora Hook</div><div class="rm-name-sub">Việt kiều targeting</div></td>
+            <td><span class="rm-format-badge">📹 Reels / FB Video 20-30s</span><div class="rm-platform">Facebook · Instagram</div></td>
+            <td class="rm-desc">Nhắm audience Việt kiều (geo exclude VN). Montage landmark VN đẹp, nhạc hoài niệm. Caption: "Xa quê nhưng vẫn có thể mua đứt Bến Thành trong lòng bàn tay." Trigger nostalgia + local pride cùng lúc — segment này ít được khai thác.</td>
+            <td><span class="diff-badge d3">🟠 Vừa</span></td>
+          </tr>
+          <tr data-insight="i2" data-diff="medium">
+            <td class="rm-stt">27</td>
+            <td class="rm-insight"><span class="rm-insight-badge i2">🗺️ Local Pride</span></td>
+            <td class="rm-pillar"><span>Pillar E</span>Landmark VN</td>
+            <td class="rm-type"><span class="rm-type-badge">Video 3D</span></td>
+            <td><div class="rm-name">"Du Lịch Fantasy" — Xây Resort Tại Bãi Biển</div><div class="rm-name-sub">Disney-Pixar style travel concept</div></td>
+            <td><span class="rm-format-badge">📹 3D Animation 15-20s</span><div class="rm-platform">TikTok · IG · FB</div></td>
+            <td class="rm-desc">Nhân vật bước đến bãi biển VN tuyệt đẹp (3D Disney-Pixar style). Thay vì tắm biển → tung xúc xắc khổng lồ → "Ting!" → nguyên khu resort mang tên người chơi xuất hiện. Hook: "Top địa điểm đi trốn dịp lễ..." → reveal là game.</td>
+            <td><span class="diff-badge d4">🔴 Khó<br/>(3D animation)</span></td>
+          </tr>
+
+          <!-- ══════ PILLAR F: Văn Hoá Lịch Sử ══════ -->
+          <tr class="pillar-group-row" data-insight="i2" data-diff="">
+            <td colspan="8"><span class="pillar-group-label">🏛️ Pillar F — Lịch Sử & Văn Hóa VN · National Identity</span></td>
+          </tr>
+          <tr data-insight="i2" data-diff="easy">
+            <td class="rm-stt">28</td>
+            <td class="rm-insight"><span class="rm-insight-badge i2">🗺️ Local Pride</span></td>
+            <td class="rm-pillar"><span>Pillar F</span>Lịch sử VN</td>
+            <td class="rm-type"><span class="rm-type-badge">AI Banner</span></td>
+            <td><div class="rm-name">Hai Bà Trưng "Đế Chế Bất Động Sản"</div><div class="rm-name-sub">Historical figure × board</div></td>
+            <td><span class="rm-format-badge">🖼️ Banner Static / AI Image</span><div class="rm-platform">Facebook Feed · Display</div></td>
+            <td class="rm-desc">AI-gen hình Hai Bà Trưng phong cách epic, đứng giữa bàn cờ VN với các landmark sáng rực xung quanh. Tư thế chiến thắng. Caption: "Bà Trưng chinh phục cả nước — còn bạn?" Pride + humor.</td>
+            <td><span class="diff-badge d2">🟡 Dễ<br/>(AI gen)</span></td>
+          </tr>
+          <tr data-insight="i2" data-diff="easy">
+            <td class="rm-stt">29</td>
+            <td class="rm-insight"><span class="rm-insight-badge i2">🗺️ Local Pride</span></td>
+            <td class="rm-pillar"><span>Pillar F</span>Lịch sử VN</td>
+            <td class="rm-type"><span class="rm-type-badge">Banner / Carousel</span></td>
+            <td><div class="rm-name">Nhân Vật Áo Dài Trên Bàn Cờ</div><div class="rm-name-sub">Vietnamese costume character</div></td>
+            <td><span class="rm-format-badge">🖼️ Banner 1:1 / Carousel</span><div class="rm-platform">Facebook · Instagram</div></td>
+            <td class="rm-desc">AI-gen nhân vật nữ áo dài, nón lá, đang di chuyển token trên bàn cờ có bản đồ VN. Vừa truyền thống vừa hiện đại. Phần caption nhấn mạnh "Board của người Việt, chơi theo luật người Việt."</td>
+            <td><span class="diff-badge d2">🟡 Dễ<br/>(AI gen)</span></td>
+          </tr>
+          <tr data-insight="i2" data-diff="hard">
+            <td class="rm-stt">30</td>
+            <td class="rm-insight"><span class="rm-insight-badge i2">🗺️ Local Pride</span></td>
+            <td class="rm-pillar"><span>Pillar F</span>Lịch sử VN</td>
+            <td class="rm-type"><span class="rm-type-badge">Animation</span></td>
+            <td><div class="rm-name">"Vua Hùng Xây Landmark Đầu Tiên"</div><div class="rm-name-sub">Origin story parody</div></td>
+            <td><span class="rm-format-badge">📹 Animation 15-20s</span><div class="rm-platform">TikTok · YouTube Shorts</div></td>
+            <td class="rm-desc">Parody lịch sử: Vua Hùng AI-gen đặt viên đất đầu tiên lên bàn cờ VN, xây dựng nên vương quốc CTP. Nhạc nhẹ nhàng retro. Humor: "Sự nghiệp lập ra từ ngày đó — bạn kế thừa nhé." Độc đáo, viral potential cao.</td>
+            <td><span class="diff-badge d4">🔴 Khó<br/>(Animation)</span></td>
+          </tr>
+
+          <!-- ══════ PILLAR G: Lifestyle VN ══════ -->
+          <tr class="pillar-group-row" data-insight="i2" data-diff="">
+            <td colspan="8"><span class="pillar-group-label">🌆 Pillar G — Lifestyle VN Hiện Đại · Sống Cùng Bản Đồ</span></td>
+          </tr>
+          <tr data-insight="i2" data-diff="medium">
+            <td class="rm-stt">31</td>
+            <td class="rm-insight"><span class="rm-insight-badge i2">🗺️ Local Pride</span></td>
+            <td class="rm-pillar"><span>Pillar G</span>Lifestyle VN</td>
+            <td class="rm-type"><span class="rm-type-badge">Lifestyle Video</span></td>
+            <td><div class="rm-name">Lifestyle Integration — Cafe Sài Gòn</div><div class="rm-name-sub">Real-world game crossover</div></td>
+            <td><span class="rm-format-badge">📹 Reels 15-20s</span><div class="rm-platform">TikTok · IG · FB</div></td>
+            <td class="rm-desc">Cảnh ngồi cafe góc phố Sài Gòn quen thuộc, nhân vật hoạt hình (AI archetype) ngồi cùng bàn cà phê, mở điện thoại chơi CTP, mua đứt cả con phố qua cửa sổ. Blend thực-ảo mượt mà.</td>
+            <td><span class="diff-badge d3">🟠 Vừa<br/>(Compositing)</span></td>
+          </tr>
+          <tr data-insight="i2" data-diff="medium">
+            <td class="rm-stt">32</td>
+            <td class="rm-insight"><span class="rm-insight-badge i2">🗺️ Local Pride</span></td>
+            <td class="rm-pillar"><span>Pillar G</span>Lifestyle VN</td>
+            <td class="rm-type"><span class="rm-type-badge">Lifestyle Video</span></td>
+            <td><div class="rm-name">"Từ Xe Máy Đến Rolls Royce" — VN Street</div><div class="rm-name-sub">Upgrade aspiration on VN streets</div></td>
+            <td><span class="rm-format-badge">📹 Reels / TikTok 15-20s</span><div class="rm-platform">TikTok · IG</div></td>
+            <td class="rm-desc">Cảnh đường phố VN thật. Nhân vật đang đi xe máy → mở game → đổ xúc xắc trúng ô lớn → cảnh chuyển sang ngồi Rolls Royce trên cùng con đường đó. Hyperlocal + aspiration combo.</td>
+            <td><span class="diff-badge d3">🟠 Vừa</span></td>
+          </tr>
+
+          <!-- ══════ PILLAR H: Friendship Drama ══════ -->
+          <tr class="pillar-group-row" data-insight="i3" data-diff="">
+            <td colspan="8"><span class="pillar-group-label">😈 Pillar H — Friendship Drama · Hủy Diệt Tình Bạn</span></td>
+          </tr>
+          <tr data-insight="i3" data-diff="easy">
+            <td class="rm-stt">33</td>
+            <td class="rm-insight"><span class="rm-insight-badge i3">😈 Drama</span></td>
+            <td class="rm-pillar"><span>Pillar H</span>Friendship Drama</td>
+            <td class="rm-type"><span class="rm-type-badge">UGC Split-Screen</span></td>
+            <td><div class="rm-name">"Mày Ác Vừa Thôi!" Split-Screen</div><div class="rm-name-sub">IRL reaction + gameplay</div></td>
+            <td><span class="rm-format-badge">📹 TikTok / Reels 30-45s</span><div class="rm-platform">TikTok · IG · FB</div></td>
+            <td class="rm-desc">Nửa trên: 2 người bạn thật ngồi cafe, một người cười sướng, người kia vò đầu tức giận gào: "Mày xây 3 khách sạn 5 sao ở Bến xe Miền Đông để tao phá sản à?" Nửa dưới: cắt gameplay đúng khoảnh khắc đó.</td>
+            <td><span class="diff-badge d2">🟡 Dễ<br/>(UGC 2 người)</span></td>
+          </tr>
+          <tr data-insight="i3" data-diff="easy">
+            <td class="rm-stt">34</td>
+            <td class="rm-insight"><span class="rm-insight-badge i3">😈 Drama</span></td>
+            <td class="rm-pillar"><span>Pillar H</span>Friendship Drama</td>
+            <td class="rm-type"><span class="rm-type-badge">GIF / Clip ngắn</span></td>
+            <td><div class="rm-name">Reaction Face "Dẫm Ô Khách Sạn"</div><div class="rm-name-sub">Pure reaction meme</div></td>
+            <td><span class="rm-format-badge">📹 GIF / Clip 5-8s</span><div class="rm-platform">Facebook · TikTok · Zalo</div></td>
+            <td class="rm-desc">Cắt ngắn: nhân vật gameplay dẫm vào ô đóng thuế khổng lồ → biểu cảm suy sụp phóng đại dạng meme. Dùng lại gameplay screenshot + emoji overlay. Chia sẻ tự nhiên cực cao vì ai cũng tag bạn bè.</td>
+            <td><span class="diff-badge d1">🟢 Rất dễ</span></td>
+          </tr>
+          <tr data-insight="i3" data-diff="easy">
+            <td class="rm-stt">35</td>
+            <td class="rm-insight"><span class="rm-insight-badge i3">😈 Drama</span></td>
+            <td class="rm-pillar"><span>Pillar H</span>Friendship Drama</td>
+            <td class="rm-type"><span class="rm-type-badge">Carousel</span></td>
+            <td><div class="rm-name">"Top 3 Cách Hủy Diệt Bạn Thân" Carousel</div><div class="rm-name-sub">Tactical humor infographic</div></td>
+            <td><span class="rm-format-badge">🖼️ Carousel 4-5 slides</span><div class="rm-platform">Facebook · IG Feed</div></td>
+            <td class="rm-desc">Kiểu "chiến thuật" hài hước: Cách 1 — Mua hết đất ô Bến xe Miền Đông. Cách 2 — Xây Landmark ngay ngưỡng cửa nhà đối thủ. Cách 3 — Giả vờ cộng tác rồi lật kèo. Visual icon đơn giản, caption hài.</td>
+            <td><span class="diff-badge d2">🟡 Dễ</span></td>
+          </tr>
+          <tr data-insight="i3" data-diff="easy">
+            <td class="rm-stt">36</td>
+            <td class="rm-insight"><span class="rm-insight-badge i3">😈 Drama</span></td>
+            <td class="rm-pillar"><span>Pillar H</span>Friendship Drama</td>
+            <td class="rm-type"><span class="rm-type-badge">Meme Static</span></td>
+            <td><div class="rm-name">Meme "Khi Roll Ra Ô Thẩm Tử"</div><div class="rm-name-sub">Trending meme template</div></td>
+            <td><span class="rm-format-badge">🖼️ Static Meme 1:1</span><div class="rm-platform">Facebook · Zalo · TikTok</div></td>
+            <td class="rm-desc">Lấy template meme đang hot (distracted boyfriend, drake pointing...) + chèn nhân vật game vào. "Khi roll ra ô Thẩm Tử ngay đầu ván" / "Khi bạn thân dẫm đúng ô 5 sao của mình". Zero budget, viral tự nhiên.</td>
+            <td><span class="diff-badge d1">🟢 Rất dễ</span></td>
+          </tr>
+          <tr data-insight="i3" data-diff="medium">
+            <td class="rm-stt">37</td>
+            <td class="rm-insight"><span class="rm-insight-badge i3">😈 Drama</span></td>
+            <td class="rm-pillar"><span>Pillar H</span>Friendship Drama</td>
+            <td class="rm-type"><span class="rm-type-badge">Video ngắn</span></td>
+            <td><div class="rm-name">"CTP Nhưng Là Cuộc Sống Thật" — Relatable</div><div class="rm-name-sub">Real-life game event mapping</div></td>
+            <td><span class="rm-format-badge">📹 TikTok 20-30s</span><div class="rm-platform">TikTok · FB</div></td>
+            <td class="rm-desc">Kết nối cơ chế game với đời thực VN: "Mua đất thì bị ngân hàng siết" (ô Thuế) / "Xây nhà xong bị lũ" (ô Tai họa) / "May mắn nhặt được vali tiền" (ô Khí Vận). Format montage nhanh, text overlay sắc bén.</td>
+            <td><span class="diff-badge d3">🟠 Vừa</span></td>
+          </tr>
+          <tr data-insight="i3" data-diff="hard">
+            <td class="rm-stt">38</td>
+            <td class="rm-insight"><span class="rm-insight-badge i3">😈 Drama</span></td>
+            <td class="rm-pillar"><span>Pillar H</span>Friendship Drama</td>
+            <td class="rm-type"><span class="rm-type-badge">Mini-Series VDO</span></td>
+            <td><div class="rm-name">Drama Mini-Series Tập 1 "Phản Bội"</div><div class="rm-name-sub">Episodic sitcom format</div></td>
+            <td><span class="rm-format-badge">📹 Series 3-5 tập, mỗi tập 30-60s</span><div class="rm-platform">TikTok · FB · YT Shorts</div></td>
+            <td class="rm-desc">Tập 1: 4 người bạn thân lập liên minh, thề không mua đất của nhau. Tập 2: một người lén xây khách sạn. Tập 3: đối đầu cao trào. Tập 4: lật kèo nhờ thẻ Khí Vận bất ngờ. Format sitcom ngắn —dùng để seeding TikTok.</td>
+            <td><span class="diff-badge d4">🔴 Khó<br/>(Kịch bản + diễn xuất)</span></td>
+          </tr>
+
+          <!-- ══════ PILLAR I: Community Challenge ══════ -->
+          <tr class="pillar-group-row" data-insight="i3" data-diff="">
+            <td colspan="8"><span class="pillar-group-label">📣 Pillar I — Community Challenge & UGC · Tạo Reach Organic</span></td>
+          </tr>
+          <tr data-insight="i3" data-diff="easy">
+            <td class="rm-stt">39</td>
+            <td class="rm-insight"><span class="rm-insight-badge i3">😈 Drama</span></td>
+            <td class="rm-pillar"><span>Pillar I</span>Community</td>
+            <td class="rm-type"><span class="rm-type-badge">Challenge TikTok</span></td>
+            <td><div class="rm-name">"Luật Nhà Bạn Là Gì?" Challenge</div><div class="rm-name-sub">Duet/Stitch seeding</div></td>
+            <td><span class="rm-format-badge">🎯 TikTok Duet / Stitch</span><div class="rm-platform">TikTok (seed 3-5 creator)</div></td>
+            <td class="rm-desc">Creator đầu tiên kể luật nhà mình: "Luật nhà tao: tiền đậu ở giữa, ai dừng ô giữa lấy hết." → kêu gọi duet/stitch kể luật nhà của người xem. CPM thấp nhất, comment cao nhất. Cần seed 3-5 creator đồng thời.</td>
+            <td><span class="diff-badge d2">🟡 Dễ<br/>(Creator seeding)</span></td>
+          </tr>
+          <tr data-insight="i3" data-diff="easy">
+            <td class="rm-stt">40</td>
+            <td class="rm-insight"><span class="rm-insight-badge i3">😈 Drama</span></td>
+            <td class="rm-pillar"><span>Pillar I</span>Community</td>
+            <td class="rm-type"><span class="rm-type-badge">Comment Bait Post</span></td>
+            <td><div class="rm-name">"Tag Người Hay Gian Lận Nhất Nhà"</div><div class="rm-name-sub">Social tagging post</div></td>
+            <td><span class="rm-format-badge">🖼️ FB Static Post / Story</span><div class="rm-platform">Facebook</div></td>
+            <td class="rm-desc">Ảnh meme đơn giản + caption: "Ai hay gian lận nhất khi chơi Cờ Tỷ Phú? Tag họ vào đây!". Tự nhiên tạo sóng comment, tag bạn bè → organic reach khổng lồ không mất tiền. Dễ boost sau khi reach tự nhiên tốt.</td>
+            <td><span class="diff-badge d1">🟢 Rất dễ</span></td>
+          </tr>
+          <tr data-insight="i3" data-diff="easy">
+            <td class="rm-stt">41</td>
+            <td class="rm-insight"><span class="rm-insight-badge i3">😈 Drama</span></td>
+            <td class="rm-pillar"><span>Pillar I</span>Community</td>
+            <td class="rm-type"><span class="rm-type-badge">Debate Post</span></td>
+            <td><div class="rm-name">"Có Được Vay Tiền Ngân Hàng Không?" Poll</div><div class="rm-name-sub">Rules debate seeding</div></td>
+            <td><span class="rm-format-badge">🗳️ Facebook Poll / Comment Bait</span><div class="rm-platform">Facebook</div></td>
+            <td class="rm-desc">Đặt câu hỏi tranh cãi muôn thuở của CTP: "Theo luật chính thức, người chơi có được vay tiền ngân hàng không?" Poll Yes/No → debate nổ ra tự nhiên. Seeding tranh luận → comment → reach tăng → boost.</td>
+            <td><span class="diff-badge d1">🟢 Rất dễ</span></td>
+          </tr>
+          <tr data-insight="i3" data-diff="medium">
+            <td class="rm-stt">42</td>
+            <td class="rm-insight"><span class="rm-insight-badge i3">😈 Drama</span></td>
+            <td class="rm-pillar"><span>Pillar I</span>Community</td>
+            <td class="rm-type"><span class="rm-type-badge">Compiled UGC</span></td>
+            <td><div class="rm-name">Compilation "Khoảnh Khắc Cay Nhất"</div><div class="rm-name-sub">Best-of moment reel</div></td>
+            <td><span class="rm-format-badge">📹 Compiled Video 30-60s</span><div class="rm-platform">TikTok · FB · YT</div></td>
+            <td class="rm-desc">Gom nhiều clip UGC từ người chơi: các khoảnh khắc "cay" nhất trong game — dẫm ô thuế, bị lật kèo, phá sản cuối ván. Biên tập thành reel có nhịp, thêm text overlay vui. Cần seeding thu thập UGC trước.</td>
+            <td><span class="diff-badge d3">🟠 Vừa<br/>(Thu thập UGC)</span></td>
+          </tr>
+
+          <!-- ══════ PILLAR J: Rags to Riches ══════ -->
+          <tr class="pillar-group-row" data-insight="i4" data-diff="">
+            <td colspan="8"><span class="pillar-group-label">💰 Pillar J — Rags to Riches · Hành Trình Đổi Đời</span></td>
+          </tr>
+          <tr data-insight="i4" data-diff="hard">
+            <td class="rm-stt">43</td>
+            <td class="rm-insight"><span class="rm-insight-badge i4">👑 Aspiration</span></td>
+            <td class="rm-pillar"><span>Pillar J</span>Rags to Riches</td>
+            <td class="rm-type"><span class="rm-type-badge">3D Animation</span></td>
+            <td><div class="rm-name">"Bến Xe Lục Tỉnh → Penthouse" Full Journey</div><div class="rm-name-sub">Flagship rags-to-riches concept</div></td>
+            <td><span class="rm-format-badge">📹 3D Animation 20-30s</span><div class="rm-platform">TikTok · IG · FB</div></td>
+            <td class="rm-desc">Nhân vật rách rưới, xe đạp cà tàng ở Bến xe Lục Tỉnh, 50k trong túi. Mỗi lần đổ xúc xắc trúng ô Khí Vận → tài sản tăng từng nấc. Kết: vest lấp lánh, siêu xe, tháp chọc trời. Motif "trùm" của dòng Casual Game.</td>
+            <td><span class="diff-badge d4">🔴 Khó<br/>(3D animation)</span></td>
+          </tr>
+          <tr data-insight="i4" data-diff="medium">
+            <td class="rm-stt">44</td>
+            <td class="rm-insight"><span class="rm-insight-badge i4">👑 Aspiration</span></td>
+            <td class="rm-pillar"><span>Pillar J</span>Rags to Riches</td>
+            <td class="rm-type"><span class="rm-type-badge">Animation Level-Up</span></td>
+            <td><div class="rm-name">Level-Up Progression — Nhà Nâng Cấp Dần</div><div class="rm-name-sub">Visual upgrade timelapse</div></td>
+            <td><span class="rm-format-badge">📹 Animation 15s</span><div class="rm-platform">TikTok · IG · FB</div></td>
+            <td class="rm-desc">Màn hình chia đôi: trái là đồng hồ tiền tăng dần, phải là nhà nâng cấp liên tục: Lều tranh → Nhà ngói → Chung cư 5 tầng → Biệt thự có bể bơi → Tòa tháp. Level 1 Crook vs Level 99 Boss concept.</td>
+            <td><span class="diff-badge d3">🟠 Vừa</span></td>
+          </tr>
+          <tr data-insight="i4" data-diff="easy">
+            <td class="rm-stt">45</td>
+            <td class="rm-insight"><span class="rm-insight-badge i4">👑 Aspiration</span></td>
+            <td class="rm-pillar"><span>Pillar J</span>Rags to Riches</td>
+            <td class="rm-type"><span class="rm-type-badge">Motion Graphic</span></td>
+            <td><div class="rm-name">"50k → 100 Tỷ" Counter Animation</div><div class="rm-name-sub">Money counter text concept</div></td>
+            <td><span class="rm-format-badge">📹 Motion Graphic 10s</span><div class="rm-platform">TikTok · Story · FB</div></td>
+            <td class="rm-desc">Text animation đơn giản: máy đếm tiền tăng từ "50.000đ" → "100.000.000.000đ" trong 8 giây, với hiệu ứng số nhảy nhanh. Background gameplay mờ phía sau. Chi phí production gần như 0.</td>
+            <td><span class="diff-badge d2">🟡 Dễ</span></td>
+          </tr>
+          <tr data-insight="i4" data-diff="medium">
+            <td class="rm-stt">46</td>
+            <td class="rm-insight"><span class="rm-insight-badge i4">👑 Aspiration</span></td>
+            <td class="rm-pillar"><span>Pillar J</span>Rags to Riches</td>
+            <td class="rm-type"><span class="rm-type-badge">Timelapse VDO</span></td>
+            <td><div class="rm-name">Timelapse Tài Sản Tăng Theo Thời Gian</div><div class="rm-name-sub">Asset timelapse progression</div></td>
+            <td><span class="rm-format-badge">📹 TikTok Timelapse 15s</span><div class="rm-platform">TikTok · IG</div></td>
+            <td class="rm-desc">Bật timelapse cảnh gameplay từ đầu đến cuối một ván: bản đồ dần dần phủ màu của nhân vật chính, số tiền tăng, các tòa nhà mọc lên. Kết: toàn bộ bàn cờ thuộc một người. Dừng xem vì tò mò diễn tiến.</td>
+            <td><span class="diff-badge d3">🟠 Vừa</span></td>
+          </tr>
+          <tr data-insight="i4" data-diff="easy">
+            <td class="rm-stt">47</td>
+            <td class="rm-insight"><span class="rm-insight-badge i4">👑 Aspiration</span></td>
+            <td class="rm-pillar"><span>Pillar J</span>Rags to Riches</td>
+            <td class="rm-type"><span class="rm-type-badge">Carousel Tips</span></td>
+            <td><div class="rm-name">"5 Cách Chơi CTP Để Giàu Thật" Carousel</div><div class="rm-name-sub">Gamification tips content</div></td>
+            <td><span class="rm-format-badge">🖼️ Carousel 5-7 slides</span><div class="rm-platform">Facebook · IG · LinkedIn</div></td>
+            <td class="rm-desc">Format tips hài hước nhưng có vẻ nghiêm túc: "5 chiến thuật của đại gia ảo hàng đầu VN". Mỗi slide 1 tip game thật sự. Slide cuối CTA. Dạng save-worthy → shareble → tăng organic reach lâu dài.</td>
+            <td><span class="diff-badge d2">🟡 Dễ</span></td>
+          </tr>
+
+          <!-- ══════ PILLAR K: Male Fantasy ══════ -->
+          <tr class="pillar-group-row" data-insight="i4" data-diff="">
+            <td colspan="8"><span class="pillar-group-label">🤖 Pillar K — Male Fantasy & Cinematic · Aspiration Thuần</span></td>
+          </tr>
+          <tr data-insight="i4" data-diff="hard">
+            <td class="rm-stt">48</td>
+            <td class="rm-insight"><span class="rm-insight-badge i4">👑 Aspiration</span></td>
+            <td class="rm-pillar"><span>Pillar K</span>Male Fantasy</td>
+            <td class="rm-type"><span class="rm-type-badge">Cinematic VDO</span></td>
+            <td><div class="rm-name">Cyberpunk "Cờ Tỷ Phú Tương Lai"</div><div class="rm-name-sub">Dark futuristic board concept</div></td>
+            <td><span class="rm-format-badge">📹 Cinematic 15-20s</span><div class="rm-platform">TikTok · IG · FB</div></td>
+            <td class="rm-desc">Bàn cờ tương lai cyberpunk: neon, holoboard, nhân vật mặc áo mưa đen đứng giữa thành phố tối. Mỗi bước đi trên bàn cờ = toà nhà hologram mọc lên xung quanh. Không cần nostalgia — visual aesthetic đủ kéo segment 18-30 tuổi.</td>
+            <td><span class="diff-badge d5">🔴 Rất khó<br/>(Full AI Cinematic)</span></td>
+          </tr>
+          <tr data-insight="i4" data-diff="easy">
+            <td class="rm-stt">49</td>
+            <td class="rm-insight"><span class="rm-insight-badge i4">👑 Aspiration</span></td>
+            <td class="rm-pillar"><span>Pillar K</span>Male Fantasy</td>
+            <td class="rm-type"><span class="rm-type-badge">AI Banner</span></td>
+            <td><div class="rm-name">Dark Fantasy Board — AI Static</div><div class="rm-name-sub">Dark aesthetic standalone banner</div></td>
+            <td><span class="rm-format-badge">🖼️ Banner Static AI 1:1 / 9:16</span><div class="rm-platform">Facebook · IG · Display</div></td>
+            <td class="rm-desc">AI-gen bàn cờ theo phong cách dark fantasy hoặc steampunk: bronze gears, đất tối, nhân vật áo giáp với túi tiền vàng. Không cần IP, không cần nostalgia. Nếu CPI ổn → chứng minh visual fantasy đủ kéo độc lập.</td>
+            <td><span class="diff-badge d2">🟡 Dễ<br/>(AI gen)</span></td>
+          </tr>
+          <tr data-insight="i4" data-diff="medium">
+            <td class="rm-stt">50</td>
+            <td class="rm-insight"><span class="rm-insight-badge i4">👑 Aspiration</span></td>
+            <td class="rm-pillar"><span>Pillar K</span>Male Fantasy</td>
+            <td class="rm-type"><span class="rm-type-badge">Video so sánh</span></td>
+            <td><div class="rm-name">"Level 1 Crook vs Level 99 Boss" Split</div><div class="rm-name-sub">Classic contrast format</div></td>
+            <td><span class="rm-format-badge">📹 Short VDO / Reels 12-15s</span><div class="rm-platform">TikTok · IG · FB</div></td>
+            <td class="rm-desc">Màn hình chia đôi nhanh: trái = Level 1 (nhân vật nghèo, bản đồ trống, tài sản 0). Phải = Level 99 (nhân vật hoành tráng, toàn bộ bản đồ thuộc mình, túi tiền trăm tỷ). Cut nhanh, nhạc pump-up.</td>
+            <td><span class="diff-badge d3">🟠 Vừa</span></td>
+          </tr>
+          <tr data-insight="i4" data-diff="medium">
+            <td class="rm-stt">51</td>
+            <td class="rm-insight"><span class="rm-insight-badge i4">👑 Aspiration</span></td>
+            <td class="rm-pillar"><span>Pillar K</span>Male Fantasy</td>
+            <td class="rm-type"><span class="rm-type-badge">Cinematic UGC</span></td>
+            <td><div class="rm-name">"Chỉ Cần 1 Ván" — Aspiration Cinematic</div><div class="rm-name-sub">Realistic no-IP aspiration</div></td>
+            <td><span class="rm-format-badge">📹 Cinematic 20-30s</span><div class="rm-platform">FB Video · YouTube · IG</div></td>
+            <td class="rm-desc">Người thật (hoặc AI realistic) từ sinh viên nghèo → tỷ phú sau vài ván. Không có nhân vật hoạt hình. Voice-over: "Không cần xuất thân. Chỉ cần 1 lượt đổ xúc xắc đúng thời điểm." Test để xác nhận aspiration trigger hoạt động độc lập.</td>
+            <td><span class="diff-badge d3">🟠 Vừa</span></td>
+          </tr>
+          <tr data-insight="i4" data-diff="hard">
+            <td class="rm-stt">52</td>
+            <td class="rm-insight"><span class="rm-insight-badge i4">👑 Aspiration</span></td>
+            <td class="rm-pillar"><span>Pillar K</span>Male Fantasy</td>
+            <td class="rm-type"><span class="rm-type-badge">Cinematic VDO</span></td>
+            <td><div class="rm-name">Steampunk Board — Full World Cinematic</div><div class="rm-name-sub">Alternative world aesthetic</div></td>
+            <td><span class="rm-format-badge">📹 AI Cinematic 15-20s</span><div class="rm-platform">TikTok · YouTube Shorts</div></td>
+            <td class="rm-desc">World-building: bàn cờ đặt trong thế giới steampunk — bánh răng, tàu hơi nước, công trình đồng đỏ. Nhân vật mặc áo choàng dài, cầm xúc xắc đồng, ném xuống → tòa tháp hơi nước mọc lên. Niche nhưng CPI test đáng thử.</td>
+            <td><span class="diff-badge d5">🔴 Rất khó<br/>(AI Cinematic)</span></td>
+          </tr>
+
+          <!-- ══════ CROSS-INSIGHT PILOTS ══════ -->
+          <tr class="pillar-group-row" data-insight="all" data-diff="">
+            <td colspan="8"><span class="pillar-group-label">⚡ Pilot Concepts — Cross-Insight · Kết Hợp Nhiều Insight</span></td>
+          </tr>
+          <tr data-insight="all" data-diff="medium">
+            <td class="rm-stt">53</td>
+            <td class="rm-insight"><span class="rm-insight-badge i1">🎮 Nostalgia</span><br/><span class="rm-insight-badge i2" style="margin-top:4px;">🗺️ Local</span></td>
+            <td class="rm-pillar"><span>Cross-Insight</span>Nostalgia + Local</td>
+            <td class="rm-type"><span class="rm-type-badge">Playing Ad / Interactive</span></td>
+            <td><div class="rm-name">Playable Mini-Ván 15s Nhân Vật Quen</div><div class="rm-name-sub">Interactive demo format</div></td>
+            <td><span class="rm-format-badge">🎮 Meta Playable Ad 15s</span><div class="rm-platform">Facebook · Instagram (Playable)</div></td>
+            <td class="rm-desc">Người dùng được chơi thử nhanh 1 lượt: chọn nhân vật archetype quen → đổ xúc xắc → mua ô landmark VN. Kết thúc: màn hình "Tiếp tục chơi? Tải ngay". Conversion rate cao nhất nếu Meta hỗ trợ playable format.</td>
+            <td><span class="diff-badge d4">🔴 Khó<br/>(Playable tech)</span></td>
+          </tr>
+          <tr data-insight="all" data-diff="medium">
+            <td class="rm-stt">54</td>
+            <td class="rm-insight"><span class="rm-insight-badge i1">🎮 Nostalgia</span><br/><span class="rm-insight-badge i3" style="margin-top:4px;">😈 Drama</span></td>
+            <td class="rm-pillar"><span>Cross-Insight</span>Nostalgia + Drama</td>
+            <td class="rm-type"><span class="rm-type-badge">Video ngắn</span></td>
+            <td><div class="rm-name">"Hồi Nhỏ vs Bây Giờ" Conflict Drama</div><div class="rm-name-sub">Generational friendship conflict</div></td>
+            <td><span class="rm-format-badge">📹 Reels 30-45s</span><div class="rm-platform">TikTok · IG · FB</div></td>
+            <td class="rm-desc">Flashback: 2 đứa bạn nhỏ chơi hòa bình. Hiện tại: 2 người lớn chơi điện thoại — bỗng một người xây landmark đè ô của người kia → drama y hệt ngày xưa nhưng nghiêm trọng hơn vì tiền to hơn. Comedy + nostalgia combo.</td>
+            <td><span class="diff-badge d3">🟠 Vừa</span></td>
+          </tr>
+          <tr data-insight="all" data-diff="easy">
+            <td class="rm-stt">55</td>
+            <td class="rm-insight"><span class="rm-insight-badge i2">🗺️ Local Pride</span><br/><span class="rm-insight-badge i4" style="margin-top:4px;">👑 Aspiration</span></td>
+            <td class="rm-pillar"><span>Cross-Insight</span>Local + Aspiration</td>
+            <td class="rm-type"><span class="rm-type-badge">Carousel</span></td>
+            <td><div class="rm-name">"Nếu Là Tỷ Phú VN, Bạn Mua Gì Trước?" Carousel Poll</div><div class="rm-name-sub">Dream scenario engagement</div></td>
+            <td><span class="rm-format-badge">🖼️ Carousel + Poll 4-6 slides</span><div class="rm-platform">Facebook · IG</div></td>
+            <td class="rm-desc">Trình bày 5-6 landmark VN đẹp với price tag game. Caption mỗi slide: "Phú Quốc — 500 Tỷ. Bạn có mua không?" Slide cuối: "Trong game CTP, bạn có thể làm điều này rồi!" → CTA. Vừa engagement vừa aspiration reveal.</td>
+            <td><span class="diff-badge d2">🟡 Dễ</span></td>
+          </tr>
+          <tr data-insight="all" data-diff="easy">
+            <td class="rm-stt">56</td>
+            <td class="rm-insight"><span class="rm-insight-badge i1">🎮 Nostalgia</span><br/><span class="rm-insight-badge i4" style="margin-top:4px;">👑 Aspiration</span></td>
+            <td class="rm-pillar"><span>Cross-Insight</span>All Insights</td>
+            <td class="rm-type"><span class="rm-type-badge">Static Banner</span></td>
+            <td><div class="rm-name">Reveal "Curiosity Gap" Banner</div><div class="rm-name-sub">Teaser masked visual</div></td>
+            <td><span class="rm-format-badge">🖼️ Banner / GIF 1:1</span><div class="rm-platform">Facebook · Display · IG</div></td>
+            <td class="rm-desc">Che khuất một phần nhân vật hoặc bàn cờ → chỉ thấy một góc nhỏ quen thuộc. Caption: "Đoán xem đây là ai?" → click vào để reveal. Curiosity gap kéo CTR mà không cần production nặng. Test variant với nhiều IP archetype khác nhau.</td>
+            <td><span class="diff-badge d2">🟡 Dễ</span></td>
+          </tr>
+          <tr data-insight="all" data-diff="medium">
+            <td class="rm-stt">57</td>
+            <td class="rm-insight"><span class="rm-insight-badge i3">😈 Drama</span><br/><span class="rm-insight-badge i4" style="margin-top:4px;">👑 Aspiration</span></td>
+            <td class="rm-pillar"><span>Cross-Insight</span>Drama + Aspiration</td>
+            <td class="rm-type"><span class="rm-type-badge">Video ngắn</span></td>
+            <td><div class="rm-name">"Từ Phá Sản → Báo Thù" One-Take</div><div class="rm-name-sub">Underdog revenge arc</div></td>
+            <td><span class="rm-format-badge">📹 TikTok 15-20s</span><div class="rm-platform">TikTok · IG</div></td>
+            <td class="rm-desc">Nhân vật bị đối thủ dẫm hết tài sản, gần phá sản. Rút thẻ Khí Vận cuối cùng → nhảy vọt 100 Tỷ → counter mua đứt TẤT CẢ đất của đối thủ trong 1 lượt → đối thủ phá sản. Revenge arc + aspiration = combo cực mạnh.</td>
+            <td><span class="diff-badge d3">🟠 Vừa</span></td>
+          </tr>
+          <tr data-insight="all" data-diff="hard">
+            <td class="rm-stt">58</td>
+            <td class="rm-insight"><span class="rm-insight-badge i1">🎮 Nostalgia</span><br/><span class="rm-insight-badge i2" style="margin-top:4px;">🗺️ Local</span><br/><span class="rm-insight-badge i3" style="margin-top:4px;">😈 Drama</span></td>
+            <td class="rm-pillar"><span>Cross-Insight</span>Flagship All-in</td>
+            <td class="rm-type"><span class="rm-type-badge">Hero VDO Campaign</span></td>
+            <td><div class="rm-name">Hero Campaign "Trận Chiến Của Thế Hệ"</div><div class="rm-name-sub">Full campaign hero concept</div></td>
+            <td><span class="rm-format-badge">📹 Hero Video 60s (cut 15s/30s)</span><div class="rm-platform">YouTube · FB · TikTok (cắt ngắn)</div></td>
+            <td class="rm-desc">Hero video tổng hợp tất cả: mở đầu nostalgia bàn cờ giấy → transition sang mobile đẹp → gameplay trên các landmark VN thật → drama bạn bè đỉnh cao → nhân vật chiến thắng ngồi trên tháp chọc trời. Production cao nhất nhưng dùng làm brand asset + hero creative dài hạn.</td>
+            <td><span class="diff-badge d5">🔴 Rất khó<br/>(Full production)</span></td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Legend -->
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;align-items:center;">
+      <span style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase;">Độ khó:</span>
+      <span class="diff-badge d1">🟢 Rất dễ</span>
+      <span class="diff-badge d2">🟡 Dễ</span>
+      <span class="diff-badge d3">🟠 Vừa</span>
+      <span class="diff-badge d4">🔴 Khó</span>
+      <span class="diff-badge d5">🔴 Rất khó</span>
+      <span style="margin-left:auto;font-size:12px;color:var(--muted);">Tổng: <strong style="color:var(--gold);">58 concepts</strong> · 11 pillars · 4 insights</span>
+    </div>
+  </section>
+
+</div>
+
+<!-- ─── FOOTER ─── -->
+<footer class="footer">
+  <div style="max-width:1400px;margin:0 auto;">
+    <div style="font-size:18px;font-weight:800;color:var(--text);margin-bottom:8px;">Cờ Tỷ Phú · Content Strategy Dashboard</div>
+    <div>Tổng hợp phân tích từ nhiều AI · <strong>9 Creatives</strong> · <strong>3 Core Insights</strong> · <strong>10 Content Angles</strong> · <strong>4 Phases Rollout</strong></div>
+    <div style="margin-top:8px;font-size:12px;">Dashboard được tổng hợp và cấu trúc lại để tối ưu clarity và actionability cho team.</div>
+  </div>
+</footer>
+
+<!-- ─── LIGHTBOX ─── -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt=""/>
+</div>
+
+<script>
+  // Lightbox
+  function openLightbox(src) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+  // Active nav
+  const sections = document.querySelectorAll('.section');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${id}`));
+      }
+    });
+  }, { threshold: 0.25 });
+  sections.forEach(s => observer.observe(s));
+
+  // ── Roadmap: shared state ──
+  let _currentFilter = 'all';
+  let _sortState = { col: -1, dir: 0 }; // dir: 0=default, 1=asc, -1=desc
+  let _originalOrder = null; // array of tr elements in DOM order
+  let _colFilters = ['','','','','','','','']; // per-column text filters
+
+  function _captureOriginal() {
+    if (_originalOrder) return;
+    const tbody = document.querySelector('#roadmapTable tbody');
+    _originalOrder = Array.from(tbody.querySelectorAll('tr'));
+  }
+
+  // ── Filter ──
+  function filterRoadmap(filter, btn) {
+    _currentFilter = filter;
+    document.querySelectorAll('.rf-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    _applyFilterVisibility();
+  }
+
+  function _applyFilterVisibility() {
+    const hasColFilter = _colFilters.some(f => f.trim() !== '');
+    // Toggle active bar
+    document.getElementById('colFilterBar').classList.toggle('visible', hasColFilter);
+
+    const rows = document.querySelectorAll('#roadmapTable tbody tr');
+    rows.forEach(row => {
+      if (row.classList.contains('pillar-group-row')) {
+        row.classList.remove('hidden-row'); return;
+      }
+      const insight = row.getAttribute('data-insight') || '';
+      const diff    = row.getAttribute('data-diff') || '';
+
+      // 1. Button filter (insight/difficulty tabs)
+      let passBtn = false;
+      if (_currentFilter === 'all')        passBtn = true;
+      else if (_currentFilter === 'easy')  passBtn = diff === 'easy';
+      else if (_currentFilter === 'hard')  passBtn = diff === 'hard';
+      else passBtn = insight === _currentFilter || insight === 'all';
+
+      // 2. Column text filters (all must match)
+      let passCol = true;
+      if (hasColFilter) {
+        for (let c = 0; c < 8; c++) {
+          const q = _colFilters[c].trim().toLowerCase();
+          if (!q) continue;
+          const cellText = row.cells[c] ? row.cells[c].innerText.toLowerCase() : '';
+          if (!cellText.includes(q)) { passCol = false; break; }
+        }
+      }
+
+      row.classList.toggle('hidden-row', !(passBtn && passCol));
+    });
+
+    // Hide orphaned pillar headers
+    document.querySelectorAll('#roadmapTable tbody tr.pillar-group-row').forEach(gRow => {
+      let sib = gRow.nextElementSibling;
+      let hasVis = false;
+      while (sib && !sib.classList.contains('pillar-group-row')) {
+        if (!sib.classList.contains('hidden-row')) { hasVis = true; break; }
+        sib = sib.nextElementSibling;
+      }
+      gRow.classList.toggle('hidden-row', !hasVis);
+    });
+  }
+
+  // ── Column filter handlers ──
+  function onColFilter(colIdx, inputEl) {
+    _colFilters[colIdx] = inputEl.value;
+    inputEl.classList.toggle('has-value', inputEl.value.trim() !== '');
+    _applyFilterVisibility();
+    // If sorted, keep group headers hidden
+    if (_sortState.dir !== 0) {
+      document.querySelectorAll('#roadmapTable tbody tr.pillar-group-row').forEach(r => r.classList.add('hidden-row'));
+    }
+  }
+
+  function clearColFilter(colIdx) {
+    const input = document.getElementById('cf' + colIdx);
+    input.value = '';
+    _colFilters[colIdx] = '';
+    input.classList.remove('has-value');
+    _applyFilterVisibility();
+    if (_sortState.dir !== 0) {
+      document.querySelectorAll('#roadmapTable tbody tr.pillar-group-row').forEach(r => r.classList.add('hidden-row'));
+    }
+  }
+
+  function clearAllColFilters() {
+    for (let i = 0; i < 8; i++) {
+      const input = document.getElementById('cf' + i);
+      if (input) { input.value = ''; input.classList.remove('has-value'); }
+      _colFilters[i] = '';
+    }
+    _applyFilterVisibility();
+    if (_sortState.dir !== 0) {
+      document.querySelectorAll('#roadmapTable tbody tr.pillar-group-row').forEach(r => r.classList.add('hidden-row'));
+    }
+  }
+
+
+  // ── Sort ──
+  function sortTable(colIndex, thEl) {
+    _captureOriginal();
+    const tbody = document.querySelector('#roadmapTable tbody');
+    const allTh = document.querySelectorAll('#roadmapTable thead th');
+
+    // Determine next sort state (cycle: 0 → 1 → -1 → 0)
+    if (_sortState.col === colIndex) {
+      if (_sortState.dir === 0)  _sortState.dir = 1;
+      else if (_sortState.dir === 1) _sortState.dir = -1;
+      else { _sortState.dir = 0; _sortState.col = -1; }
+    } else {
+      _sortState.col = colIndex;
+      _sortState.dir = 1;
+    }
+
+    // Update header classes
+    allTh.forEach(th => { th.classList.remove('sort-asc', 'sort-desc'); });
+    if (_sortState.dir === 1)  thEl.classList.add('sort-asc');
+    if (_sortState.dir === -1) thEl.classList.add('sort-desc');
+
+    // Re-order DOM
+    if (_sortState.dir === 0) {
+      // Restore original order
+      _originalOrder.forEach(r => tbody.appendChild(r));
+    } else {
+      // Separate group-header rows from data rows
+      const allRows     = Array.from(tbody.querySelectorAll('tr'));
+      const groupRows   = allRows.filter(r => r.classList.contains('pillar-group-row'));
+      const dataRows    = allRows.filter(r => !r.classList.contains('pillar-group-row'));
+
+      const dir = _sortState.dir;
+      dataRows.sort((a, b) => {
+        const aText = (a.cells[colIndex] ? a.cells[colIndex].innerText : '').trim().toLowerCase();
+        const bText = (b.cells[colIndex] ? b.cells[colIndex].innerText : '').trim().toLowerCase();
+        // Numeric sort for column 0 (#)
+        if (colIndex === 0) {
+          const aNum = parseInt(aText) || 0;
+          const bNum = parseInt(bText) || 0;
+          return dir * (aNum - bNum);
+        }
+        // Diff badge sort for column 7 (uses d1-d5 class order)
+        if (colIndex === 7) {
+          const diffMap = { 'rất dễ': 1, 'dễ': 2, 'vừa': 3, 'khó': 4, 'rất khó': 5 };
+          const aScore = Object.entries(diffMap).find(([k]) => aText.includes(k))?.[1] ?? 9;
+          const bScore = Object.entries(diffMap).find(([k]) => bText.includes(k))?.[1] ?? 9;
+          return dir * (aScore - bScore);
+        }
+        return dir * aText.localeCompare(bText, 'vi');
+      });
+
+      // Interleave: group rows first then data rows (flat without grouping — sort breaks grouping intentionally)
+      groupRows.forEach(r => tbody.appendChild(r)); // park them
+      dataRows.forEach(r => tbody.appendChild(r));
+      // Actually: keep it simple — sorted data rows only, group headers hidden when sorted
+      // Better UX: when sorted, just show sorted flat data, no group headers
+      if (_sortState.dir !== 0) {
+        groupRows.forEach(r => r.classList.add('hidden-row'));
+        dataRows.forEach(r => tbody.appendChild(r));
+      }
+    }
+
+    // Re-apply filter visibility on top of sorted order
+    _applyFilterVisibility();
+    // If sorted, override group header hiding (already handled above)
+    if (_sortState.dir !== 0) {
+      document.querySelectorAll('#roadmapTable tbody tr.pillar-group-row').forEach(r => r.classList.add('hidden-row'));
+    }
+  }
+</script>
+</body>
+</html>

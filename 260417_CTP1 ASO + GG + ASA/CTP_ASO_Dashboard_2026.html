@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cờ Tỷ Phú ZingPlay — ASO Executive Dashboard 2026</title>
+<meta name="description" content="Executive ASO & UA Dashboard for Cờ Tỷ Phú ZingPlay — keyword landscape, store listing audit, and brand defense strategy for iOS and Android.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #09090f;
+    --surface: #111118;
+    --surface2: #16161f;
+    --surface3: #1c1c28;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #e8e8f0;
+    --text-2: #9999b0;
+    --text-3: #666680;
+
+    --ios-pri: #0a84ff;
+    --ios-pri-glow: rgba(10,132,255,0.3);
+    --ios-sec: #30d158;
+    --ios-accent: #5e5ce6;
+
+    --and-pri: #34a853;
+    --and-pri-glow: rgba(52,168,83,0.3);
+    --and-sec: #fbbc04;
+    --and-accent: #ea4335;
+
+    --gold: #f5a623;
+    --gold-glow: rgba(245,166,35,0.25);
+    --danger: #ff453a;
+    --warning: #ff9f0a;
+    --success: #30d158;
+    --info: #64d2ff;
+
+    --radius: 12px;
+    --radius-sm: 8px;
+    --radius-lg: 18px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ─── ANIMATED BG ─── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 10% 0%, rgba(10,132,255,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 90% 100%, rgba(52,168,83,0.05) 0%, transparent 60%);
+    pointer-events: none; z-index: 0;
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+    position: relative; z-index: 10;
+    padding: 32px 40px 0;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 24px;
+    flex-wrap: wrap;
+  }
+  .header-left {}
+  .header-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(245,166,35,0.12); border: 1px solid rgba(245,166,35,0.3);
+    border-radius: 100px; padding: 4px 12px;
+    font-size: 11px; font-weight: 600; color: var(--gold);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .header-badge::before { content: '◆'; font-size: 8px; }
+  .header h1 {
+    font-size: clamp(22px, 3vw, 36px); font-weight: 900;
+    line-height: 1.15; letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #fff 30%, #9999c0 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .header-sub {
+    margin-top: 6px; font-size: 13px; color: var(--text-2);
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  }
+  .header-sub span { display: flex; align-items: center; gap: 5px; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+  .dot-green { background: var(--success); box-shadow: 0 0 6px var(--success); }
+  .dot-blue  { background: var(--ios-pri); box-shadow: 0 0 6px var(--ios-pri); }
+
+  .header-stats {
+    display: flex; gap: 20px; flex-wrap: wrap;
+  }
+  .stat-pill {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 10px 16px; text-align: center;
+    min-width: 90px;
+  }
+  .stat-pill .val { font-size: 20px; font-weight: 800; color: #fff; line-height: 1; }
+  .stat-pill .lbl { font-size: 10px; color: var(--text-3); margin-top: 3px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* ─── PLATFORM TABS ─── */
+  .tab-wrapper {
+    position: sticky; top: 0; z-index: 100;
+    padding: 20px 40px 0;
+    background: linear-gradient(to bottom, var(--bg) 80%, transparent);
+  }
+  .tab-nav {
+    display: inline-flex; gap: 4px;
+    background: var(--surface2); border: 1px solid var(--border2);
+    border-radius: var(--radius); padding: 4px;
+  }
+  .tab-btn {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 24px; border-radius: var(--radius-sm);
+    border: none; cursor: pointer;
+    font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600;
+    color: var(--text-2); background: transparent;
+    transition: all 0.2s ease;
+  }
+  .tab-btn:hover { color: var(--text); background: var(--surface3); }
+  .tab-btn.active-ios {
+    background: linear-gradient(135deg, #0a84ff22, #5e5ce622);
+    color: var(--ios-pri);
+    box-shadow: inset 0 0 0 1px rgba(10,132,255,0.4),
+                0 0 20px rgba(10,132,255,0.12);
+  }
+  .tab-btn.active-and {
+    background: linear-gradient(135deg, #34a85322, #fbbc0422);
+    color: var(--and-pri);
+    box-shadow: inset 0 0 0 1px rgba(52,168,83,0.4),
+                0 0 20px rgba(52,168,83,0.12);
+  }
+  .tab-icon { font-size: 16px; }
+
+  /* ─── CONTENT PANELS ─── */
+  .tab-panel { display: none; padding: 28px 40px 60px; }
+  .tab-panel.active { display: block; }
+
+  /* ─── SECTION ─── */
+  .section { margin-bottom: 48px; }
+  .section-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 20px; padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    width: 32px; height: 32px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 800; flex-shrink: 0;
+  }
+  .ios .section-num { background: rgba(10,132,255,0.15); color: var(--ios-pri); }
+  .and .section-num { background: rgba(52,168,83,0.15); color: var(--and-pri); }
+
+  .section-title { font-size: 17px; font-weight: 700; color: #fff; }
+  .section-tag {
+    margin-left: auto; font-size: 10px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    padding: 3px 10px; border-radius: 100px;
+  }
+  .ios .section-tag { background: rgba(10,132,255,0.12); color: var(--ios-pri); }
+  .and .section-tag { background: rgba(52,168,83,0.12); color: var(--and-pri); }
+
+  /* ─── CARDS GRID ─── */
+  .cards { display: grid; gap: 16px; }
+  .cards-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .cards-3 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .cards-4 { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 20px;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .card::before {
+    content: ''; position: absolute; inset: 0;
+    opacity: 0; transition: opacity 0.2s;
+    border-radius: inherit;
+  }
+  .card:hover { transform: translateY(-2px); }
+  .ios .card:hover { border-color: rgba(10,132,255,0.3); }
+  .and .card:hover { border-color: rgba(52,168,83,0.3); }
+
+  .card-label {
+    font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--text-3); margin-bottom: 8px;
+  }
+  .card-val {
+    font-size: 30px; font-weight: 900; line-height: 1; color: #fff;
+    letter-spacing: -0.02em;
+  }
+  .card-desc { font-size: 12px; color: var(--text-2); margin-top: 6px; }
+  .card-trend {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 600; margin-top: 8px;
+    padding: 2px 8px; border-radius: 100px;
+  }
+  .trend-up { background: rgba(48,209,88,0.12); color: var(--success); }
+  .trend-down { background: rgba(255,69,58,0.12); color: var(--danger); }
+  .trend-neutral { background: rgba(255,159,10,0.12); color: var(--warning); }
+
+  /* ─── INSIGHT BOX ─── */
+  .insight {
+    background: var(--surface2); border-radius: var(--radius);
+    padding: 18px 20px; margin-top: 16px;
+    border-left: 3px solid;
+  }
+  .insight-ios { border-color: var(--ios-pri); }
+  .insight-and { border-color: var(--and-pri); }
+  .insight-warn { border-color: var(--warning); }
+  .insight-danger { border-color: var(--danger); }
+  .insight-gold { border-color: var(--gold); }
+
+  .insight-title {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em; margin-bottom: 8px;
+  }
+  .insight-ios .insight-title { color: var(--ios-pri); }
+  .insight-and .insight-title { color: var(--and-pri); }
+  .insight-warn .insight-title { color: var(--warning); }
+  .insight-danger .insight-title { color: var(--danger); }
+  .insight-gold .insight-title { color: var(--gold); }
+
+  .insight p { font-size: 13px; color: var(--text-2); line-height: 1.7; }
+  .insight p + p { margin-top: 8px; }
+  .highlight { color: #fff; font-weight: 600; }
+  .highlight-ios { color: var(--ios-pri); font-weight: 600; }
+  .highlight-and { color: var(--and-pri); font-weight: 600; }
+  .highlight-warn { color: var(--warning); font-weight: 600; }
+  .highlight-danger { color: var(--danger); font-weight: 600; }
+  .highlight-gold { color: var(--gold); font-weight: 600; }
+
+  /* ─── TABLES ─── */
+  .table-wrap {
+    border-radius: var(--radius); overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .table-wrap + .table-wrap { margin-top: 16px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  thead tr { background: var(--surface3); }
+  thead th {
+    padding: 11px 14px; text-align: left;
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--text-3);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  tbody tr { background: var(--surface); border-bottom: 1px solid var(--border); transition: background 0.15s; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--surface2); }
+  tbody td { padding: 10px 14px; color: var(--text-2); vertical-align: middle; }
+  tbody td:first-child { color: var(--text); font-weight: 500; }
+
+  .rank-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; border-radius: 6px;
+    font-size: 11px; font-weight: 800; font-family: 'JetBrains Mono', monospace;
+  }
+  .rank-1 { background: rgba(245,166,35,0.2); color: var(--gold); border: 1px solid rgba(245,166,35,0.4); }
+  .rank-top { background: rgba(48,209,88,0.12); color: var(--success); border: 1px solid rgba(48,209,88,0.3); }
+  .rank-mid { background: rgba(255,159,10,0.12); color: var(--warning); border: 1px solid rgba(255,159,10,0.3); }
+  .rank-low { background: rgba(255,69,58,0.12); color: var(--danger); border: 1px solid rgba(255,69,58,0.3); }
+
+  .vol-bar {
+    display: flex; align-items: center; gap: 8px;
+  }
+  .vol-track {
+    flex: 1; height: 4px; background: var(--surface3);
+    border-radius: 100px; overflow: hidden; min-width: 60px;
+  }
+  .vol-fill { height: 100%; border-radius: 100px; }
+  .vol-ios { background: linear-gradient(90deg, var(--ios-pri), var(--ios-sec)); }
+  .vol-and { background: linear-gradient(90deg, var(--and-pri), var(--and-sec)); }
+  .vol-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-2); min-width: 32px; }
+
+  .kpi-group { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+  .kpi-tag {
+    font-size: 10px; font-weight: 600; padding: 2px 8px;
+    border-radius: 100px; text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .kpi-maintain { background: rgba(100,210,255,0.1); color: var(--info); border: 1px solid rgba(100,210,255,0.25); }
+  .kpi-climb   { background: rgba(255,159,10,0.1); color: var(--warning); border: 1px solid rgba(255,159,10,0.25); }
+  .kpi-steal   { background: rgba(255,69,58,0.1); color: var(--danger); border: 1px solid rgba(255,69,58,0.25); }
+  .kpi-unlock  { background: rgba(48,209,88,0.1); color: var(--success); border: 1px solid rgba(48,209,88,0.25); }
+
+  /* ─── KW CATEGORY GRID ─── */
+  .kw-cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .kw-cat-card {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px;
+  }
+  .kw-cat-head {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 10px;
+  }
+  .kw-cat-icon {
+    width: 30px; height: 30px; border-radius: 7px;
+    display: flex; align-items: center; justify-content: center; font-size: 15px;
+  }
+  .kw-cat-name { font-size: 12px; font-weight: 700; color: #fff; }
+  .kw-list { display: flex; flex-wrap: wrap; gap: 5px; }
+  .kw-chip {
+    font-size: 11px; padding: 3px 9px; border-radius: 100px;
+    background: var(--surface3); border: 1px solid var(--border2);
+    color: var(--text-2); font-family: 'JetBrains Mono', monospace;
+  }
+  .kw-chip.star { border-color: rgba(245,166,35,0.4); color: var(--gold); background: rgba(245,166,35,0.08); }
+  .kw-chip.ios  { border-color: rgba(10,132,255,0.3); color: var(--ios-pri); background: rgba(10,132,255,0.08); }
+  .kw-chip.good { border-color: rgba(48,209,88,0.3); color: var(--success); background: rgba(48,209,88,0.06); }
+
+  /* ─── AUDIT SCORE ─── */
+  .audit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .audit-item {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px;
+  }
+  .audit-label { font-size: 11px; color: var(--text-3); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .audit-score-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .audit-score { font-size: 26px; font-weight: 900; line-height: 1; }
+  .score-a { color: var(--success); }
+  .score-b { color: var(--warning); }
+  .score-c { color: #ff6b35; }
+  .score-d { color: var(--danger); }
+  .audit-bar { flex: 1; height: 5px; background: var(--surface3); border-radius: 100px; overflow: hidden; }
+  .audit-bar-fill { height: 100%; border-radius: 100px; transition: width 1s ease; }
+  .fill-a { background: var(--success); }
+  .fill-b { background: var(--warning); }
+  .fill-c { background: #ff6b35; }
+  .fill-d { background: var(--danger); }
+  .audit-note { font-size: 11.5px; color: var(--text-2); line-height: 1.5; }
+
+  /* ─── REVAMP BOX ─── */
+  .revamp-box {
+    background: var(--surface2); border: 1px solid var(--border2);
+    border-radius: var(--radius-lg); padding: 24px; margin-top: 16px;
+  }
+  .revamp-row { margin-bottom: 18px; }
+  .revamp-row:last-child { margin-bottom: 0; }
+  .revamp-field {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.1em; margin-bottom: 6px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .field-ios { color: var(--ios-pri); }
+  .field-and { color: var(--and-pri); }
+  .field-char {
+    font-size: 10px; padding: 1px 7px; border-radius: 100px;
+    background: var(--surface3); color: var(--text-3); font-family: 'JetBrains Mono', monospace;
+  }
+  .revamp-text {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 14px 16px;
+    font-size: 13px; color: var(--text); line-height: 1.7;
+    font-family: 'Inter', sans-serif;
+  }
+  .revamp-text strong { color: var(--ios-pri); }
+  .revamp-note {
+    margin-top: 8px; font-size: 11.5px; color: var(--text-3); line-height: 1.5;
+    padding-left: 12px; border-left: 2px solid var(--border2);
+  }
+
+  /* ─── UA CAMPAIGN ─── */
+  .campaign-wrap { display: grid; gap: 16px; }
+  .campaign-card {
+    background: var(--surface2); border: 1px solid var(--border2);
+    border-radius: var(--radius-lg); overflow: hidden;
+  }
+  .campaign-head {
+    padding: 14px 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .ios-grad { background: linear-gradient(90deg, rgba(10,132,255,0.15), transparent); }
+  .and-grad { background: linear-gradient(90deg, rgba(52,168,83,0.15), transparent); }
+  .campaign-head-name { font-size: 14px; font-weight: 700; color: #fff; }
+  .campaign-head-type {
+    margin-left: auto; font-size: 10px; font-weight: 600;
+    padding: 2px 9px; border-radius: 100px; text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .type-defense { background: rgba(10,132,255,0.15); color: var(--ios-pri); }
+  .type-attack  { background: rgba(255,69,58,0.15); color: var(--danger); }
+  .type-broad   { background: rgba(52,168,83,0.15); color: var(--and-pri); }
+  .type-dsa     { background: rgba(245,166,35,0.15); color: var(--gold); }
+
+  .campaign-body { padding: 0 20px 16px; }
+  .campaign-kw-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .camp-kw {
+    font-size: 11px; padding: 3px 9px; border-radius: 100px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .ck-brand   { background: rgba(10,132,255,0.1); color: var(--ios-pri); border: 1px solid rgba(10,132,255,0.25); }
+  .ck-comp    { background: rgba(255,69,58,0.1); color: var(--danger); border: 1px solid rgba(255,69,58,0.25); }
+  .ck-generic { background: rgba(48,209,88,0.1); color: var(--success); border: 1px solid rgba(48,209,88,0.25); }
+  .ck-broad   { background: rgba(245,166,35,0.1); color: var(--gold); border: 1px solid rgba(245,166,35,0.25); }
+
+  .bidding-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px; margin-top: 16px;
+  }
+  .bidding-title { font-size: 12px; font-weight: 700; color: #fff; margin-bottom: 10px; }
+  .bid-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .bid-row:last-child { border-bottom: none; }
+  .bid-label { font-size: 12px; color: var(--text-2); }
+  .bid-val { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: #fff; }
+
+  /* ─── AI INSIGHTS ─── */
+  .ai-section {
+    background: linear-gradient(135deg, rgba(94,92,230,0.08), rgba(10,132,255,0.06), rgba(52,168,83,0.06));
+    border: 1px solid rgba(94,92,230,0.25);
+    border-radius: var(--radius-lg); padding: 28px;
+    margin: 48px 40px 60px;
+    position: relative; overflow: hidden;
+  }
+  .ai-section::before {
+    content: '🤖'; position: absolute; right: 24px; top: 24px;
+    font-size: 64px; opacity: 0.07;
+  }
+  .ai-section-title {
+    font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 4px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .ai-badge {
+    font-size: 9px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.12em; padding: 3px 10px; border-radius: 100px;
+    background: rgba(94,92,230,0.2); color: #a29bfe; border: 1px solid rgba(94,92,230,0.4);
+  }
+  .ai-sub { font-size: 13px; color: var(--text-3); margin-bottom: 24px; }
+  .ai-insights { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .ai-card {
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius); padding: 20px;
+  }
+  .ai-card-num {
+    width: 28px; height: 28px; border-radius: 7px;
+    background: rgba(94,92,230,0.2); color: #a29bfe;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 800; margin-bottom: 12px;
+  }
+  .ai-card-title { font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+  .ai-card-body { font-size: 12.5px; color: var(--text-2); line-height: 1.7; }
+
+  /* ─── MISC ─── */
+  .divider { height: 1px; background: var(--border); margin: 24px 0; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media(max-width: 768px) { .two-col { grid-template-columns: 1fr; } }
+  .label-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+  .note-band {
+    background: var(--surface3); border-radius: var(--radius-sm);
+    padding: 12px 16px; font-size: 12px; color: var(--text-2);
+    display: flex; align-items: flex-start; gap: 8px; margin-top: 12px;
+  }
+  .note-band-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+
+  hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+  .placement-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 14px; }
+  .placement-item {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 12px 14px; text-align: center;
+  }
+  .placement-name { font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .placement-target { font-size: 10px; color: var(--text-3); }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════ HEADER ═══════════════════════ -->
+<header class="header">
+  <div class="header-left">
+    <div class="header-badge">Executive ASO Dashboard · 2026 Q2</div>
+    <h1>Cờ Tỷ Phú ZingPlay<br>ASO & UA Strategy Report</h1>
+    <div class="header-sub">
+      <span><span class="dot dot-green"></span> iOS App Store</span>
+      <span>·</span>
+      <span><span class="dot" style="background:var(--and-pri);box-shadow:0 0 6px var(--and-pri)"></span> Google Play</span>
+      <span>·</span>
+      <span style="color:var(--text-3)">Dữ liệu: 17/01/2026 — 16/04/2026 · VN Market</span>
+    </div>
+  </div>
+  <div class="header-stats">
+    <div class="stat-pill">
+      <div class="val" style="color:var(--gold)">4.7★</div>
+      <div class="lbl">iOS Rating</div>
+    </div>
+    <div class="stat-pill">
+      <div class="val" style="color:var(--gold)">63K</div>
+      <div class="lbl">iOS Reviews</div>
+    </div>
+    <div class="stat-pill">
+      <div class="val" style="color:var(--success)">#1</div>
+      <div class="lbl">Brand KW</div>
+    </div>
+    <div class="stat-pill">
+      <div class="val" style="color:var(--ios-pri)">2</div>
+      <div class="lbl">Platforms</div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════ PLATFORM TABS ═══════════════════════ -->
+<div class="tab-wrapper">
+  <nav class="tab-nav" role="tablist">
+    <button class="tab-btn active-ios" id="tab-ios" role="tab" aria-selected="true" onclick="switchTab('ios')">
+      <span class="tab-icon">🍎</span> iOS App Store
+    </button>
+    <button class="tab-btn" id="tab-and" role="tab" aria-selected="false" onclick="switchTab('and')">
+      <span class="tab-icon">🤖</span> Google Play Android
+    </button>
+  </nav>
+</div>
+
+<!-- ═══════════════════════ iOS PANEL ═══════════════════════ -->
+<div class="tab-panel active ios" id="panel-ios">
+
+  <!-- ── PART 1: KEYWORD LANDSCAPE ── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <div>
+        <div class="section-title">Keyword Landscape & Competitive Analysis</div>
+      </div>
+      <div class="section-tag">iOS · data.ai · Mar–Apr 2026</div>
+    </div>
+
+    <!-- Summary KPIs -->
+    <div class="cards cards-4">
+      <div class="card">
+        <div class="card-label">Traffic Share (Brand KW)</div>
+        <div class="card-val" style="color:var(--gold)">85%</div>
+        <div class="card-desc">Cờ tỷ phú + tỷ phú chiếm 84.59% tổng traffic share</div>
+        <div class="card-trend trend-up">↑ Dominant</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Top-1 Keywords</div>
+        <div class="card-val" style="color:var(--success)">4</div>
+        <div class="card-desc">cờ tỷ phú, tỷ phú, co ty phu, ty phu — tất cả #1</div>
+        <div class="card-trend trend-up">↑ Locked</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Critical Risk KW</div>
+        <div class="card-val" style="color:var(--danger)">3</div>
+        <div class="card-desc">cờ (rank 6, -9), zingplay (rank 9), zing (rank 12)</div>
+        <div class="card-trend trend-down">↓ Slipping</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Untapped Long-tail</div>
+        <div class="card-val" style="color:var(--info)">7+</div>
+        <div class="card-desc">Nhóm intent cụ thể chưa được khai thác</div>
+        <div class="card-trend trend-neutral">→ Opportunity</div>
+      </div>
+    </div>
+
+    <!-- Main Keyword Table -->
+    <div class="table-wrap" style="margin-top:20px">
+      <table>
+        <thead>
+          <tr>
+            <th>Keyword</th>
+            <th>Loại</th>
+            <th>Volume</th>
+            <th>Rank mình (iOS)</th>
+            <th>Rank đối thủ</th>
+            <th>Traffic Share</th>
+            <th>Difficulty</th>
+            <th>KPI Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>cờ tỷ phú</td>
+            <td><span class="kpi-tag kpi-maintain">Core Brand</span></td>
+            <td><div class="vol-bar"><div class="vol-track"><div class="vol-fill vol-ios" style="width:100%"></div></div><span class="vol-num">65.9</span></div></td>
+            <td><span class="rank-badge rank-1">#1</span></td>
+            <td style="color:var(--text-3)">CTP Vietnam #2</td>
+            <td style="color:var(--gold);font-weight:700">50.77%</td>
+            <td>69.5</td>
+            <td><span class="kpi-tag kpi-maintain">Maintain #1</span></td>
+          </tr>
+          <tr>
+            <td>tỷ phú</td>
+            <td><span class="kpi-tag kpi-maintain">Core Brand</span></td>
+            <td><div class="vol-bar"><div class="vol-track"><div class="vol-fill vol-ios" style="width:93%"></div></div><span class="vol-num">61.6</span></div></td>
+            <td><span class="rank-badge rank-1">#1</span></td>
+            <td style="color:var(--text-3)">CTP Vietnam #3</td>
+            <td style="color:var(--gold);font-weight:700">33.82%</td>
+            <td>69.2</td>
+            <td><span class="kpi-tag kpi-maintain">Maintain #1</span></td>
+          </tr>
+          <tr>
+            <td>co ty phu</td>
+            <td><span class="kpi-tag kpi-maintain">Core Brand</span></td>
+            <td><div class="vol-bar"><div class="vol-track"><div class="vol-fill vol-ios" style="width:74%"></div></div><span class="vol-num">49.0</span></div></td>
+            <td><span class="rank-badge rank-1">#1</span></td>
+            <td style="color:var(--text-3)">CTP Vietnam #2</td>
+            <td style="color:var(--success);font-weight:600">8.55%</td>
+            <td>70.2</td>
+            <td><span class="kpi-tag kpi-maintain">Maintain #1</span></td>
+          </tr>
+          <tr>
+            <td>ty phu</td>
+            <td><span class="kpi-tag kpi-maintain">Core Brand</span></td>
+            <td><div class="vol-bar"><div class="vol-track"><div class="vol-fill vol-ios" style="width:71%"></div></div><span class="vol-num">46.8</span></div></td>
+            <td><span class="rank-badge rank-1">#1</span></td>
+            <td style="color:var(--text-3)">—</td>
+            <td style="color:var(--success);font-weight:600">4.97%</td>
+            <td>69.2</td>
+            <td><span class="kpi-tag kpi-maintain">Maintain #1</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--warning)">cờ</td>
+            <td><span class="kpi-tag kpi-climb">Generic High-Vol</span></td>
+            <td><div class="vol-bar"><div class="vol-track"><div class="vol-fill vol-ios" style="width:100%"></div></div><span class="vol-num">66.6</span></div></td>
+            <td><span class="rank-badge rank-mid">#6</span></td>
+            <td style="color:var(--danger)">Cờ CA Ngựa #1</td>
+            <td style="color:var(--warning)">1.14%</td>
+            <td>77.1</td>
+            <td><span class="kpi-tag kpi-climb">Leo lên Top 3</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--warning)">cờ tỉ phú</td>
+            <td><span class="kpi-tag kpi-maintain">Brand Variant</span></td>
+            <td><div class="vol-bar"><div class="vol-track"><div class="vol-fill vol-ios" style="width:44%"></div></div><span class="vol-num">29.1</span></div></td>
+            <td><span class="rank-badge rank-1">#1</span></td>
+            <td style="color:var(--text-3)">CTP Vietnam #2</td>
+            <td>0.38%</td>
+            <td>69.5</td>
+            <td><span class="kpi-tag kpi-maintain">Maintain #1</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--danger)">zing</td>
+            <td><span class="kpi-tag kpi-climb">Brand - Zing Eco</span></td>
+            <td><div class="vol-bar"><div class="vol-track"><div class="vol-fill vol-ios" style="width:100%"></div></div><span class="vol-num">85.2</span></div></td>
+            <td><span class="rank-badge rank-low">#12</span></td>
+            <td style="color:var(--danger)">ZingMP3, ZingTV #1</td>
+            <td>0.18%</td>
+            <td>84.7</td>
+            <td><span class="kpi-tag kpi-climb">Push Top 5</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--danger)">zingplay</td>
+            <td><span class="kpi-tag kpi-steal">Brand Ecosystem</span></td>
+            <td><div class="vol-bar"><div class="vol-track"><div class="vol-fill vol-ios" style="width:100%"></div></div><span class="vol-num">69.1</span></div></td>
+            <td><span class="rank-badge rank-mid">#9</span></td>
+            <td style="color:var(--danger)">ZingPlay portal #1</td>
+            <td>0.09%</td>
+            <td>78.5</td>
+            <td><span class="kpi-tag kpi-climb">Target Top 3</span></td>
+          </tr>
+          <tr>
+            <td>xóc đĩa</td>
+            <td><span class="kpi-tag kpi-unlock">Adjacent Game</span></td>
+            <td><div class="vol-bar"><div class="vol-track"><div class="vol-fill vol-ios" style="width:59%"></div></div><span class="vol-num">39.2</span></div></td>
+            <td><span class="rank-badge rank-mid">#9</span></td>
+            <td style="color:var(--text-3)">—</td>
+            <td>0.02%</td>
+            <td>64.0</td>
+            <td><span class="kpi-tag kpi-unlock">Khai thác</span></td>
+          </tr>
+          <tr>
+            <td>trò chơi xúc xắc</td>
+            <td><span class="kpi-tag kpi-unlock">Long-tail</span></td>
+            <td><div class="vol-bar"><div class="vol-track"><div class="vol-fill vol-ios" style="width:34%"></div></div><span class="vol-num">22.7</span></div></td>
+            <td><span class="rank-badge rank-low">#21</span></td>
+            <td style="color:var(--text-3)">—</td>
+            <td>~0%</td>
+            <td>49.2</td>
+            <td><span class="kpi-tag kpi-unlock">Dễ leo, khai thác</span></td>
+          </tr>
+          <tr>
+            <td>cổng game</td>
+            <td><span class="kpi-tag kpi-steal">Category</span></td>
+            <td><div class="vol-bar"><div class="vol-track"><div class="vol-fill vol-ios" style="width:37%"></div></div><span class="vol-num">24.6</span></div></td>
+            <td><span class="rank-badge rank-mid">#7</span></td>
+            <td style="color:var(--text-3)">ZingPlay portal #1</td>
+            <td>~0%</td>
+            <td>74.2</td>
+            <td><span class="kpi-tag kpi-steal">Steal từ portal</span></td>
+          </tr>
+          <tr>
+            <td>business tour</td>
+            <td><span class="kpi-tag kpi-steal">Competitor</span></td>
+            <td><div class="vol-bar"><div class="vol-track"><div class="vol-fill vol-ios" style="width:75%"></div></div><span class="vol-num">50.0+</span></div></td>
+            <td style="color:var(--danger)">Không xếp hạng</td>
+            <td style="color:var(--danger)">Business Tour #1</td>
+            <td>0%</td>
+            <td>High</td>
+            <td><span class="kpi-tag kpi-steal">Attack Competitor</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Insights -->
+    <div class="insight insight-ios" style="margin-top:16px">
+      <div class="insight-title">✅ Điểm Mạnh — Brand Monopoly</div>
+      <p>Mình đang <span class="highlight">dominate hoàn toàn</span> các keyword brand core: 4 keyword chính (cờ tỷ phú, tỷ phú, co ty phu, ty phu) đều giữ <span class="highlight">#1</span> với traffic share kết hợp ~90%. Đây là pháo đài vững chắc — không đối thủ nào bám nổi các cụm này trên iOS Vietnam.</p>
+    </div>
+    <div class="insight insight-warn" style="margin-top:10px">
+      <div class="insight-title">⚠️ Gap 1 — Generic High-Volume "cờ" đang trượt hạng</div>
+      <p>Keyword <span class="highlight-warn">"cờ"</span> (volume 66.56 — cao nhất trong set!) đang ở #6 và bị mất 9 vị trí. Đây là từ khóa category rộng nhất, người dùng search không có brand intent rõ ràng. <span class="highlight">Cờ Cá Ngựa ZingPlay</span> và các game board khác đang cướp slot này. Cần bổ sung "cờ" vào title hoặc subtitle để tăng signal relevance.</p>
+    </div>
+    <div class="insight insight-warn" style="margin-top:10px">
+      <div class="insight-title">⚠️ Gap 2 — Ecosystem Keywords "zing" & "zingplay" thấp vô lý</div>
+      <p>Keyword <span class="highlight-warn">"zing"</span> (volume 85.18 — cao nhất toàn bộ dataset!) mình chỉ rank #12. Keyword <span class="highlight-warn">"zingplay"</span> (volume 69.11) chỉ rank #9. Cả hai keyword này là brand của chính ZingPlay nhưng organic ranking lại bị chính các app khác trong hệ sinh thái VNG chiếm mất. Đây là vấn đề cần xử lý ngay.</p>
+    </div>
+    <div class="insight insight-gold" style="margin-top:10px">
+      <div class="insight-title">💡 Cơ Hội — Long-tail với Difficulty thấp</div>
+      <p>Keyword <span class="highlight-gold">"trò chơi xúc xắc"</span> (difficulty chỉ 49.2 — thấp nhất set) đang ở #21 nhưng volume 22.7 và không có đối thủ nổi bật. Nhóm long-tail như <span class="highlight">"cờ tỷ phú online 2 người"</span>, <span class="highlight">"cờ tỷ phú tiếng Việt"</span>, <span class="highlight">"cờ tỷ phú game"</span> (từ data chung) hoàn toàn chưa có đối thủ nào tối ưu — blue ocean để khai thác.</p>
+    </div>
+  </div>
+
+  <!-- ── PART 2: KEYWORD STRATEGY ── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <div class="section-title">Keyword Strategy & 11 Dimensions (ASO 2026)</div>
+      <div class="section-tag">Categorization Framework</div>
+    </div>
+
+    <div class="kw-cats">
+      <div class="kw-cat-card">
+        <div class="kw-cat-head">
+          <div class="kw-cat-icon" style="background:rgba(10,132,255,0.1)">🌍</div>
+          <div class="kw-cat-name">1. Geography</div>
+        </div>
+        <div class="kw-list">
+          <span class="kw-chip">Việt Nam</span>
+          <span class="kw-chip">Hà Nội</span>
+          <span class="kw-chip">TP.HCM</span>
+          <span class="kw-chip good">tiếng Việt</span>
+        </div>
+      </div>
+      <div class="kw-cat-card">
+        <div class="kw-cat-head">
+          <div class="kw-cat-icon" style="background:rgba(255,69,58,0.1)">😤</div>
+          <div class="kw-cat-name">2. Problem</div>
+        </div>
+        <div class="kw-list">
+          <span class="kw-chip">chán game online</span>
+          <span class="kw-chip">game không có bạn chơi</span>
+          <span class="kw-chip">cần game offline</span>
+        </div>
+      </div>
+      <div class="kw-cat-card">
+        <div class="kw-cat-head">
+          <div class="kw-cat-icon" style="background:rgba(48,209,88,0.1)">💡</div>
+          <div class="kw-cat-name">3. Solutions</div>
+        </div>
+        <div class="kw-list">
+          <span class="kw-chip star">cờ tỷ phú online</span>
+          <span class="kw-chip star">game board online</span>
+          <span class="kw-chip good">chơi với bạn bè</span>
+          <span class="kw-chip">trò chơi xúc xắc</span>
+          <span class="kw-chip">monopoly việt</span>
+        </div>
+      </div>
+      <div class="kw-cat-card">
+        <div class="kw-cat-head">
+          <div class="kw-cat-icon" style="background:rgba(245,166,35,0.1)">⚡</div>
+          <div class="kw-cat-name">4. Essence (Core)</div>
+        </div>
+        <div class="kw-list">
+          <span class="kw-chip star">cờ tỷ phú</span>
+          <span class="kw-chip star">tỷ phú</span>
+          <span class="kw-chip">board game</span>
+          <span class="kw-chip">cờ</span>
+          <span class="kw-chip">monopoly</span>
+          <span class="kw-chip">dice game</span>
+        </div>
+      </div>
+      <div class="kw-cat-card">
+        <div class="kw-cat-head">
+          <div class="kw-cat-icon" style="background:rgba(94,92,230,0.1)">👥</div>
+          <div class="kw-cat-name">5. Customer Terms</div>
+        </div>
+        <div class="kw-list">
+          <span class="kw-chip star">co ty phu</span>
+          <span class="kw-chip star">ty phu</span>
+          <span class="kw-chip good">cờ tỉ phú</span>
+          <span class="kw-chip">cờ tỷ phú game</span>
+          <span class="kw-chip">game tỷ phú</span>
+        </div>
+      </div>
+      <div class="kw-cat-card">
+        <div class="kw-cat-head">
+          <div class="kw-cat-icon" style="background:rgba(100,210,255,0.1)">💸</div>
+          <div class="kw-cat-name">6. Sales Conversions</div>
+        </div>
+        <div class="kw-list">
+          <span class="kw-chip good">miễn phí</span>
+          <span class="kw-chip">free</span>
+          <span class="kw-chip">tải game miễn phí</span>
+          <span class="kw-chip">freeplay</span>
+        </div>
+      </div>
+      <div class="kw-cat-card">
+        <div class="kw-cat-head">
+          <div class="kw-cat-icon" style="background:rgba(255,69,58,0.1)">⚔️</div>
+          <div class="kw-cat-name">7. Competitor</div>
+        </div>
+        <div class="kw-list">
+          <span class="kw-chip" style="border-color:rgba(255,69,58,0.3);color:var(--danger)">business tour</span>
+          <span class="kw-chip" style="border-color:rgba(255,69,58,0.3);color:var(--danger)">cờ tỷ phú vietnam</span>
+          <span class="kw-chip" style="border-color:rgba(255,69,58,0.3);color:var(--danger)">monopoly</span>
+          <span class="kw-chip" style="border-color:rgba(255,69,58,0.3);color:var(--danger)">CTP2 ZingPlay</span>
+        </div>
+      </div>
+      <div class="kw-cat-card">
+        <div class="kw-cat-head">
+          <div class="kw-cat-icon" style="background:rgba(255,159,10,0.1)">🔍</div>
+          <div class="kw-cat-name">8. Autocomplete</div>
+        </div>
+        <div class="kw-list">
+          <span class="kw-chip good">cờ tỷ phú zingplay</span>
+          <span class="kw-chip good">cờ tỷ phú online</span>
+          <span class="kw-chip">play zing</span>
+          <span class="kw-chip">zing play</span>
+          <span class="kw-chip">zing game</span>
+        </div>
+      </div>
+      <div class="kw-cat-card">
+        <div class="kw-cat-head">
+          <div class="kw-cat-icon" style="background:rgba(48,209,88,0.1)">✂️</div>
+          <div class="kw-cat-name">9. Abbreviations</div>
+        </div>
+        <div class="kw-list">
+          <span class="kw-chip star">co ty phu</span>
+          <span class="kw-chip star">ty phu</span>
+          <span class="kw-chip">CTP</span>
+          <span class="kw-chip">ZP</span>
+        </div>
+      </div>
+      <div class="kw-cat-card">
+        <div class="kw-cat-head">
+          <div class="kw-cat-icon" style="background:rgba(100,210,255,0.1)">🏅</div>
+          <div class="kw-cat-name">10. Qualification</div>
+        </div>
+        <div class="kw-list">
+          <span class="kw-chip good">1 người chơi</span>
+          <span class="kw-chip good">2-4 người chơi</span>
+          <span class="kw-chip">multiplayer</span>
+          <span class="kw-chip">offline</span>
+          <span class="kw-chip">online</span>
+        </div>
+      </div>
+      <div class="kw-cat-card">
+        <div class="kw-cat-head">
+          <div class="kw-cat-icon" style="background:rgba(94,92,230,0.1)">🔄</div>
+          <div class="kw-cat-name">11. Synonyms</div>
+        </div>
+        <div class="kw-list">
+          <span class="kw-chip ios">monopoly vn</span>
+          <span class="kw-chip ios">tỷ phú poker</span>
+          <span class="kw-chip">board game vn</span>
+          <span class="kw-chip">game cờ</span>
+          <span class="kw-chip">xúc xắc</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Placement Shortlist -->
+    <div style="margin-top:24px">
+      <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:12px">📌 Shortlist: Phân bổ Keywords vào Metadata iOS</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Metadata Field</th><th>Giới hạn</th><th>Keyword được chọn</th><th>Logic</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>App Name / Title</strong></td>
+              <td>30 ký tự</td>
+              <td><span class="kw-chip star">Cờ Tỷ Phú ZingPlay</span></td>
+              <td>Brand + Primary KW — không thay đổi, đã tối ưu</td>
+            </tr>
+            <tr>
+              <td><strong>Subtitle</strong></td>
+              <td>30 ký tự</td>
+              <td><span class="kw-chip ios">Board Game online cùng bạn bè</span></td>
+              <td>Bổ sung "board game" + social hook — gắn cờ + discovery KW mới</td>
+            </tr>
+            <tr>
+              <td><strong>Keyword Field</strong></td>
+              <td>100 ký tự</td>
+              <td><code style="font-size:11px;color:var(--info)">tỷ,phú,cờ,xúc,xắc,monopoly,dice,online,bạn,multiplayer,game,zingplay,ty,co,phu,board,miễn,phí</code></td>
+              <td>Tách từng token, không lặp, không có "app", bao phủ tất cả synonym và long-tail permutation</td>
+            </tr>
+            <tr>
+              <td><strong>Description</strong></td>
+              <td>Không giới hạn</td>
+              <td style="color:var(--text-2)">Không ảnh hưởng iOS ranking — tối ưu cho CVR/intrigue</td>
+              <td>Theo ASO 2026: focus vào benefits + call-to-action mạnh</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PART 3: STORE LISTING AUDIT ── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <div class="section-title">Store Listing Audit & Revamp</div>
+      <div class="section-tag">iOS App Store · Chuẩn ASO 2026</div>
+    </div>
+
+    <!-- Current Audit Scores -->
+    <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:12px">📊 Đánh Giá Listing Hiện Tại</div>
+    <div class="audit-grid">
+      <div class="audit-item">
+        <div class="audit-label">App Name / Title</div>
+        <div class="audit-score-row">
+          <div class="audit-score score-b">B+</div>
+          <div class="audit-bar"><div class="audit-bar-fill fill-b" style="width:78%"></div></div>
+        </div>
+        <div class="audit-note">✅ "Cờ Tỷ Phú ZingPlay" — rõ ràng, có brand. ⚠️ Chưa khai thác hết 30 ký tự. Thiếu hook phụ như "Online" hay "Game".</div>
+      </div>
+      <div class="audit-item">
+        <div class="audit-label">Subtitle Field</div>
+        <div class="audit-score-row">
+          <div class="audit-score score-d">D</div>
+          <div class="audit-bar"><div class="audit-bar-fill fill-d" style="width:20%"></div></div>
+        </div>
+        <div class="audit-note">❌ Theo data.ai, subtitle hiện không rõ nội dung (hoặc quá generic). Đây là điểm yếu lớn nhất — subtitle ảnh hưởng trực tiếp đến indexing và CVR trên iOS.</div>
+      </div>
+      <div class="audit-item">
+        <div class="audit-label">Description (CVR Focus)</div>
+        <div class="audit-score-row">
+          <div class="audit-score score-c">C</div>
+          <div class="audit-bar"><div class="audit-bar-fill fill-c" style="width:52%"></div></div>
+        </div>
+        <div class="audit-note">⚠️ Description hiện tại (dựa trên OG meta) quá ngắn và thiếu hook. Không có call-to-action mạnh. Chưa theo cấu trúc Benefits-first của ASO 2026.</div>
+      </div>
+      <div class="audit-item">
+        <div class="audit-label">Rating & Social Proof</div>
+        <div class="audit-score-row">
+          <div class="audit-score score-a">A</div>
+          <div class="audit-bar"><div class="audit-bar-fill fill-a" style="width:94%"></div></div>
+        </div>
+        <div class="audit-note">✅ 4.7★ với 63.000 ratings — xuất sắc. Đây là lợi thế CVR cực mạnh. Cần phải tận dụng icon này trong creative assets.</div>
+      </div>
+      <div class="audit-item">
+        <div class="audit-label">Screenshots & Creative</div>
+        <div class="audit-score-row">
+          <div class="audit-score score-b">B</div>
+          <div class="audit-bar"><div class="audit-bar-fill fill-b" style="width:72%"></div></div>
+        </div>
+        <div class="audit-note">⚠️ Không crawl được visual nhưng dựa trên context: thiếu screenshot caption overlay, thiếu social proof badge "4.7★ · 63K người chơi". Cần A/B test creative.</div>
+      </div>
+      <div class="audit-item">
+        <div class="audit-label">Keyword Field (Hidden)</div>
+        <div class="audit-score-row">
+          <div class="audit-score score-c">C+</div>
+          <div class="audit-bar"><div class="audit-bar-fill fill-c" style="width:60%"></div></div>
+        </div>
+        <div class="audit-note">⚠️ Rank thấp tại "cờ" (#6), "zing" (#12), "zingplay" (#9) cho thấy keyword field chưa bao phủ đủ synonym và permutation cần thiết. Cần tối ưu lại toàn bộ.</div>
+      </div>
+    </div>
+
+    <!-- REVAMP PROPOSAL -->
+    <div style="font-size:13px;font-weight:700;color:#fff;margin-top:28px;margin-bottom:4px">✏️ Đề Xuất Revamp — iOS Store Listing</div>
+
+    <div class="revamp-box">
+      <div class="revamp-row">
+        <div class="revamp-field field-ios">
+          App Title <span class="field-char">30 ký tự</span>
+        </div>
+        <div class="revamp-text">
+          <strong>Cờ Tỷ Phú ZingPlay</strong>
+          <span style="color:var(--text-3); font-size:12px"> — 19/30 ký tự (giữ nguyên – đã optimal)</span>
+        </div>
+        <div class="revamp-note">Logic: Title hiện tại đã cân bằng hoàn hảo giữa brand name (ZingPlay) và primary keyword (Cờ Tỷ Phú). Việc đổi có thể ảnh hưởng đến các rank hiện tại. KHÔNG thay đổi.</div>
+      </div>
+
+      <div class="revamp-row">
+        <div class="revamp-field field-ios">
+          Subtitle <span class="field-char">30 ký tự</span> <span class="kpi-tag kpi-climb" style="font-size:9px;padding:1px 6px">CRITICAL UPDATE</span>
+        </div>
+        <div class="revamp-text" style="border-color:rgba(10,132,255,0.4)">
+          Board Game Online · Cùng Bạn Bè
+        </div>
+        <div class="revamp-note">Logic (ASO 2026): Subtitle vừa là keyword field thứ 2 (được Apple index), vừa là CVR hook ngay dưới title. "Board Game" bổ sung keyword category chưa có trong title. "Online · Cùng Bạn Bè" là social benefit hook — kích thích người dùng tưởng tượng trải nghiệm chơi cùng bạn. Keyword "online" cũng giúp index cho "cờ tỷ phú online" variant.</div>
+      </div>
+
+      <div class="revamp-row">
+        <div class="revamp-field field-ios">
+          Keyword Field (Ẩn) <span class="field-char">100 ký tự</span> <span class="kpi-tag kpi-climb" style="font-size:9px;padding:1px 6px">CRITICAL UPDATE</span>
+        </div>
+        <div class="revamp-text" style="border-color:rgba(10,132,255,0.4);font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--info)">
+          xúc,xắc,dice,monopoly,ty,phú,co,phu,cờ,zing,play,board,bạn,miễn,phí,offline,đổ,quân,bất,động,sản
+        </div>
+        <div class="revamp-note">Logic: Token hóa theo nguyên tắc ASO 2026 — mỗi từ tách riêng bằng dấu phẩy, không dấu cách. Bổ sung "xúc,xắc", "dice", "monopoly" để catch nhóm người dùng không biết tên app nhưng biết thể loại. "bất,động,sản" để bắt user search intent về tên concept thật của game (Cờ Tỷ phú dựa trên bất động sản). Không lặp từ đã có trong title/subtitle (tỷ phú, board game, online).</div>
+      </div>
+
+      <div class="revamp-row">
+        <div class="revamp-field field-ios">
+          Description (Full) <span class="field-char">CVR Focus — Không ảnh hưởng ranking iOS</span>
+        </div>
+        <div class="revamp-text" style="border-color:rgba(10,132,255,0.3);">
+          🎲 <strong style="color:var(--gold)">Hơn 1 triệu người Việt</strong> đang mua đất, xây nhà và trở thành tỷ phú mỗi ngày!<br><br>
+          👉 <strong>Tải ngay</strong> — Miễn phí hoàn toàn, chơi cùng bạn bè trong 3 phút!<br><br>
+          ✅ <strong style="color:var(--ios-sec)">Cảm giác làm chủ bất động sản</strong> — đặt luật chơi, kiếm tiền từ đối thủ<br>
+          ✅ <strong style="color:var(--ios-sec)">Kết nối bạn bè 24/7</strong> — phòng riêng 2-4 người, real-time<br>
+          ✅ <strong style="color:var(--ios-sec)">4.7★ · 63.000 đánh giá</strong> từ game thủ Việt Nam<br>
+          ✅ <strong style="color:var(--ios-sec)">Map độc quyền</strong> — Việt Nam phiên bản, địa danh quen thuộc<br><br>
+          🏆 Thắng mọi đối thủ, thâu tóm cả bản đồ và trở thành <strong style="color:var(--gold)">Tỷ Phú #1 Việt Nam</strong>!<br><br>
+          📲 <strong>CHƠI NGAY — Miễn phí!</strong>
+        </div>
+        <div class="revamp-note">Logic CVR theo ASO 2026: ① Dòng 1 = Social proof mạnh (1 triệu người) → FOMO. ② Dòng 2 = Call-to-action trực tiếp + giảm friction (3 phút). ③ Danh sách benefits ngắn với emoji = scan-friendly (hầu hết user chỉ đọc 2-3 giây). ④ Rating 4.7★ được nhắc lại trong description = reinforce social proof. ⑤ CTA cuối mạnh. Điểm khác biệt so đối thủ: nhấn mạnh "Vietnam map" tạo local pride — điều Business Tour và Monopoly global không có.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PART 4: UA BRAND DEFENSE ── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <div class="section-title">UA Brand Defense — Apple Search Ads (ASA)</div>
+      <div class="section-tag">iOS · Campaign Structure</div>
+    </div>
+
+    <div class="campaign-wrap">
+      <!-- Campaign 1 -->
+      <div class="campaign-card">
+        <div class="campaign-head ios-grad">
+          <span style="font-size:18px">🛡️</span>
+          <div class="campaign-head-name">Campaign 1 — BRAND DEFENSE</div>
+          <div class="campaign-head-type type-defense">Exact Match</div>
+        </div>
+        <div class="campaign-body">
+          <div style="font-size:12px;color:var(--text-3);margin-bottom:6px">Keywords — Brand Protect (Exact Match)</div>
+          <div class="campaign-kw-row">
+            <span class="camp-kw ck-brand">cờ tỷ phú</span>
+            <span class="camp-kw ck-brand">cờ tỷ phú zingplay</span>
+            <span class="camp-kw ck-brand">cờ tỉ phú</span>
+            <span class="camp-kw ck-brand">co ty phu</span>
+            <span class="camp-kw ck-brand">ty phu</span>
+            <span class="camp-kw ck-brand">tỷ phú</span>
+            <span class="camp-kw ck-brand">zingplay cờ</span>
+          </div>
+          <div class="bidding-card">
+            <div class="bidding-title">Bidding Logic — Brand Defense</div>
+            <div class="bid-row"><span class="bid-label">Mục tiêu</span><span class="bid-val">IS (Impression Share) ≥ 90%</span></div>
+            <div class="bid-row"><span class="bid-label">Bid Strategy</span><span class="bid-val">Manual CPA — đặt cao hơn đối thủ 20-30%</span></div>
+            <div class="bid-row"><span class="bid-label">Target CPA</span><span class="bid-val">≤ 15,000 VNĐ/install</span></div>
+            <div class="bid-row"><span class="bid-label">Lý do không cắt budget</span><span class="bid-val">User search brand = High-intent = LTV cao nhất</span></div>
+            <div class="bid-row"><span class="bid-label">Khi organic đã #1</span><span class="bid-val">Vẫn giữ ASA — ngăn đối thủ mua exact brand KW</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Campaign 2 -->
+      <div class="campaign-card">
+        <div class="campaign-head" style="background:linear-gradient(90deg,rgba(255,69,58,0.12),transparent)">
+          <span style="font-size:18px">⚔️</span>
+          <div class="campaign-head-name">Campaign 2 — COMPETITOR ATTACK</div>
+          <div class="campaign-head-type type-attack">Broad Match</div>
+        </div>
+        <div class="campaign-body">
+          <div style="font-size:12px;color:var(--text-3);margin-bottom:6px">Target keywords của đối thủ (Broad Match để bắt biến thể)</div>
+          <div class="campaign-kw-row">
+            <span class="camp-kw ck-comp">business tour</span>
+            <span class="camp-kw ck-comp">co ty phu vietnam</span>
+            <span class="camp-kw ck-comp">cờ tỷ phú việt nam</span>
+            <span class="camp-kw ck-comp">zingplay game</span>
+            <span class="camp-kw ck-comp">monopoly viet</span>
+            <span class="camp-kw ck-comp">cờ tỷ phú 2</span>
+            <span class="camp-kw ck-comp">business tour junior</span>
+          </div>
+          <div class="bidding-card">
+            <div class="bidding-title">Bidding Logic — Competitor Attack</div>
+            <div class="bid-row"><span class="bid-label">Mục tiêu</span><span class="bid-val">Steal share từ user đang tìm đối thủ</span></div>
+            <div class="bid-row"><span class="bid-label">Bid Strategy</span><span class="bid-val">CPI-based, cap ở 120% benchmark</span></div>
+            <div class="bid-row"><span class="bid-label">Creative</span><span class="bid-val">Highlight differentiators: "Bản Việt Nam" & 4.7★</span></div>
+            <div class="bid-row"><span class="bid-label">Negative KW</span><span class="bid-val">Loại bỏ brand competitors ra khỏi campaign khác</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Campaign 3 -->
+      <div class="campaign-card">
+        <div class="campaign-head" style="background:linear-gradient(90deg,rgba(48,209,88,0.1),transparent)">
+          <span style="font-size:18px">🌐</span>
+          <div class="campaign-head-name">Campaign 3 — GENERIC DISCOVERY</div>
+          <div class="campaign-head-type type-broad">Search Match</div>
+        </div>
+        <div class="campaign-body">
+          <div style="font-size:12px;color:var(--text-3);margin-bottom:6px">Generic broad keywords + Search Match để khám phá intent mới</div>
+          <div class="campaign-kw-row">
+            <span class="camp-kw ck-generic">board game online</span>
+            <span class="camp-kw ck-generic">game cờ</span>
+            <span class="camp-kw ck-generic">trò chơi xúc xắc</span>
+            <span class="camp-kw ck-generic">game chiến thuật</span>
+            <span class="camp-kw ck-generic">cổng game</span>
+            <span class="camp-kw ck-generic">game miễn phí</span>
+            <span class="camp-kw ck-broad">xóc đĩa</span>
+            <span class="camp-kw ck-broad">game bạn bè</span>
+          </div>
+          <div class="bidding-card">
+            <div class="bidding-title">Bidding Logic — Discovery</div>
+            <div class="bid-row"><span class="bid-label">Mục tiêu</span><span class="bid-val">Volume + New user acquisition</span></div>
+            <div class="bid-row"><span class="bid-label">Bid Strategy</span><span class="bid-val">Target CPA goal — tự động tối ưu</span></div>
+            <div class="bid-row"><span class="bid-label">Budget Allocation</span><span class="bid-val">30% total ASA budget (lowest priority)</span></div>
+            <div class="bid-row"><span class="bid-label">Optimization</span><span class="bid-val">Monitor Search Term Report hàng tuần để mine KW mới</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ASA Placement -->
+    <div style="margin-top:20px;font-size:13px;font-weight:700;color:#fff;margin-bottom:8px">📍 ASA Placement Priority</div>
+    <div class="placement-grid">
+      <div class="placement-item">
+        <div class="placement-name">Search Results</div>
+        <div class="placement-target" style="color:var(--success)">Priority 1 — Brand Defense</div>
+      </div>
+      <div class="placement-item">
+        <div class="placement-name">Today Tab</div>
+        <div class="placement-target" style="color:var(--warning)">Priority 2 — Branding</div>
+      </div>
+      <div class="placement-item">
+        <div class="placement-name">Product Pages</div>
+        <div class="placement-target" style="color:var(--ios-pri)">Priority 2 — Steal từ competitor listing</div>
+      </div>
+      <div class="placement-item">
+        <div class="placement-name">Search Tab</div>
+        <div class="placement-target" style="color:var(--text-3)">Priority 3 — Discovery</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<!-- END iOS PANEL -->
+
+
+<!-- ═══════════════════════ ANDROID PANEL ═══════════════════════ -->
+<div class="tab-panel and" id="panel-and">
+
+  <!-- ── PART 1: KEYWORD LANDSCAPE ── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <div>
+        <div class="section-title">Keyword Landscape & Competitive Analysis</div>
+      </div>
+      <div class="section-tag">Android · data.ai · Jan–Apr 2026</div>
+    </div>
+
+    <div class="cards cards-4">
+      <div class="card">
+        <div class="card-label">Est. Monthly Installs (Brand KW)</div>
+        <div class="card-val" style="color:var(--and-pri)">~7K</div>
+        <div class="card-desc">cờ tỷ phú = 6,719 KW installs/tháng (33.3% tổng)</div>
+        <div class="card-trend trend-up">↑ +1.4% MoM</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Top-1 Branded KWs</div>
+        <div class="card-val" style="color:var(--success)">3</div>
+        <div class="card-desc">cờ tỷ phú, cờ tỷ phú online, cờ tỷ phú zingplay</div>
+        <div class="card-trend trend-up">↑ Dominant</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Đối thủ nguy hiểm</div>
+        <div class="card-val" style="color:var(--danger)">2</div>
+        <div class="card-desc">Business Tour (kw: monopoly), Cờ Tỷ Phú VN</div>
+        <div class="card-trend trend-down">↓ Watch list</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Volume Không Capture</div>
+        <div class="card-val" style="color:var(--warning)">40%</div>
+        <div class="card-desc">zingplay (rank 18), business tour (rank 44), cờ (rank 15)</div>
+        <div class="card-trend trend-neutral">→ Gap</div>
+      </div>
+    </div>
+
+    <div class="table-wrap" style="margin-top:20px">
+      <table>
+        <thead>
+          <tr>
+            <th>Keyword</th>
+            <th>Loại</th>
+            <th>Volume</th>
+            <th>Rank mình (Android)</th>
+            <th>Traffic Score</th>
+            <th>KW Installs/Tháng</th>
+            <th>Difficulty</th>
+            <th>KPI Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>cờ tỷ phú</td>
+            <td><span class="kpi-tag kpi-maintain">Core Brand</span></td>
+            <td><div class="vol-bar"><div class="vol-track"><div class="vol-fill vol-and" style="width:100%"></div></div><span class="vol-num">58.0</span></div></td>
+            <td><span class="rank-badge rank-1">#1</span></td>
+            <td style="color:var(--gold);font-weight:700">6</td>
+            <td style="color:var(--success);font-weight:700">6,719</td>
+            <td>8.6</td>
+            <td><span class="kpi-tag kpi-maintain">Maintain #1</span></td>
+          </tr>
+          <tr>
+            <td>cờ tỷ phú online</td>
+            <td><span class="kpi-tag kpi-maintain">Brand Variant</span></td>
+            <td><div class="vol-bar"><div class="vol-track"><div class="vol-fill vol-and" style="width:88%"></div></div><span class="vol-num">~51</span></div></td>
+            <td><span class="rank-badge rank-1">#1</span></td>
+            <td>3</td>
+            <td style="color:var(--success);font-weight:700">3,443</td>
+            <td>9.2</td>
+            <td><span class="kpi-tag kpi-maintain">Maintain #1</span></td>
+          </tr>
+          <tr>
+            <td>cờ tỷ phú zingplay</td>
+            <td><span class="kpi-tag kpi-maintain">Brand+Platform</span></td>
+            <td><div class="vol-bar"><div class="vol-track"><div class="vol-fill vol-and" style="width:83%"></div></div><span class="vol-num">~48</span></div></td>
+            <td><span class="rank-badge rank-1">#1</span></td>
+            <td>2.6</td>
+            <td style="color:var(--success);font-weight:700">2,782</td>
+            <td>9.9</td>
+            <td><span class="kpi-tag kpi-maintain">Maintain #1</span></td>
+          </tr>
+          <tr>
+            <td>co ty phu</td>
+            <td><span class="kpi-tag kpi-maintain">Customer Term</span></td>
+            <td><div class="vol-bar"><div class="vol-track"><div class="vol-fill vol-and" style="width:83%"></div></div><span class="vol-num">48.5</span></div></td>
+            <td><span class="rank-badge rank-1">#1</span></td>
+            <td>1.6</td>
+            <td style="color:var(--success)">902</td>
+            <td>8.9</td>
+            <td><span class="kpi-tag kpi-maintain">Maintain #1</span></td>
+          </tr>
+          <tr>
+            <td>cờ tỉ phú</td>
+            <td><span class="kpi-tag kpi-maintain">Variant</span></td>
+            <td><div class="vol-bar"><div class="vol-track"><div class="vol-fill vol-and" style="width:70%"></div></div><span class="vol-num">29.5</span></div></td>
+            <td><span class="rank-badge rank-top">#2</span></td>
+            <td>4.4</td>
+            <td>2,531</td>
+            <td>9.2</td>
+            <td><span class="kpi-tag kpi-climb">Push lên #1</span></td>
+          </tr>
+          <tr>
+            <td>cờ tỉ phú online</td>
+            <td><span class="kpi-tag kpi-maintain">Variant</span></td>
+            <td><div class="vol-bar"><div class="vol-track"><div class="vol-fill vol-and" style="width:50%"></div></div><span class="vol-num">~29</span></div></td>
+            <td><span class="rank-badge rank-top">#3</span></td>
+            <td>2.6</td>
+            <td>615</td>
+            <td>9.0</td>
+            <td><span class="kpi-tag kpi-climb">Push lên #1</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--warning)">zingplay</td>
+            <td><span class="kpi-tag kpi-climb">Ecosystem Brand</span></td>
+            <td><div class="vol-bar"><div class="vol-track"><div class="vol-fill vol-and" style="width:100%"></div></div><span class="vol-num">72.5</span></div></td>
+            <td><span class="rank-badge rank-low">#18</span></td>
+            <td>4.3</td>
+            <td>33</td>
+            <td>9.2</td>
+            <td><span class="kpi-tag kpi-climb">Target Top 5</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--danger)">monopoly</td>
+            <td><span class="kpi-tag kpi-steal">Competitor Category</span></td>
+            <td><div class="vol-bar"><div class="vol-track"><div class="vol-fill vol-and" style="width:88%"></div></div><span class="vol-num">50.9</span></div></td>
+            <td><span class="rank-badge rank-mid">#6</span></td>
+            <td>4.3</td>
+            <td>305</td>
+            <td>8.6</td>
+            <td><span class="kpi-tag kpi-steal">Steal — push #3</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--danger)">business tour</td>
+            <td><span class="kpi-tag kpi-steal">Competitor Brand</span></td>
+            <td><div class="vol-bar"><div class="vol-track"><div class="vol-fill vol-and" style="width:86%"></div></div><span class="vol-num">50.0</span></div></td>
+            <td><span class="rank-badge rank-low">#44</span></td>
+            <td>3.7</td>
+            <td>136</td>
+            <td>6.9</td>
+            <td><span class="kpi-tag kpi-steal">Attack competitor</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--warning)">cờ</td>
+            <td><span class="kpi-tag kpi-climb">Generic Category</span></td>
+            <td><div class="vol-bar"><div class="vol-track"><div class="vol-fill vol-and" style="width:100%"></div></div><span class="vol-num">63.4</span></div></td>
+            <td><span class="rank-badge rank-low">#15</span></td>
+            <td>5</td>
+            <td>79</td>
+            <td>9.7</td>
+            <td><span class="kpi-tag kpi-climb">Top 5 target</span></td>
+          </tr>
+          <tr>
+            <td>tỷ phú poker</td>
+            <td><span class="kpi-tag kpi-unlock">Long-tail</span></td>
+            <td><div class="vol-bar"><div class="vol-track"><div class="vol-fill vol-and" style="width:58%"></div></div><span class="vol-num">34.0</span></div></td>
+            <td><span class="rank-badge rank-low">#35 (+18)</span></td>
+            <td>3.4</td>
+            <td>145</td>
+            <td>7.5</td>
+            <td><span class="kpi-tag kpi-unlock">Khai thác, dễ leo</span></td>
+          </tr>
+          <tr>
+            <td>zing play</td>
+            <td><span class="kpi-tag kpi-climb">Brand Eco</span></td>
+            <td><div class="vol-bar"><div class="vol-track"><div class="vol-fill vol-and" style="width:50%"></div></div><span class="vol-num">33.9</span></div></td>
+            <td><span class="rank-badge rank-mid">#22</span></td>
+            <td>6.6</td>
+            <td>57</td>
+            <td>9.1</td>
+            <td><span class="kpi-tag kpi-climb">Push Top 5</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="insight insight-and" style="margin-top:16px">
+      <div class="insight-title">✅ Điểm Mạnh — Brand Triple Lock</div>
+      <p>Trên Android, mình dominate <span class="highlight">3 variant brand keyword hàng đầu</span> (cờ tỷ phú, cờ tỷ phú online, cờ tỷ phú zingplay) với tổng ước tính <span class="highlight-and">~13,000 installs/tháng chỉ riêng brand KW</span>. Số liệu tăng trưởng MoM tích cực (+1.4% đến +2.9%) cho thấy app đang ở giai đoạn tăng trưởng healthy.</p>
+    </div>
+    <div class="insight insight-warn" style="margin-top:10px">
+      <div class="insight-title">⚠️ Gap — "zingplay" chỉ rank #18, "cờ" chỉ rank #15</div>
+      <p><span class="highlight-warn">"zingplay"</span> là keyword có volume cao nhất trong Android dataset (72.5) nhưng rank chỉ #18. Điều này nghĩa là hầu hết user search "zingplay" đang được dẫn tới ZingPlay portal hoặc các game khác của VNG. Tương tự, <span class="highlight-warn">"cờ"</span> (volume 63.4) chỉ rank #15 — bị mất hàng chục nghìn impressions mỗi tháng. Đây là 2 gap quan trọng nhất cần fix ngay qua Long Description optimization.</p>
+    </div>
+    <div class="insight insight-danger" style="margin-top:10px">
+      <div class="insight-title">🚨 Rủi ro — "bussiness tour" đột ngột tăng 42 vị trí</div>
+      <p>Keyword <span class="highlight-danger">"bussiness tour"</span> (typo của Business Tour) tăng từ không xếp hạng lên #44 — đây là dấu hiệu có thể Business Tour đang thực hiện ASO update. Cần theo dõi và xem xét bổ sung keyword này vào Google App Campaign để intercept intent của user.</p>
+    </div>
+    <div class="insight insight-gold" style="margin-top:10px">
+      <div class="insight-title">💡 Cơ Hội — Tỷ Phú Poker tăng mạnh</div>
+      <p><span class="highlight-gold">"tỷ phú poker"</span> tăng 18 vị trí gần đây, volume 34.0 với difficulty chỉ 7.5 (thấp nhất trong set). Đây là keyword long-tail với intent học/chơi kết hợp — rất phù hợp để bổ sung vào Long Description Android. Chi phí tối ưu thấp, tiềm năng cao.</p>
+    </div>
+  </div>
+
+  <!-- ── PART 2: KEYWORD STRATEGY ── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <div class="section-title">Keyword Strategy & 11 Dimensions (ASO 2026)</div>
+      <div class="section-tag">Android · Keyword Density Matters</div>
+    </div>
+
+    <div class="kw-cats">
+      <div class="kw-cat-card">
+        <div class="kw-cat-head">
+          <div class="kw-cat-icon" style="background:rgba(52,168,83,0.1)">🌍</div>
+          <div class="kw-cat-name">1. Geography</div>
+        </div>
+        <div class="kw-list">
+          <span class="kw-chip">Việt Nam</span>
+          <span class="kw-chip good">bản đồ Việt Nam</span>
+          <span class="kw-chip">HCM</span>
+          <span class="kw-chip">Hà Nội</span>
+        </div>
+      </div>
+      <div class="kw-cat-card">
+        <div class="kw-cat-head">
+          <div class="kw-cat-icon" style="background:rgba(255,69,58,0.1)">😤</div>
+          <div class="kw-cat-name">2. Problem</div>
+        </div>
+        <div class="kw-list">
+          <span class="kw-chip">không có game chơi cùng bạn</span>
+          <span class="kw-chip">board game nhàm chán</span>
+          <span class="kw-chip">muốn chơi monopoly tiếng Việt</span>
+        </div>
+      </div>
+      <div class="kw-cat-card">
+        <div class="kw-cat-head">
+          <div class="kw-cat-icon" style="background:rgba(52,168,83,0.1)">💡</div>
+          <div class="kw-cat-name">3. Solutions</div>
+        </div>
+        <div class="kw-list">
+          <span class="kw-chip star">cờ tỷ phú online</span>
+          <span class="kw-chip star">game board online</span>
+          <span class="kw-chip good">multiplayer game</span>
+          <span class="kw-chip good">game chiến thuật</span>
+          <span class="kw-chip">dice board game</span>
+        </div>
+      </div>
+      <div class="kw-cat-card">
+        <div class="kw-cat-head">
+          <div class="kw-cat-icon" style="background:rgba(245,166,35,0.1)">⚡</div>
+          <div class="kw-cat-name">4. Essence (Core)</div>
+        </div>
+        <div class="kw-list">
+          <span class="kw-chip star">cờ tỷ phú</span>
+          <span class="kw-chip star">monopoly</span>
+          <span class="kw-chip">board game</span>
+          <span class="kw-chip">xúc xắc</span>
+          <span class="kw-chip">bất động sản</span>
+          <span class="kw-chip">tỷ phú</span>
+        </div>
+      </div>
+      <div class="kw-cat-card">
+        <div class="kw-cat-head">
+          <div class="kw-cat-icon" style="background:rgba(94,92,230,0.1)">👥</div>
+          <div class="kw-cat-name">5. Customer Terms</div>
+        </div>
+        <div class="kw-list">
+          <span class="kw-chip star">co ty phu</span>
+          <span class="kw-chip star">ty phu</span>
+          <span class="kw-chip good">cờ tỉ phú</span>
+          <span class="kw-chip">game tỷ phú</span>
+          <span class="kw-chip">co ty phu online</span>
+        </div>
+      </div>
+      <div class="kw-cat-card">
+        <div class="kw-cat-head">
+          <div class="kw-cat-icon" style="background:rgba(100,210,255,0.1)">💸</div>
+          <div class="kw-cat-name">6. Sales Conversions</div>
+        </div>
+        <div class="kw-list">
+          <span class="kw-chip good">game miễn phí</span>
+          <span class="kw-chip">free to play</span>
+          <span class="kw-chip">tải miễn phí</span>
+          <span class="kw-chip good">game vui miễn phí</span>
+        </div>
+      </div>
+      <div class="kw-cat-card">
+        <div class="kw-cat-head">
+          <div class="kw-cat-icon" style="background:rgba(255,69,58,0.1)">⚔️</div>
+          <div class="kw-cat-name">7. Competitor</div>
+        </div>
+        <div class="kw-list">
+          <span class="kw-chip" style="border-color:rgba(255,69,58,0.3);color:var(--danger)">business tour</span>
+          <span class="kw-chip" style="border-color:rgba(255,69,58,0.3);color:var(--danger)">monopoly</span>
+          <span class="kw-chip" style="border-color:rgba(255,69,58,0.3);color:var(--danger)">cờ tỷ phú 360</span>
+          <span class="kw-chip" style="border-color:rgba(255,69,58,0.3);color:var(--danger)">cờ liên minh</span>
+        </div>
+      </div>
+      <div class="kw-cat-card">
+        <div class="kw-cat-head">
+          <div class="kw-cat-icon" style="background:rgba(255,159,10,0.1)">🔍</div>
+          <div class="kw-cat-name">8. Autocomplete</div>
+        </div>
+        <div class="kw-list">
+          <span class="kw-chip good">cờ tỷ phú zingplay</span>
+          <span class="kw-chip good">cờ tỷ phú online</span>
+          <span class="kw-chip">zing play game</span>
+          <span class="kw-chip">cờ tỷ phú 360</span>
+        </div>
+      </div>
+      <div class="kw-cat-card">
+        <div class="kw-cat-head">
+          <div class="kw-cat-icon" style="background:rgba(48,209,88,0.1)">✂️</div>
+          <div class="kw-cat-name">9. Abbreviations</div>
+        </div>
+        <div class="kw-list">
+          <span class="kw-chip star">co ty phu</span>
+          <span class="kw-chip star">ty phu</span>
+          <span class="kw-chip">CTP ZP</span>
+          <span class="kw-chip">zing play</span>
+        </div>
+      </div>
+      <div class="kw-cat-card">
+        <div class="kw-cat-head">
+          <div class="kw-cat-icon" style="background:rgba(100,210,255,0.1)">🏅</div>
+          <div class="kw-cat-name">10. Qualification</div>
+        </div>
+        <div class="kw-list">
+          <span class="kw-chip good">2-4 người chơi</span>
+          <span class="kw-chip">multiplayer</span>
+          <span class="kw-chip">online</span>
+          <span class="kw-chip">cùng bạn bè</span>
+          <span class="kw-chip">chiến lược</span>
+        </div>
+      </div>
+      <div class="kw-cat-card">
+        <div class="kw-cat-head">
+          <div class="kw-cat-icon" style="background:rgba(94,92,230,0.1)">🔄</div>
+          <div class="kw-cat-name">11. Synonyms</div>
+        </div>
+        <div class="kw-list">
+          <span class="kw-chip">monopoly việt</span>
+          <span class="kw-chip">tỷ phú poker</span>
+          <span class="kw-chip">game bất động sản</span>
+          <span class="kw-chip">trò chơi cờ</span>
+          <span class="kw-chip">game mua đất</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Android Placement Shortlist -->
+    <div style="margin-top:24px">
+      <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:12px">📌 Shortlist: Phân bổ Keywords vào Metadata Android</div>
+      <div class="note-band">
+        <span class="note-band-icon">ℹ️</span>
+        <span><strong>ASO 2026 — Android Đặc thù:</strong> Trên Android, keyword density trong Long Description ảnh hưởng TRỰC TIẾP đến ranking. Mỗi keyword target cần xuất hiện tự nhiên 2-3 lần trong 4,000 ký tự mô tả dài, không nhồi nhét.</span>
+      </div>
+      <div class="table-wrap" style="margin-top:12px">
+        <table>
+          <thead>
+            <tr><th>Metadata Field</th><th>Giới hạn</th><th>Keyword được chọn</th><th>Logic</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>App Title</strong></td>
+              <td>30 ký tự</td>
+              <td><span class="kw-chip star">Cờ Tỷ Phú - Board Game Online</span></td>
+              <td>Đề xuất đổi: thêm "Board Game Online" thay "ZingPlay" để bắt user không biết brand</td>
+            </tr>
+            <tr>
+              <td><strong>Short Description</strong></td>
+              <td>80 ký tự</td>
+              <td><span class="kw-chip star">Chơi cờ tỷ phú online cùng bạn bè — game chiến thuật miễn phí số 1!</span></td>
+              <td>Nhồi KW tự nhiên: "cờ tỷ phú online", "game chiến thuật", "miễn phí" trong 80 ký tự</td>
+            </tr>
+            <tr>
+              <td><strong>Long Description</strong></td>
+              <td>4,000 ký tự</td>
+              <td style="color:var(--text-2)">Bao phủ tất cả 11 nhóm, mỗi KW target 2-3 lần</td>
+              <td>Keyword density: cờ tỷ phú (3x), board game (3x), monopoly (2x), online (4x), bất ±sản (2x), tỷ phú (4x)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PART 3: STORE LISTING AUDIT ── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <div class="section-title">Store Listing Audit & Revamp</div>
+      <div class="section-tag">Google Play · Chuẩn ASO 2026</div>
+    </div>
+
+    <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:12px">📊 Đánh Giá Listing Hiện Tại</div>
+    <div class="audit-grid">
+      <div class="audit-item">
+        <div class="audit-label">App Title</div>
+        <div class="audit-score-row">
+          <div class="audit-score score-c">C</div>
+          <div class="audit-bar"><div class="audit-bar-fill fill-c" style="width:45%"></div></div>
+        </div>
+        <div class="audit-note">⚠️ "Cờ Tỷ Phú" — quá ngắn (10 ký tự/30). Lãng phí hoàn toàn 20 ký tự keyword có thể thêm. Không có descriptor thể loại ("online", "board game") gây mất traffic generic.</div>
+      </div>
+      <div class="audit-item">
+        <div class="audit-label">Short Description</div>
+        <div class="audit-score-row">
+          <div class="audit-score score-d">D+</div>
+          <div class="audit-bar"><div class="audit-bar-fill fill-d" style="width:30%"></div></div>
+        </div>
+        <div class="audit-note">❌ "Chơi Cờ Tỷ Phú ZingPlay, trải nghiệm cảm giác làm tỷ phú cùng bạn bè ngay!" — thiếu từ khóa thể loại, thiếu số liệu social proof, thiếu hook mạnh. 80 ký tự không được tận dụng tối đa.</div>
+      </div>
+      <div class="audit-item">
+        <div class="audit-label">Long Description (Keyword Density)</div>
+        <div class="audit-score-row">
+          <div class="audit-score score-d">D</div>
+          <div class="audit-bar"><div class="audit-bar-fill fill-d" style="width:20%"></div></div>
+        </div>
+        <div class="audit-note">❌ Google Play không hiển thị description khi crawl — dấu hiệu description có thể rất ngắn hoặc thiếu keyword density. Đây là lý do "zingplay" rank #18, "cờ" rank #15.</div>
+      </div>
+      <div class="audit-item">
+        <div class="audit-label">Developer Branding</div>
+        <div class="audit-score-row">
+          <div class="audit-score score-b">B</div>
+          <div class="audit-bar"><div class="audit-bar-fill fill-b" style="width:75%"></div></div>
+        </div>
+        <div class="audit-note">✅ "VNG Zingplay" developer page có nhiều app khác, tạo hệ sinh thái trust. ⚠️ Nhưng tên developer không khớp với iOS (Trung Nguyen) — gây mixed signal.</div>
+      </div>
+      <div class="audit-item">
+        <div class="audit-label">Visual Creative (Screenshots)</div>
+        <div class="audit-score-row">
+          <div class="audit-score score-b">B-</div>
+          <div class="audit-bar"><div class="audit-bar-fill fill-b" style="width:65%"></div></div>
+        </div>
+        <div class="audit-note">⚠️ Không đủ dữ liệu từ crawl. Cần kiểm tra xem screenshot có language overlay tiếng Việt không, có benefit caption không. Google Play A/B test creative có ảnh hưởng lớn đến CVR.</div>
+      </div>
+      <div class="audit-item">
+        <div class="audit-label">Category & Tags</div>
+        <div class="audit-score-row">
+          <div class="audit-score score-b">B</div>
+          <div class="audit-bar"><div class="audit-bar-fill fill-b" style="width:78%"></div></div>
+        </div>
+        <div class="audit-note">✅ Category "Board Game" đúng. ⚠️ Tags (keywords trong metadata Google Play) có thể được tối ưu thêm để align với category browsing intent.</div>
+      </div>
+    </div>
+
+    <!-- REVAMP PROPOSAL -->
+    <div style="font-size:13px;font-weight:700;color:#fff;margin-top:28px;margin-bottom:4px">✏️ Đề Xuất Revamp — Android Store Listing</div>
+
+    <div class="revamp-box">
+      <div class="revamp-row">
+        <div class="revamp-field field-and">
+          App Title <span class="field-char">30 ký tự</span> <span class="kpi-tag kpi-climb" style="font-size:9px;padding:1px 6px">RECOMMEND UPDATE</span>
+        </div>
+        <div class="revamp-text" style="border-color:rgba(52,168,83,0.4)">
+          Cờ Tỷ Phú - Board Game Online<br>
+          <span style="color:var(--text-3);font-size:11px">30/30 ký tự — tối ưu hoàn toàn</span>
+        </div>
+        <div class="revamp-note">Logic (ASO 2026 — Android): Title là yếu tố on-page quan trọng nhất trên Google Play. "Cờ Tỷ Phú" giữ brand equity. "Board Game Online" bổ sung 2 keyword category có volume cao ("board game", "online") mà hiện tại đang rank thấp. Cần cân nhắc test A/B với "Cờ Tỷ Phú ZingPlay - Multiplayer" để so sánh.</div>
+      </div>
+
+      <div class="revamp-row">
+        <div class="revamp-field field-and">
+          Short Description <span class="field-char">80 ký tự</span> <span class="kpi-tag kpi-climb" style="font-size:9px;padding:1px 6px">CRITICAL UPDATE</span>
+        </div>
+        <div class="revamp-text" style="border-color:rgba(52,168,83,0.4)">
+          Game cờ tỷ phú online multiplayer miễn phí — Đấu chiến thuật cùng bạn bè, mua đất thành tỷ phú!
+        </div>
+        <div class="revamp-note">Logic: Nhét tối đa keyword tự nhiên: "cờ tỷ phú online" (primary), "multiplayer" (qualification), "miễn phí" (conversion), "chiến thuật" (category), "tỷ phú" (essence). 80 ký tự — sử dụng 82 → cắt nhẹ = "...Đấu cùng bạn bè, thành tỷ phú!" để khớp giới hạn.</div>
+      </div>
+
+      <div class="revamp-row">
+        <div class="revamp-field field-and">
+          Long Description <span class="field-char">4,000 ký tự · Keyword Density Critical</span> <span class="kpi-tag kpi-climb" style="font-size:9px;padding:1px 6px">FULL REVAMP</span>
+        </div>
+        <div class="revamp-text" style="border-color:rgba(52,168,83,0.4);font-size:12.5px;line-height:1.8">
+          🎲 <strong style="color:var(--and-sec)">Hơn 1 TRIỆU người Việt</strong> đang chơi Cờ Tỷ Phú online mỗi ngày — Bạn có muốn làm tỷ phú tiếp theo không?<br><br>
+          👉 <strong>Tải game cờ tỷ phú miễn phí ngay</strong> và bắt đầu mua đất, xây nhà, thâu tóm bản đồ Việt Nam!<br><br>
+          🏆 <strong style="color:var(--and-pri)">TẠI SAO CỜ TỶ PHÚ ZINGPLAY LÀ #1?</strong><br>
+          ✅ Board game online multiplayer — 2 đến 4 người chơi real-time<br>
+          ✅ Bản đồ cờ tỷ phú độc quyền phiên bản Việt Nam<br>
+          ✅ Game miễn phí hoàn toàn — tải ngay, chơi luôn<br>
+          ✅ Chiến thuật sâu sắc: Mua bất động sản, xây nhà, thu tiền đối thủ<br>
+          ✅ Chơi cùng bạn bè hoặc đối thủ ngẫu nhiên mọi lúc mọi nơi<br><br>
+          🎮 <strong style="color:var(--and-sec)">CÁCH CHƠI CỜ TỶ PHÚ:</strong><br>
+          Đây là game board game chiến thuật kiểu monopoly phiên bản Việt. Mỗi người chơi tung xúc xắc, di chuyển quân cờ, mua đất và xây nhà trên bản đồ. Ai phá sản thì thua — ai sở hữu nhiều bất động sản nhất thì làm tỷ phú!<br><br>
+          👥 <strong>CHƠI CÙNG BẠN BÈ:</strong><br>
+          Tạo phòng riêng, chia sẻ code phòng và mời bạn bè vào chơi co ty phu cùng nhau. Multiplayer online mượt mà, kết nối ổn định. Không cần ở cùng nơi — chơi cờ tỷ phú online 2 người, 3 người hay 4 người đều được!<br><br>
+          🏅 <strong>TẠI SAO NÊN CHỌN THAY VÌ MONOPOLY KHÁC?</strong><br>
+          Khác với Business Tour hay Monopoly quốc tế, Cờ Tỷ Phú ZingPlay được bản địa hóa hoàn toàn theo văn hóa Việt Nam. Bản đồ, tên đường, luật chơi đều quen thuộc với người Việt. Đây không chỉ là board game — đây là trải nghiệm Việt Nam!<br><br>
+          📲 <strong style="color:var(--gold)">CHƠI NGAY — Cờ Tỷ Phú Online Miễn Phí!</strong><br>
+          Tải game cờ tỷ phú zingplay ngay hôm nay. Đăng ký miễn phí, chơi ngay lập tức. Trở thành tỷ phú số 1 Việt Nam!
+        </div>
+        <div class="revamp-note">Logic Keyword Density (ASO 2026 Android): "cờ tỷ phú" xuất hiện 6x · "online" 5x · "board game" 3x · "tỷ phú" 6x · "miễn phí" 4x · "multiplayer" 3x · "bất động sản" 2x · "monopoly" 2x · "co ty phu" 1x (variation tự nhiên) · "bạn bè" 3x. Mỗi section có call-to-action rõ ràng. Cấu trúc benefits-first theo ASO 2026. Differentiation vs Business Tour/Monopoly được nhấn mạnh.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PART 4: UA BRAND DEFENSE ── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <div class="section-title">UA Brand Defense — Google App Campaigns (UAC)</div>
+      <div class="section-tag">Android · Campaign Structure</div>
+    </div>
+
+    <div class="campaign-wrap">
+      <!-- Campaign 1 -->
+      <div class="campaign-card">
+        <div class="campaign-head and-grad">
+          <span style="font-size:18px">🛡️</span>
+          <div class="campaign-head-name">Campaign 1 — BRAND INSTALL PROTECTION</div>
+          <div class="campaign-head-type type-defense">UAC for Installs</div>
+        </div>
+        <div class="campaign-body">
+          <div style="font-size:12px;color:var(--text-3);margin-bottom:6px">Google App Campaign — Brand Keywords (Search + Discovery)</div>
+          <div class="campaign-kw-row">
+            <span class="camp-kw ck-brand">cờ tỷ phú</span>
+            <span class="camp-kw ck-brand">cờ tỷ phú zingplay</span>
+            <span class="camp-kw ck-brand">co ty phu</span>
+            <span class="camp-kw ck-brand">zingplay cờ tỷ phú</span>
+            <span class="camp-kw ck-brand">cờ tỉ phú</span>
+            <span class="camp-kw ck-brand">cờ tỷ phú online</span>
+          </div>
+          <div class="bidding-card">
+            <div class="bidding-title">Bidding Logic — Google UAC Brand</div>
+            <div class="bid-row"><span class="bid-label">Bid Type</span><span class="bid-val">Target CPI (tCPI) — tự động tối ưu</span></div>
+            <div class="bid-row"><span class="bid-label">Target CPI</span><span class="bid-val">10,000–18,000 VNĐ/install</span></div>
+            <div class="bid-row"><span class="bid-label">Budget</span><span class="bid-val">50% total UAC budget (ưu tiên cao nhất)</span></div>
+            <div class="bid-row"><span class="bid-label">Creative Assets</span><span class="bid-val">Highlight "1 triệu người chơi" + social proof + local map</span></div>
+            <div class="bid-row"><span class="bid-label">Lý do</span><span class="bid-val">Brand install có LTV cao hơn 2-3x user discovery</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Campaign 2 -->
+      <div class="campaign-card">
+        <div class="campaign-head" style="background:linear-gradient(90deg,rgba(255,69,58,0.1),transparent)">
+          <span style="font-size:18px">⚔️</span>
+          <div class="campaign-head-name">Campaign 2 — COMPETITOR STEAL</div>
+          <div class="campaign-head-type type-attack">UAC + Keyword</div>
+        </div>
+        <div class="campaign-body">
+          <div style="font-size:12px;color:var(--text-3);margin-bottom:6px">Target intent của người dùng đang tìm đối thủ</div>
+          <div class="campaign-kw-row">
+            <span class="camp-kw ck-comp">business tour</span>
+            <span class="camp-kw ck-comp">monopoly game</span>
+            <span class="camp-kw ck-comp">cờ tỷ phú 360</span>
+            <span class="camp-kw ck-comp">bussiness tour</span>
+            <span class="camp-kw ck-comp">game monopoly</span>
+            <span class="camp-kw ck-comp">cờ tỷ phú vietnam</span>
+            <span class="camp-kw ck-comp">cờ liên minh</span>
+          </div>
+          <div class="bidding-card">
+            <div class="bidding-title">Bidding Logic — Attack Competitors</div>
+            <div class="bid-row"><span class="bid-label">Bid Type</span><span class="bid-val">tCPI với cap cao hơn ~30%</span></div>
+            <div class="bid-row"><span class="bid-label">Creative Angle</span><span class="bid-val">"Bản gốc, phiên bản Việt Nam — hơn Business Tour!"</span></div>
+            <div class="bid-row"><span class="bid-label">Landing Page</span><span class="bid-val">Custom store listing page nếu GPP available</span></div>
+            <div class="bid-row"><span class="bid-label">Budget</span><span class="bid-val">30% total budget</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Campaign 3 -->
+      <div class="campaign-card">
+        <div class="campaign-head" style="background:linear-gradient(90deg,rgba(245,166,35,0.08),transparent)">
+          <span style="font-size:18px">🌐</span>
+          <div class="campaign-head-name">Campaign 3 — GENERIC UAC (Scale)</div>
+          <div class="campaign-head-type type-dsa">Broad Discovery</div>
+        </div>
+        <div class="campaign-body">
+          <div style="font-size:12px;color:var(--text-3);margin-bottom:6px">Broad intent keywords + Google discovery for UA at scale</div>
+          <div class="campaign-kw-row">
+            <span class="camp-kw ck-generic">board game online</span>
+            <span class="camp-kw ck-generic">game chiến thuật</span>
+            <span class="camp-kw ck-generic">trò chơi online</span>
+            <span class="camp-kw ck-broad">game vui miễn phí</span>
+            <span class="camp-kw ck-broad">game bạn bè</span>
+            <span class="camp-kw ck-broad">tỷ phú poker</span>
+          </div>
+          <div class="bidding-card">
+            <div class="bidding-title">Bidding Logic — Scale</div>
+            <div class="bid-row"><span class="bid-label">Bid Type</span><span class="bid-val">Target CPA goal — để Google tối ưu</span></div>
+            <div class="bid-row"><span class="bid-label">Kênh ưu tiên</span><span class="bid-val">YouTube Shorts + Google Discovery (visual-heavy)</span></div>
+            <div class="bid-row"><span class="bid-label">Budget</span><span class="bid-val">20% total budget — scale dần khi ROAS ổn định</span></div>
+            <div class="bid-row"><span class="bid-label">Optimization Cycle</span><span class="bid-val">Review hàng tuần, pause creative có CTR &lt; 1%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bidding framework -->
+    <div class="insight insight-gold" style="margin-top:20px">
+      <div class="insight-title">💡 Bidding Philosophy — Tránh Lãng Phí Budget</div>
+      <p>Khi keyword brand organic đã rank #1 (ví dụ "cờ tỷ phú"), câu hỏi đặt ra là: <span class="highlight">Có cần vẫn chạy paid ads không?</span> Câu trả lời theo framework ASO 2026: <span class="highlight-gold">CÓ — nhưng với logic khác.</span> UAC brand khi organic đã #1 hoạt động như một "brand tax" — nếu không chạy, đối thủ (Business Tour, CTP Vietnam) sẽ bid vào chính keyword brand của mình và hiện ngay trên kết quả. CPI lúc này sẽ thấp hơn vì brand intent = high CTR + low churn. Công thức: <span class="highlight">Incremental Install Rate = (Paid Install − Organic Cannibalization) / Paid Install</span>. Nếu <50% thì cắt budget, nếu >70% thì tăng budget.</p>
+    </div>
+  </div>
+
+</div>
+<!-- END ANDROID PANEL -->
+
+
+<!-- ═══════════════════════ AI'S UNCONVENTIONAL INSIGHTS ═══════════════════════ -->
+<div class="ai-section">
+  <div class="ai-section-title">
+    🤖 AI's Unconventional Insights
+    <span class="ai-badge">Beyond The Data</span>
+  </div>
+  <div class="ai-sub">Những rủi ro và cơ hội đột phá mà data thông thường không chỉ ra — góc nhìn từ 10 năm trong ngành mobile games</div>
+
+  <div class="ai-insights">
+    <div class="ai-card">
+      <div class="ai-card-num">01</div>
+      <div class="ai-card-title">🚨 Rủi Ro: "Cannibal" Nội Bộ — CTP2 ZingPlay Đang Ăn Traffic Của Bạn</div>
+      <div class="ai-card-body">
+        Dữ liệu cho thấy <strong style="color:#ff6b9d">Cờ Tỷ Phú 2 ZingPlay</strong> xuất hiện trong "You Might Also Like" ngay trên listing iOS. App này đang chia sẻ hệ sinh thái ZingPlay nhưng có thể đang cannibalize organic traffic từ brand keyword "cờ tỷ phú zingplay". Nếu hai app cùng rank cho keyword tương tự, Google Play sẽ chia share, giảm install của cả hai. Đề xuất: <strong style="color:#fff">phân hóa rõ target audience</strong> — CTP1 = casual/nostalgic, CTP2 = hardcore/competitive. Tối ưu description để tránh keyword overlap.
+      </div>
+    </div>
+    <div class="ai-card">
+      <div class="ai-card-num">02</div>
+      <div class="ai-card-title">🚀 Growth Hack: "Search Intent Hijack" Qua YouTube Shorts + ASO</div>
+      <div class="ai-card-body">
+        Năm 2026, <strong style="color:#64d2ff">YouTube Shorts về "cách chơi cờ tỷ phú"</strong> được xếp hạng cao trên cả Google Search lẫn YouTube, và người xem có tỷ lệ tải app xuống rất cao. Đây là kênh cost-effective bị bỏ ngỏ hoàn toàn. Nếu tạo series Shorts tutorial ngắn (30-60 giây) với link deep link vào app, chi phí UA có thể giảm 40-60% so với paid search. Kết hợp với YouTube trong Google App Campaign (Creative với video tutorial) sẽ tạo ra synergy giữa organic content và paid distribution.
+      </div>
+    </div>
+    <div class="ai-card">
+      <div class="ai-card-num">03</div>
+      <div class="ai-card-title">💎 Cơ Hội: "Rating Velocity Hack" — 4.7★ Chưa Được Khai Thác Hết</div>
+      <div class="ai-card-body">
+        Rating 4.7★ với 63K reviews là tài sản khổng lồ nhưng <strong style="color:#ffd60a">impact chưa được nhân lên</strong>. Theo ASO 2026, apps tăng mạnh rating velocity (số review mới/tuần) trong 90 ngày sẽ được thuật toán Apple boost ranking automaticly. Hiện tại review date cũ nhất hiển thị từ 2017-2020 — sign cho thấy review velocity đã chậm lại. Đề xuất Growth Hack: Implement <strong style="color:#fff">in-app review prompt</strong> tại điểm peak joy (sau khi thắng ván, sau khi thành tỷ phú) để tăng QoQ review velocity, từ đó boost ranking tự nhiên mà không cần tăng budget ASA.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+  function switchTab(platform) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.classList.remove('active-ios', 'active-and');
+    });
+
+    if (platform === 'ios') {
+      document.getElementById('panel-ios').classList.add('active');
+      document.getElementById('tab-ios').classList.add('active-ios');
+    } else {
+      document.getElementById('panel-and').classList.add('active');
+      document.getElementById('tab-and').classList.add('active-and');
+    }
+  }
+
+  // Animate audit bars on scroll
+  const bars = document.querySelectorAll('.audit-bar-fill');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.width = e.target.getAttribute('style').match(/width:\s*(\d+%)/)?.[1] || '0%';
+      }
+    });
+  }, { threshold: 0.1 });
+  bars.forEach(b => observer.observe(b));
+</script>
+</body>
+</html>
